@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class ModelCreate(BaseModel):
     name: str = Field(min_length=1)
     description: str | None = None
-    
+
 class ModelUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1)
     description: str | None = None
@@ -60,5 +60,14 @@ def update_model(model_id: int, update: ModelUpdate):
         if model["id"] == model_id:
             model.update(changes)
             return model
+
+    raise HTTPException(status_code=404, detail="Model bulunamadı")
+
+@app.delete("/models/{model_id}", status_code=204)
+def delete_model(model_id: int):
+    for index, model in enumerate(models):
+        if model["id"] == model_id:
+            models.pop(index)
+            return
 
     raise HTTPException(status_code=404, detail="Model bulunamadı")
