@@ -18,6 +18,17 @@ class BenchmarkUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1)
     description: str | None = None
 
+class ModelResponse(BaseModel):
+    id: int
+    name: str
+    description: str | None = None
+
+
+class BenchmarkResponse(BaseModel):
+    id: int
+    name: str
+    description: str | None = None
+
 app = FastAPI(title="Terazi API")
 
 
@@ -30,11 +41,11 @@ next_model_id = 1
 benchmarks = []
 next_benchmark_id = 1
 
-@app.get("/models")
+@app.get("/models", response_model=list[ModelResponse])
 def list_models():
     return models
 
-@app.post("/models", status_code=201)
+@app.post("/models", status_code=201, response_model=ModelResponse)
 def create_model(model: ModelCreate):
     global next_model_id
 
@@ -49,7 +60,7 @@ def create_model(model: ModelCreate):
 
     return new_model
 
-@app.get("/models/{model_id}")
+@app.get("/models/{model_id}", response_model=ModelResponse)
 def get_model(model_id: int):
     for model in models:
         if model["id"] == model_id:
@@ -57,7 +68,7 @@ def get_model(model_id: int):
 
     raise HTTPException(status_code=404, detail="Model bulunamadı")
 
-@app.patch("/models/{model_id}")
+@app.patch("/models/{model_id}", response_model=ModelResponse)
 def update_model(model_id: int, update: ModelUpdate):
     changes = update.model_dump(exclude_unset=True)
 
@@ -83,7 +94,7 @@ def delete_model(model_id: int):
 
     raise HTTPException(status_code=404, detail="Model bulunamadı")
 
-@app.post("/benchmarks", status_code=201)
+@app.post("/benchmarks", status_code=201, response_model=BenchmarkResponse)
 def create_benchmark(benchmark: BenchmarkCreate):
     global next_benchmark_id
 
@@ -98,12 +109,11 @@ def create_benchmark(benchmark: BenchmarkCreate):
 
     return new_benchmark
 
-
-@app.get("/benchmarks")
+@app.get("/benchmarks", response_model=list[BenchmarkResponse])
 def list_benchmarks():
     return benchmarks
 
-@app.get("/benchmarks/{benchmark_id}")
+@app.get("/benchmarks/{benchmark_id}", response_model=BenchmarkResponse)
 def get_benchmark(benchmark_id: int):
     for benchmark in benchmarks:
         if benchmark["id"] == benchmark_id:
@@ -114,7 +124,7 @@ def get_benchmark(benchmark_id: int):
         detail="Kıyaslama seti bulunamadı",
     )
 
-@app.patch("/benchmarks/{benchmark_id}")
+@app.patch("/benchmarks/{benchmark_id}", response_model=BenchmarkResponse)
 def update_benchmark(benchmark_id: int, update: BenchmarkUpdate):
     changes = update.model_dump(exclude_unset=True)
 
