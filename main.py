@@ -1,9 +1,12 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-
 class ModelCreate(BaseModel):
     name: str = Field(min_length=1)
+    description: str | None = None
+    
+class ModelUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1)
     description: str | None = None
 
 app = FastAPI(title="Terazi API")
@@ -14,6 +17,7 @@ def health_check():
     return {"status": "ok"}
 
 models = []
+next_model_id = 1
 
 @app.get("/models")
 def list_models():
@@ -21,19 +25,40 @@ def list_models():
 
 @app.post("/models", status_code=201)
 def create_model(model: ModelCreate):
+    global next_model_id
+
     new_model = {
-        "id": len(models) + 1,
+        "id": next_model_id,
         "name": model.name,
         "description": model.description,
     }
 
     models.append(new_model)
+    next_model_id += 1
+
     return new_model
 
 @app.get("/models/{model_id}")
 def get_model(model_id: int):
     for model in models:
         if model["id"] == model_id:
+            return model
+
+    raise HTTPException(status_code=404, detail="Model bulunamadı")
+
+@app.patch("/models/{model_id}")
+def update_model(model_id: int, update: ModelUpdate):
+    changes = update.model_dump(exclude_unset=True)
+
+    if "name" in changes and changes["name"] is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Model adı null olamaz",
+        )
+
+    for model in models:
+        if model["id"] == model_id:
+            model.update(changes)
             return model
 
     raise HTTPException(status_code=404, detail="Model bulunamadı")
