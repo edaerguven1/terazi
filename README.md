@@ -21,7 +21,23 @@ yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 Python 3.12, FastAPI, PostgreSQL, SQLAlchemy, Alembic, pytest,
 ruff ve Docker.
 
-## Mevcut durum
+## Yerel kurulum
 
-İlk hafta: geliştirme ortamı ve yerel Git deposu hazırlanıyor.
-Uygulama geliştirmeye henüz başlanmadı.
+Python 3.12 gereklidir.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+## Çalıştırma
+
+```powershell
+python -m uvicorn main:app --reload
+```
+
+API dokümantasyonu: http://127.0.0.1:8000/docs
+
+Bu aşamada veriler bellekte tutulur. Uygulama yeniden
+başlatıldığında kayıtlar silinir.
