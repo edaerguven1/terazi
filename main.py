@@ -1,5 +1,10 @@
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import Depends, FastAPI, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+
+from database import get_db
+from models import Model
 
 class ModelCreate(BaseModel):
     name: str = Field(min_length=1)
@@ -19,10 +24,11 @@ class BenchmarkUpdate(BaseModel):
     description: str | None = None
 
 class ModelResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     description: str | None = None
-
 
 class BenchmarkResponse(BaseModel):
     id: int
@@ -36,40 +42,51 @@ app = FastAPI(title="Terazi API")
 def health_check():
     return {"status": "ok"}
 
-models = []
-next_model_id = 1
+
 benchmarks = []
 next_benchmark_id = 1
 
 @app.get("/models", response_model=list[ModelResponse])
-def list_models():
-    return models
+def list_models(db: Session = Depends(get_db)):
+    statement = select(Model).order_by(Model.id)
+    return db.scalars(statement).all()
 
 @app.post("/models", status_code=201, response_model=ModelResponse)
-def create_model(model: ModelCreate):
-    global next_model_id
+def create_model(model: ModelCreate, db: Session = Depends(get_db)):
+    new_model = Model(
+        name=model.name,
+        description=model.description,
+    )
 
-    new_model = {
-        "id": next_model_id,
-        "name": model.name,
-        "description": model.description,
-    }
-
-    models.append(new_model)
-    next_model_id += 1
+    db.add(new_model)
+    db.commit()
+    db.refresh(new_model)
 
     return new_model
 
 @app.get("/models/{model_id}", response_model=ModelResponse)
-def get_model(model_id: int):
-    for model in models:
-        if model["id"] == model_id:
-            return model
+def get_model(model_id: int, db: Session = Depends(get_db)):
+    model = db.get(Model, model_id)
 
-    raise HTTPException(status_code=404, detail="Model bulunamadı")
+    if model is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Model bulunamadı",
+        )
 
+    return model
+    
 @app.patch("/models/{model_id}", response_model=ModelResponse)
-def update_model(model_id: int, update: ModelUpdate):
+def update_model(
+    model_id: int,
+    update: ModelUpdate,
+    db: Session = Depends(get_db),
+):
+    model = db.get(Model, model_id)
+
+    if model is None:
+        raise HTTPException(status_code=404, detail="Model bulunamadı")
+
     changes = update.model_dump(exclude_unset=True)
 
     if "name" in changes and changes["name"] is None:
@@ -78,21 +95,26 @@ def update_model(model_id: int, update: ModelUpdate):
             detail="Model adı null olamaz",
         )
 
-    for model in models:
-        if model["id"] == model_id:
-            model.update(changes)
-            return model
+    for field, value in changes.items():
+        setattr(model, field, value)
 
-    raise HTTPException(status_code=404, detail="Model bulunamadı")
+    db.commit()
+    db.refresh(model)
 
+    return model
+ 
 @app.delete("/models/{model_id}", status_code=204)
-def delete_model(model_id: int):
-    for index, model in enumerate(models):
-        if model["id"] == model_id:
-            models.pop(index)
-            return
+def delete_model(model_id: int, db: Session = Depends(get_db)):
+    model = db.get(Model, model_id)
 
-    raise HTTPException(status_code=404, detail="Model bulunamadı")
+    if model is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Model bulunamadı",
+        )
+
+    db.delete(model)
+    db.commit()
 
 @app.post("/benchmarks", status_code=201, response_model=BenchmarkResponse)
 def create_benchmark(benchmark: BenchmarkCreate):
