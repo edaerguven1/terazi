@@ -1,4 +1,4 @@
-from sqlalchemy import String, Text
+from sqlalchemy import Float, ForeignKey, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
@@ -11,9 +11,92 @@ class Model(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+
 class Benchmark(Base):
     __tablename__ = "benchmarks"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+class Question(Base):
+    __tablename__ = "questions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    benchmark_id: Mapped[int] = mapped_column(
+        ForeignKey("benchmarks.id"),
+        nullable=False,
+        index=True,
+    )
+    question_text: Mapped[str] = mapped_column(Text, nullable=False)
+    expected_answer: Mapped[str] = mapped_column(Text, nullable=False)
+
+class Run(Base):
+    __tablename__ = "runs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    model_id: Mapped[int] = mapped_column(
+        ForeignKey("models.id"),
+        nullable=False,
+        index=True,
+    )
+    benchmark_id: Mapped[int] = mapped_column(
+        ForeignKey("benchmarks.id"),
+        nullable=False,
+        index=True,
+    )
+    status: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="pending",
+    )
+
+class Answer(Base):
+    __tablename__ = "answers"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "run_id",
+            "question_id",
+            name="uq_answers_run_question",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    run_id: Mapped[int] = mapped_column(
+        ForeignKey("runs.id"),
+        nullable=False,
+        index=True,
+    )
+    question_id: Mapped[int] = mapped_column(
+        ForeignKey("questions.id"),
+        nullable=False,
+        index=True,
+    )
+    response_text: Mapped[str] = mapped_column(Text, nullable=False)
+
+class Score(Base):
+    __tablename__ = "scores"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "answer_id",
+            "metric_name",
+            name="uq_scores_answer_metric",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    answer_id: Mapped[int] = mapped_column(
+        ForeignKey("answers.id"),
+        nullable=False,
+        index=True,
+    )
+    metric_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
+    value: Mapped[float] = mapped_column(Float, nullable=False)
