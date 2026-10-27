@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from database import get_db
-from models import Model
+from models import Benchmark, Model
 
 class ModelCreate(BaseModel):
     name: str = Field(min_length=1)
@@ -31,6 +31,8 @@ class ModelResponse(BaseModel):
     description: str | None = None
 
 class BenchmarkResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     description: str | None = None
@@ -42,9 +44,6 @@ app = FastAPI(title="Terazi API")
 def health_check():
     return {"status": "ok"}
 
-
-benchmarks = []
-next_benchmark_id = 1
 
 @app.get("/models", response_model=list[ModelResponse])
 def list_models(db: Session = Depends(get_db)):
@@ -116,38 +115,68 @@ def delete_model(model_id: int, db: Session = Depends(get_db)):
     db.delete(model)
     db.commit()
 
-@app.post("/benchmarks", status_code=201, response_model=BenchmarkResponse)
-def create_benchmark(benchmark: BenchmarkCreate):
-    global next_benchmark_id
+@app.post(
+    "/benchmarks",
+    status_code=201,
+    response_model=BenchmarkResponse,
+)
+def create_benchmark(
+    benchmark: BenchmarkCreate,
+    db: Session = Depends(get_db),
+):
+    new_benchmark = Benchmark(
+        name=benchmark.name,
+        description=benchmark.description,
+    )
 
-    new_benchmark = {
-        "id": next_benchmark_id,
-        "name": benchmark.name,
-        "description": benchmark.description,
-    }
-
-    benchmarks.append(new_benchmark)
-    next_benchmark_id += 1
+    db.add(new_benchmark)
+    db.commit()
+    db.refresh(new_benchmark)
 
     return new_benchmark
 
+
 @app.get("/benchmarks", response_model=list[BenchmarkResponse])
-def list_benchmarks():
-    return benchmarks
+def list_benchmarks(db: Session = Depends(get_db)):
+    statement = select(Benchmark).order_by(Benchmark.id)
+    return db.scalars(statement).all()
 
-@app.get("/benchmarks/{benchmark_id}", response_model=BenchmarkResponse)
-def get_benchmark(benchmark_id: int):
-    for benchmark in benchmarks:
-        if benchmark["id"] == benchmark_id:
-            return benchmark
 
-    raise HTTPException(
-        status_code=404,
-        detail="Kıyaslama seti bulunamadı",
-    )
+@app.get(
+    "/benchmarks/{benchmark_id}",
+    response_model=BenchmarkResponse,
+)
+def get_benchmark(
+    benchmark_id: int,
+    db: Session = Depends(get_db),
+):
+    benchmark = db.get(Benchmark, benchmark_id)
 
-@app.patch("/benchmarks/{benchmark_id}", response_model=BenchmarkResponse)
-def update_benchmark(benchmark_id: int, update: BenchmarkUpdate):
+    if benchmark is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Kıyaslama seti bulunamadı",
+        )
+
+    return benchmark
+
+@app.patch(
+    "/benchmarks/{benchmark_id}",
+    response_model=BenchmarkResponse,
+)
+def update_benchmark(
+    benchmark_id: int,
+    update: BenchmarkUpdate,
+    db: Session = Depends(get_db),
+):
+    benchmark = db.get(Benchmark, benchmark_id)
+
+    if benchmark is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Kıyaslama seti bulunamadı",
+        )
+
     changes = update.model_dump(exclude_unset=True)
 
     if "name" in changes and changes["name"] is None:
@@ -156,24 +185,27 @@ def update_benchmark(benchmark_id: int, update: BenchmarkUpdate):
             detail="Kıyaslama seti adı null olamaz",
         )
 
-    for benchmark in benchmarks:
-        if benchmark["id"] == benchmark_id:
-            benchmark.update(changes)
-            return benchmark
+    for field, value in changes.items():
+        setattr(benchmark, field, value)
 
-    raise HTTPException(
-        status_code=404,
-        detail="Kıyaslama seti bulunamadı",
-    )
+    db.commit()
+    db.refresh(benchmark)
+
+    return benchmark
+ 
 
 @app.delete("/benchmarks/{benchmark_id}", status_code=204)
-def delete_benchmark(benchmark_id: int):
-    for index, benchmark in enumerate(benchmarks):
-        if benchmark["id"] == benchmark_id:
-            benchmarks.pop(index)
-            return
+def delete_benchmark(
+    benchmark_id: int,
+    db: Session = Depends(get_db),
+):
+    benchmark = db.get(Benchmark, benchmark_id)
 
-    raise HTTPException(
-        status_code=404,
-        detail="Kıyaslama seti bulunamadı",
-    )
+    if benchmark is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Kıyaslama seti bulunamadı",
+        )
+
+    db.delete(benchmark)
+    db.commit()
