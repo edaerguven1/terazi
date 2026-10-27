@@ -31,6 +31,27 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
+## Veritabanı hazırlığı
+
+PostgreSQL sunucusunda `terazi` adlı boş bir veritabanı oluşturun.
+
+`.env.example` dosyasını `.env` adıyla kopyalayın ve bağlantı
+bilgilerini kendi ortamınıza göre düzenleyin.
+
+Tabloları oluşturmak için:
+
+```powershell
+python -m alembic upgrade head
+```
+
+Uygulanan migration sürümünü kontrol etmek için:
+
+```powershell
+python -m alembic current
+```
+
+Gerçek bağlantı bilgilerini içeren `.env` dosyası Git takibine alınmaz.
+
 ## Çalıştırma
 
 ```powershell
@@ -39,5 +60,5 @@ python -m uvicorn main:app --reload
 
 API dokümantasyonu: http://127.0.0.1:8000/docs
 
-Bu aşamada veriler bellekte tutulur. Uygulama yeniden
-başlatıldığında kayıtlar silinir.
+Model ve kıyaslama seti kayıtları PostgreSQL’de kalıcı olarak saklanır.
+Veritabanı şeması Alembic migration dosyalarıyla yönetilir.
