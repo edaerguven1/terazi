@@ -1,0 +1,81 @@
+def test_create_model(client):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Test modeli",
+            "description": "Otomatik test kaydı",
+        },
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+    assert isinstance(data["id"], int)
+    assert data["name"] == "Test modeli"
+    assert data["description"] == "Otomatik test kaydı"
+
+def test_get_model(client):
+    created = client.post(
+        "/models",
+        json={"name": "Getirme testi modeli"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    response = client.get(f"/models/{model_id}")
+
+    assert response.status_code == 200
+    assert response.json()["id"] == model_id
+    assert response.json()["name"] == "Getirme testi modeli"
+
+def test_update_model_description(client):
+    created = client.post(
+        "/models",
+        json={
+            "name": "Güncelleme testi modeli",
+            "description": "İlk açıklama",
+        },
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    response = client.patch(
+        f"/models/{model_id}",
+        json={"description": "Yeni açıklama"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["name"] == "Güncelleme testi modeli"
+    assert response.json()["description"] == "Yeni açıklama"
+
+    fetched = client.get(f"/models/{model_id}")
+
+    assert fetched.status_code == 200
+    assert fetched.json()["description"] == "Yeni açıklama"
+
+def test_delete_model(client):
+    created = client.post(
+        "/models",
+        json={"name": "Silme testi modeli"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    deleted = client.delete(f"/models/{model_id}")
+
+    assert deleted.status_code == 204
+    assert deleted.content == b""
+
+    fetched = client.get(f"/models/{model_id}")
+    assert fetched.status_code == 404
+
+    deleted_again = client.delete(f"/models/{model_id}")
+    assert deleted_again.status_code == 404
+
+def test_create_model_rejects_empty_name(client):
+    response = client.post(
+        "/models",
+        json={"name": ""},
+    )
+
+    assert response.status_code == 422
