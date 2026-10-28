@@ -3,9 +3,17 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+import logging
 
 from database import get_db
 from models import Benchmark, Model
+
+logger = logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+
+logger = logging.getLogger(__name__)
 
 class ModelCreate(BaseModel):
     name: str = Field(min_length=1)
@@ -61,6 +69,7 @@ def create_model(model: ModelCreate, db: Session = Depends(get_db)):
     db.add(new_model)
     db.commit()
     db.refresh(new_model)
+    logger.info("Model oluşturuldu: id=%s", new_model.id)
 
     return new_model
 
@@ -120,6 +129,10 @@ def delete_model(model_id: int, db: Session = Depends(get_db)):
         db.rollback()
 
         if getattr(exc.orig, "sqlstate", None) == "23503":
+            logger.warning(
+        "İlişkili kayıtlar nedeniyle model silinemedi: id=%s",
+        model_id,
+    )
             raise HTTPException(
                 status_code=409,
                 detail="Model ilişkili kayıtları bulunduğu için silinemez",
@@ -226,6 +239,10 @@ def delete_benchmark(
         db.rollback()
 
         if getattr(exc.orig, "sqlstate", None) == "23503":
+            logger.warning(
+        "İlişkili kayıtlar nedeniyle kıyaslama seti silinemedi: id=%s",
+        benchmark_id,
+    )
             raise HTTPException(
                 status_code=409,
                 detail="Kıyaslama seti ilişkili kayıtları bulunduğu için silinemez",
