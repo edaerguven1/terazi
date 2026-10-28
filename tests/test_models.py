@@ -99,3 +99,22 @@ def test_list_models_includes_created_model(client):
         and record["name"] == "Listeleme testi modeli"
         for record in records
     )
+
+def test_update_missing_model_returns_404(client):
+    created = client.post(
+        "/models",
+        json={"name": "Geçici model"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    deleted = client.delete(f"/models/{model_id}")
+    assert deleted.status_code == 204
+
+    response = client.patch(
+        f"/models/{model_id}",
+        json={"description": "Deneme"},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Model bulunamadı"

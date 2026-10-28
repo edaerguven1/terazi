@@ -99,3 +99,22 @@ def test_list_benchmarks_includes_created_benchmark(client):
         and record["name"] == "Listeleme testi seti"
         for record in records
     )
+
+def test_update_missing_benchmark_returns_404(client):
+    created = client.post(
+        "/benchmarks",
+        json={"name": "Geçici set"},
+    )
+    assert created.status_code == 201
+    benchmark_id = created.json()["id"]
+
+    deleted = client.delete(f"/benchmarks/{benchmark_id}")
+    assert deleted.status_code == 204
+
+    response = client.patch(
+        f"/benchmarks/{benchmark_id}",
+        json={"description": "Deneme"},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Kıyaslama seti bulunamadı"
