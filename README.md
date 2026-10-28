@@ -62,3 +62,48 @@ API dokümantasyonu: http://127.0.0.1:8000/docs
 
 Model ve kıyaslama seti kayıtları PostgreSQL’de kalıcı olarak saklanır.
 Veritabanı şeması Alembic migration dosyalarıyla yönetilir.
+
+## Testler
+
+PostgreSQL sunucusunda uygulama veritabanından ayrı,
+`terazi_test` adlı boş bir veritabanı oluşturun.
+
+`.env` dosyasına şu ayarı ekleyin:
+
+```dotenv
+TEST_DB_NAME=terazi_test
+```
+
+Sanal ortam aktifken tüm testleri çalıştırın:
+
+```powershell
+python -m pytest -v
+```
+
+Testler için Uvicorn'un çalışması gerekmez.
+
+Test hazırlığı tabloları `terazi_test` üzerinde oluşturur.
+API testleri ayrı test oturumu kullanır ve her testin sonunda
+veri değişiklikleri geri alınır. Kimlik sayaçları ilerleyebilir.
+
+Testler, migration dosyalarının doğruluğunu ayrıca sınamaz.
+
+## Kod denetimi ve biçimlendirme
+
+Kod kurallarını kontrol etmek için:
+
+```powershell
+python -m ruff check .
+```
+
+Biçimlendirmeyi dosyaları değiştirmeden kontrol etmek için:
+
+```powershell
+python -m ruff format --check .
+```
+
+Biçimlendirmeyi uygulamak için:
+
+```powershell
+python -m ruff format .
+```
