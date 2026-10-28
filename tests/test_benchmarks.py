@@ -1,5 +1,6 @@
 from models import Question
 
+
 def test_create_benchmark(client):
     response = client.post(
         "/benchmarks",
@@ -16,19 +17,21 @@ def test_create_benchmark(client):
     assert data["name"] == "Test kıyaslama seti"
     assert data["description"] == "Otomatik test kaydı"
 
+
 def test_get_benchmark(client):
     created = client.post(
         "/benchmarks",
         json={"name": "Getirme testi seti"},
     )
-    assert created.status_code ==201
+    assert created.status_code == 201
     benchmark_id = created.json()["id"]
 
     response = client.get(f"/benchmarks/{benchmark_id}")
 
-    assert response.status_code ==200
+    assert response.status_code == 200
     assert response.json()["id"] == benchmark_id
-    assert response.json()["name"] =="Getirme testi seti"
+    assert response.json()["name"] == "Getirme testi seti"
+
 
 def test_update_benchmark_description(client):
     created = client.post(
@@ -55,6 +58,7 @@ def test_update_benchmark_description(client):
     assert fetched.status_code == 200
     assert fetched.json()["description"] == "Yeni açıklama"
 
+
 def test_delete_benchmark(client):
     created = client.post(
         "/benchmarks",
@@ -74,6 +78,7 @@ def test_delete_benchmark(client):
     deleted_again = client.delete(f"/benchmarks/{benchmark_id}")
     assert deleted_again.status_code == 404
 
+
 def test_create_benchmark_rejects_empty_name(client):
     response = client.post(
         "/benchmarks",
@@ -81,6 +86,7 @@ def test_create_benchmark_rejects_empty_name(client):
     )
 
     assert response.status_code == 422
+
 
 def test_list_benchmarks_includes_created_benchmark(client):
     created = client.post(
@@ -97,10 +103,10 @@ def test_list_benchmarks_includes_created_benchmark(client):
     records = response.json()
     assert isinstance(records, list)
     assert any(
-        record["id"] == benchmark_id
-        and record["name"] == "Listeleme testi seti"
+        record["id"] == benchmark_id and record["name"] == "Listeleme testi seti"
         for record in records
     )
+
 
 def test_update_missing_benchmark_returns_404(client):
     created = client.post(
@@ -121,6 +127,7 @@ def test_update_missing_benchmark_returns_404(client):
     assert response.status_code == 404
     assert response.json()["detail"] == "Kıyaslama seti bulunamadı"
 
+
 def test_null_benchmark_name_is_rejected_without_changing_record(client):
     created = client.post(
         "/benchmarks",
@@ -139,6 +146,7 @@ def test_null_benchmark_name_is_rejected_without_changing_record(client):
     fetched = client.get(f"/benchmarks/{benchmark_id}")
     assert fetched.status_code == 200
     assert fetched.json()["name"] == "Korunacak set"
+
 
 def test_delete_benchmark_with_question_returns_409(client, db_session):
     created = client.post(

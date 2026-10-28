@@ -1,5 +1,6 @@
 from models import Benchmark, Run
 
+
 def test_create_model(client):
     response = client.post(
         "/models",
@@ -16,6 +17,7 @@ def test_create_model(client):
     assert data["name"] == "Test modeli"
     assert data["description"] == "Otomatik test kaydı"
 
+
 def test_get_model(client):
     created = client.post(
         "/models",
@@ -29,6 +31,7 @@ def test_get_model(client):
     assert response.status_code == 200
     assert response.json()["id"] == model_id
     assert response.json()["name"] == "Getirme testi modeli"
+
 
 def test_update_model_description(client):
     created = client.post(
@@ -55,6 +58,7 @@ def test_update_model_description(client):
     assert fetched.status_code == 200
     assert fetched.json()["description"] == "Yeni açıklama"
 
+
 def test_delete_model(client):
     created = client.post(
         "/models",
@@ -74,6 +78,7 @@ def test_delete_model(client):
     deleted_again = client.delete(f"/models/{model_id}")
     assert deleted_again.status_code == 404
 
+
 def test_create_model_rejects_empty_name(client):
     response = client.post(
         "/models",
@@ -81,6 +86,7 @@ def test_create_model_rejects_empty_name(client):
     )
 
     assert response.status_code == 422
+
 
 def test_list_models_includes_created_model(client):
     created = client.post(
@@ -97,10 +103,10 @@ def test_list_models_includes_created_model(client):
     records = response.json()
     assert isinstance(records, list)
     assert any(
-        record["id"] == model_id
-        and record["name"] == "Listeleme testi modeli"
+        record["id"] == model_id and record["name"] == "Listeleme testi modeli"
         for record in records
     )
+
 
 def test_update_missing_model_returns_404(client):
     created = client.post(
@@ -121,6 +127,7 @@ def test_update_missing_model_returns_404(client):
     assert response.status_code == 404
     assert response.json()["detail"] == "Model bulunamadı"
 
+
 def test_null_model_name_is_rejected_without_changing_record(client):
     created = client.post(
         "/models",
@@ -139,6 +146,7 @@ def test_null_model_name_is_rejected_without_changing_record(client):
     fetched = client.get(f"/models/{model_id}")
     assert fetched.status_code == 200
     assert fetched.json()["name"] == "Korunacak model"
+
 
 def test_delete_model_with_run_returns_409(client, db_session):
     created = client.post(

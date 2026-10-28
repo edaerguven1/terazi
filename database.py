@@ -18,11 +18,13 @@ database_url = URL.create(
 
 engine = create_engine(database_url)
 
+
 class Base(DeclarativeBase):
     pass
 
 
 SessionLocal = sessionmaker(bind=engine)
+
 
 def get_db():
     db = SessionLocal()

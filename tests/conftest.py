@@ -1,13 +1,12 @@
 import os
 
-from sqlalchemy import create_engine
 import pytest
-from sqlalchemy.orm import Session
-from database import Base, database_url
-import models
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
-from database import get_db
+import models  # noqa: F401 -- Tablo tanımlarını metadata'ya kaydeder.
+from database import Base, database_url, get_db
 from main import app
 
 test_database_name = os.environ["TEST_DB_NAME"]
@@ -22,6 +21,7 @@ test_database_url = database_url.set(database=test_database_name)
 
 test_engine = create_engine(test_database_url)
 
+
 @pytest.fixture(scope="session")
 def db_engine():
     Base.metadata.create_all(bind=test_engine)
@@ -29,6 +29,7 @@ def db_engine():
     yield test_engine
 
     test_engine.dispose()
+
 
 @pytest.fixture
 def db_session(db_engine):
@@ -45,6 +46,7 @@ def db_session(db_engine):
         finally:
             session.close()
             transaction.rollback()
+
 
 @pytest.fixture
 def client(db_session):

@@ -19,6 +19,7 @@ class Benchmark(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+
 class Question(Base):
     __tablename__ = "questions"
 
@@ -30,6 +31,7 @@ class Question(Base):
     )
     question_text: Mapped[str] = mapped_column(Text, nullable=False)
     expected_answer: Mapped[str] = mapped_column(Text, nullable=False)
+
 
 class Run(Base):
     __tablename__ = "runs"
@@ -51,6 +53,7 @@ class Run(Base):
         nullable=False,
         default="pending",
     )
+
 
 class Answer(Base):
     __tablename__ = "answers"
@@ -76,6 +79,7 @@ class Answer(Base):
         index=True,
     )
     response_text: Mapped[str] = mapped_column(Text, nullable=False)
+
 
 class Score(Base):
     __tablename__ = "scores"

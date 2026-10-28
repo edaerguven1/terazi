@@ -1,9 +1,11 @@
+import logging
+from typing import Annotated
+
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy.orm import Session
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-import logging
+from sqlalchemy.orm import Session
 
 from database import get_db
 from models import Benchmark, Model
@@ -15,13 +17,16 @@ logger = logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
+
 class ModelCreate(BaseModel):
     name: str = Field(min_length=1)
     description: str | None = None
 
+
 class ModelUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1)
     description: str | None = None
+
 
 class BenchmarkCreate(BaseModel):
     name: str = Field(min_length=1)
@@ -32,6 +37,7 @@ class BenchmarkUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1)
     description: str | None = None
 
+
 class ModelResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -39,12 +45,14 @@ class ModelResponse(BaseModel):
     name: str
     description: str | None = None
 
+
 class BenchmarkResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
     name: str
     description: str | None = None
+
 
 app = FastAPI(title="Terazi API")
 
@@ -55,12 +63,13 @@ def health_check():
 
 
 @app.get("/models", response_model=list[ModelResponse])
-def list_models(db: Session = Depends(get_db)):
+def list_models(db: Annotated[Session, Depends(get_db)]):
     statement = select(Model).order_by(Model.id)
     return db.scalars(statement).all()
 
+
 @app.post("/models", status_code=201, response_model=ModelResponse)
-def create_model(model: ModelCreate, db: Session = Depends(get_db)):
+def create_model(model: ModelCreate, db: Annotated[Session, Depends(get_db)]):
     new_model = Model(
         name=model.name,
         description=model.description,
@@ -73,8 +82,9 @@ def create_model(model: ModelCreate, db: Session = Depends(get_db)):
 
     return new_model
 
+
 @app.get("/models/{model_id}", response_model=ModelResponse)
-def get_model(model_id: int, db: Session = Depends(get_db)):
+def get_model(model_id: int, db: Annotated[Session, Depends(get_db)]):
     model = db.get(Model, model_id)
 
     if model is None:
@@ -84,12 +94,13 @@ def get_model(model_id: int, db: Session = Depends(get_db)):
         )
 
     return model
-    
+
+
 @app.patch("/models/{model_id}", response_model=ModelResponse)
 def update_model(
     model_id: int,
     update: ModelUpdate,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ):
     model = db.get(Model, model_id)
 
@@ -111,9 +122,10 @@ def update_model(
     db.refresh(model)
 
     return model
- 
+
+
 @app.delete("/models/{model_id}", status_code=204)
-def delete_model(model_id: int, db: Session = Depends(get_db)):
+def delete_model(model_id: int, db: Annotated[Session, Depends(get_db)]):
     model = db.get(Model, model_id)
 
     if model is None:
@@ -130,15 +142,16 @@ def delete_model(model_id: int, db: Session = Depends(get_db)):
 
         if getattr(exc.orig, "sqlstate", None) == "23503":
             logger.warning(
-        "İlişkili kayıtlar nedeniyle model silinemedi: id=%s",
-        model_id,
-    )
+                "İlişkili kayıtlar nedeniyle model silinemedi: id=%s",
+                model_id,
+            )
             raise HTTPException(
                 status_code=409,
                 detail="Model ilişkili kayıtları bulunduğu için silinemez",
             ) from exc
 
         raise
+
 
 @app.post(
     "/benchmarks",
@@ -147,7 +160,7 @@ def delete_model(model_id: int, db: Session = Depends(get_db)):
 )
 def create_benchmark(
     benchmark: BenchmarkCreate,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ):
     new_benchmark = Benchmark(
         name=benchmark.name,
@@ -162,7 +175,7 @@ def create_benchmark(
 
 
 @app.get("/benchmarks", response_model=list[BenchmarkResponse])
-def list_benchmarks(db: Session = Depends(get_db)):
+def list_benchmarks(db: Annotated[Session, Depends(get_db)]):
     statement = select(Benchmark).order_by(Benchmark.id)
     return db.scalars(statement).all()
 
@@ -173,7 +186,7 @@ def list_benchmarks(db: Session = Depends(get_db)):
 )
 def get_benchmark(
     benchmark_id: int,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ):
     benchmark = db.get(Benchmark, benchmark_id)
 
@@ -185,6 +198,7 @@ def get_benchmark(
 
     return benchmark
 
+
 @app.patch(
     "/benchmarks/{benchmark_id}",
     response_model=BenchmarkResponse,
@@ -192,7 +206,7 @@ def get_benchmark(
 def update_benchmark(
     benchmark_id: int,
     update: BenchmarkUpdate,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ):
     benchmark = db.get(Benchmark, benchmark_id)
 
@@ -217,12 +231,12 @@ def update_benchmark(
     db.refresh(benchmark)
 
     return benchmark
- 
+
 
 @app.delete("/benchmarks/{benchmark_id}", status_code=204)
 def delete_benchmark(
     benchmark_id: int,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ):
     benchmark = db.get(Benchmark, benchmark_id)
 
@@ -240,9 +254,9 @@ def delete_benchmark(
 
         if getattr(exc.orig, "sqlstate", None) == "23503":
             logger.warning(
-        "İlişkili kayıtlar nedeniyle kıyaslama seti silinemedi: id=%s",
-        benchmark_id,
-    )
+                "İlişkili kayıtlar nedeniyle kıyaslama seti silinemedi: id=%s",
+                benchmark_id,
+            )
             raise HTTPException(
                 status_code=409,
                 detail="Kıyaslama seti ilişkili kayıtları bulunduğu için silinemez",
