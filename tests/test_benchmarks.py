@@ -79,3 +79,23 @@ def test_create_benchmark_rejects_empty_name(client):
     )
 
     assert response.status_code == 422
+
+def test_list_benchmarks_includes_created_benchmark(client):
+    created = client.post(
+        "/benchmarks",
+        json={"name": "Listeleme testi seti"},
+    )
+    assert created.status_code == 201
+    benchmark_id = created.json()["id"]
+
+    response = client.get("/benchmarks")
+
+    assert response.status_code == 200
+
+    records = response.json()
+    assert isinstance(records, list)
+    assert any(
+        record["id"] == benchmark_id
+        and record["name"] == "Listeleme testi seti"
+        for record in records
+    )

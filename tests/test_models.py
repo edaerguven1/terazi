@@ -79,3 +79,23 @@ def test_create_model_rejects_empty_name(client):
     )
 
     assert response.status_code == 422
+
+def test_list_models_includes_created_model(client):
+    created = client.post(
+        "/models",
+        json={"name": "Listeleme testi modeli"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    response = client.get("/models")
+
+    assert response.status_code == 200
+
+    records = response.json()
+    assert isinstance(records, list)
+    assert any(
+        record["id"] == model_id
+        and record["name"] == "Listeleme testi modeli"
+        for record in records
+    )
