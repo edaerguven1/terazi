@@ -1,3 +1,5 @@
+from models import Benchmark, Run
+
 def test_create_model(client):
     response = client.post(
         "/models",
@@ -137,3 +139,33 @@ def test_null_model_name_is_rejected_without_changing_record(client):
     fetched = client.get(f"/models/{model_id}")
     assert fetched.status_code == 200
     assert fetched.json()["name"] == "Korunacak model"
+
+def test_delete_model_with_run_returns_409(client, db_session):
+    created = client.post(
+        "/models",
+        json={"name": "Koşuda kullanılan model"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    benchmark = Benchmark(name="İlişki testi seti")
+    db_session.add(benchmark)
+    db_session.flush()
+
+    run = Run(
+        model_id=model_id,
+        benchmark_id=benchmark.id,
+    )
+    db_session.add(run)
+    db_session.commit()
+
+    response = client.delete(f"/models/{model_id}")
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == (
+        "Model ilişkili kayıtları bulunduğu için silinemez"
+    )
+
+    fetched = client.get(f"/models/{model_id}")
+    assert fetched.status_code == 200
+    assert fetched.json()["id"] == model_id

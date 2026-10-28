@@ -2,6 +2,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
 from database import get_db
 from models import Benchmark, Model
@@ -112,8 +113,19 @@ def delete_model(model_id: int, db: Session = Depends(get_db)):
             detail="Model bulunamadı",
         )
 
-    db.delete(model)
-    db.commit()
+    try:
+        db.delete(model)
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+
+        if getattr(exc.orig, "sqlstate", None) == "23503":
+            raise HTTPException(
+                status_code=409,
+                detail="Model ilişkili kayıtları bulunduğu için silinemez",
+            ) from exc
+
+        raise
 
 @app.post(
     "/benchmarks",
