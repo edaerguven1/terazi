@@ -9,6 +9,16 @@ texts = [
     "Veritabanı bağlantısı başarıyla oluşturuldu.",
     "İstanbul'da yağmur yağıyor; sıcaklık 12 derece.",
     "Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?",
+    "Merhaba, nasılsın? Bugün birlikte kahve içelim mi?",
+    "Gelemeyeceklerimizden haber bekliyoruz.",
+    "Çocuklarımızın arkadaşlarıyla tanıştık.",
+    "HTTP isteği başarısız olduğunda sunucu 404 yanıtı döndürdü.",
+    "Veritabanı işlemi tamamlanamadığı için değişiklikler geri alındı.",
+    "Ölçüm sonuçları tek başına modelin doğruluğunu göstermez.",
+    "Toplantı 29.10.2026 tarihinde saat 09.30'da başlayacak.",
+    "Ürünün fiyatı 1.250,50 TL; indirim oranı %15.",
+    "Çağrı, öğleden sonra Iğdır'dan İstanbul'a dönecek.",
+    "Yarın hava nasıl olacak?\nYağmur yağarsa evde kalacağız.",
 ]
 
 tokenizer_revisions = {
@@ -53,3 +63,9 @@ with output_path.open("w", encoding="utf-8-sig", newline="") as file:
     writer.writerows(results)
 
 print("\nSonuç dosyası:", output_path)
+
+print("\nToplam token sayıları:")
+
+for name in tokenizer_revisions:
+    total = sum(row["token_count"] for row in results if row["tokenizer"] == name)
+    print(f"{name}: {total}")
