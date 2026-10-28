@@ -3,13 +3,22 @@ from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
 from models import Benchmark, Model
+
+Name = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        min_length=1,
+        max_length=200,
+    ),
+]
 
 logger = logging.basicConfig(
     level=logging.INFO,
@@ -20,22 +29,22 @@ logger = logging.getLogger(__name__)
 
 
 class ModelCreate(BaseModel):
-    name: str = Field(min_length=1)
+    name: Name
     description: str | None = None
 
 
 class ModelUpdate(BaseModel):
-    name: str | None = Field(default=None, min_length=1)
+    name: Name | None = None
     description: str | None = None
 
 
 class BenchmarkCreate(BaseModel):
-    name: str = Field(min_length=1)
+    name: Name
     description: str | None = None
 
 
 class BenchmarkUpdate(BaseModel):
-    name: str | None = Field(default=None, min_length=1)
+    name: Name | None = None
     description: str | None = None
 
 
