@@ -1,3 +1,5 @@
+from models import Question
+
 def test_create_benchmark(client):
     response = client.post(
         "/benchmarks",
@@ -137,3 +139,26 @@ def test_null_benchmark_name_is_rejected_without_changing_record(client):
     fetched = client.get(f"/benchmarks/{benchmark_id}")
     assert fetched.status_code == 200
     assert fetched.json()["name"] == "Korunacak set"
+
+def test_delete_benchmark_with_question_returns_409(client, db_session):
+    created = client.post(
+        "/benchmarks",
+        json={"name": "Sorusu bulunan set"},
+    )
+    assert created.status_code == 201
+    benchmark_id = created.json()["id"]
+
+    question = Question(
+        benchmark_id=benchmark_id,
+        question_text="Türkiye'nin başkenti neresidir?",
+        expected_answer="Ankara",
+    )
+    db_session.add(question)
+    db_session.commit()
+
+    response = client.delete(f"/benchmarks/{benchmark_id}")
+
+    assert response.status_code == 409
+
+    fetched = client.get(f"/benchmarks/{benchmark_id}")
+    assert fetched.status_code == 200

@@ -219,5 +219,16 @@ def delete_benchmark(
             detail="Kıyaslama seti bulunamadı",
         )
 
-    db.delete(benchmark)
-    db.commit()
+    try:
+        db.delete(benchmark)
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+
+        if getattr(exc.orig, "sqlstate", None) == "23503":
+            raise HTTPException(
+                status_code=409,
+                detail="Kıyaslama seti ilişkili kayıtları bulunduğu için silinemez",
+            ) from exc
+
+        raise
