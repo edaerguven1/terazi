@@ -11,17 +11,18 @@ texts = [
     "Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?",
 ]
 
-tokenizer_names = [
-    "ecloudtech/Erk-14B",
-    "Qwen/Qwen3-14B",
-    "openai-community/gpt2",
-]
+tokenizer_revisions = {
+    "ecloudtech/Erk-14B": "8584b14a829d5cc803bc227f44e9012e36e8ad04",
+    "Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "openai-community/gpt2": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+}
 
 results = []
 
-for name in tokenizer_names:
+for name, revision in tokenizer_revisions.items():
     tokenizer = AutoTokenizer.from_pretrained(
         name,
+        revision=revision,
         trust_remote_code=False,
     )
 
@@ -33,6 +34,7 @@ for name in tokenizer_names:
             {
                 "tokenizer": name,
                 "text": text,
+                "revision": revision,
                 "token_count": len(token_ids),
             }
         )
@@ -45,7 +47,7 @@ output_path = Path(__file__).parent / "tokenizasyon_sonuclari.csv"
 with output_path.open("w", encoding="utf-8-sig", newline="") as file:
     writer = csv.DictWriter(
         file,
-        fieldnames=["tokenizer", "text", "token_count"],
+        fieldnames=["tokenizer", "revision", "text", "token_count"],
     )
     writer.writeheader()
     writer.writerows(results)

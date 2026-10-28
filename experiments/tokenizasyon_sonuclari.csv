@@ -1,16 +1,16 @@
-﻿tokenizer,text,token_count
-ecloudtech/Erk-14B,Bugün evlerimizden erkenden çıktık.,12
-ecloudtech/Erk-14B,Arkadaşlarımızla görüşemeyecekmişiz.,11
-ecloudtech/Erk-14B,Veritabanı bağlantısı başarıyla oluşturuldu.,11
-ecloudtech/Erk-14B,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,18
-ecloudtech/Erk-14B,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,19
-Qwen/Qwen3-14B,Bugün evlerimizden erkenden çıktık.,12
-Qwen/Qwen3-14B,Arkadaşlarımızla görüşemeyecekmişiz.,11
-Qwen/Qwen3-14B,Veritabanı bağlantısı başarıyla oluşturuldu.,11
-Qwen/Qwen3-14B,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,18
-Qwen/Qwen3-14B,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,19
-openai-community/gpt2,Bugün evlerimizden erkenden çıktık.,19
-openai-community/gpt2,Arkadaşlarımızla görüşemeyecekmişiz.,21
-openai-community/gpt2,Veritabanı bağlantısı başarıyla oluşturuldu.,25
-openai-community/gpt2,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,25
-openai-community/gpt2,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,30
+﻿tokenizer,revision,text,token_count
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Bugün evlerimizden erkenden çıktık.,12
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Arkadaşlarımızla görüşemeyecekmişiz.,11
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Veritabanı bağlantısı başarıyla oluşturuldu.,11
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,18
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,19
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Bugün evlerimizden erkenden çıktık.,12
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Arkadaşlarımızla görüşemeyecekmişiz.,11
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Veritabanı bağlantısı başarıyla oluşturuldu.,11
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,18
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,19
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Bugün evlerimizden erkenden çıktık.,19
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Arkadaşlarımızla görüşemeyecekmişiz.,21
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Veritabanı bağlantısı başarıyla oluşturuldu.,25
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,25
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,30
