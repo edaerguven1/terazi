@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -63,13 +64,18 @@ def health_check():
 
 
 @app.get("/models", response_model=list[ModelResponse])
-def list_models(db: Annotated[Session, Depends(get_db)]):
+def list_models(
+    db: Annotated[Session, Depends(get_db)],
+) -> Sequence[Model]:
     statement = select(Model).order_by(Model.id)
     return db.scalars(statement).all()
 
 
 @app.post("/models", status_code=201, response_model=ModelResponse)
-def create_model(model: ModelCreate, db: Annotated[Session, Depends(get_db)]):
+def create_model(
+    model: ModelCreate,
+    db: Annotated[Session, Depends(get_db)],
+) -> Model:
     new_model = Model(
         name=model.name,
         description=model.description,
@@ -84,7 +90,10 @@ def create_model(model: ModelCreate, db: Annotated[Session, Depends(get_db)]):
 
 
 @app.get("/models/{model_id}", response_model=ModelResponse)
-def get_model(model_id: int, db: Annotated[Session, Depends(get_db)]):
+def get_model(
+    model_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> Model:
     model = db.get(Model, model_id)
 
     if model is None:
@@ -101,7 +110,7 @@ def update_model(
     model_id: int,
     update: ModelUpdate,
     db: Annotated[Session, Depends(get_db)],
-):
+) -> Model:
     model = db.get(Model, model_id)
 
     if model is None:
@@ -125,7 +134,10 @@ def update_model(
 
 
 @app.delete("/models/{model_id}", status_code=204)
-def delete_model(model_id: int, db: Annotated[Session, Depends(get_db)]):
+def delete_model(
+    model_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
     model = db.get(Model, model_id)
 
     if model is None:
@@ -161,7 +173,7 @@ def delete_model(model_id: int, db: Annotated[Session, Depends(get_db)]):
 def create_benchmark(
     benchmark: BenchmarkCreate,
     db: Annotated[Session, Depends(get_db)],
-):
+) -> Benchmark:
     new_benchmark = Benchmark(
         name=benchmark.name,
         description=benchmark.description,
@@ -175,7 +187,9 @@ def create_benchmark(
 
 
 @app.get("/benchmarks", response_model=list[BenchmarkResponse])
-def list_benchmarks(db: Annotated[Session, Depends(get_db)]):
+def list_benchmarks(
+    db: Annotated[Session, Depends(get_db)],
+) -> Sequence[Benchmark]:
     statement = select(Benchmark).order_by(Benchmark.id)
     return db.scalars(statement).all()
 
@@ -187,7 +201,7 @@ def list_benchmarks(db: Annotated[Session, Depends(get_db)]):
 def get_benchmark(
     benchmark_id: int,
     db: Annotated[Session, Depends(get_db)],
-):
+) -> Benchmark:
     benchmark = db.get(Benchmark, benchmark_id)
 
     if benchmark is None:
@@ -207,7 +221,7 @@ def update_benchmark(
     benchmark_id: int,
     update: BenchmarkUpdate,
     db: Annotated[Session, Depends(get_db)],
-):
+) -> Benchmark:
     benchmark = db.get(Benchmark, benchmark_id)
 
     if benchmark is None:
@@ -237,7 +251,7 @@ def update_benchmark(
 def delete_benchmark(
     benchmark_id: int,
     db: Annotated[Session, Depends(get_db)],
-):
+) -> None:
     benchmark = db.get(Benchmark, benchmark_id)
 
     if benchmark is None:
