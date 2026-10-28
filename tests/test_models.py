@@ -118,3 +118,22 @@ def test_update_missing_model_returns_404(client):
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Model bulunamadı"
+
+def test_null_model_name_is_rejected_without_changing_record(client):
+    created = client.post(
+        "/models",
+        json={"name": "Korunacak model"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    response = client.patch(
+        f"/models/{model_id}",
+        json={"name": None},
+    )
+
+    assert response.status_code == 422
+
+    fetched = client.get(f"/models/{model_id}")
+    assert fetched.status_code == 200
+    assert fetched.json()["name"] == "Korunacak model"

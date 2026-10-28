@@ -118,3 +118,22 @@ def test_update_missing_benchmark_returns_404(client):
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Kıyaslama seti bulunamadı"
+
+def test_null_benchmark_name_is_rejected_without_changing_record(client):
+    created = client.post(
+        "/benchmarks",
+        json={"name": "Korunacak set"},
+    )
+    assert created.status_code == 201
+    benchmark_id = created.json()["id"]
+
+    response = client.patch(
+        f"/benchmarks/{benchmark_id}",
+        json={"name": None},
+    )
+
+    assert response.status_code == 422
+
+    fetched = client.get(f"/benchmarks/{benchmark_id}")
+    assert fetched.status_code == 200
+    assert fetched.json()["name"] == "Korunacak set"
