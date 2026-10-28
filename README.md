@@ -107,3 +107,21 @@ Biçimlendirmeyi uygulamak için:
 ```powershell
 python -m ruff format .
 ```
+
+## Tokenizasyon deneyi
+
+Sabit depo sürümleri kullanılarak 15 Türkçe metin,
+üç tokenizer ile karşılaştırılır. Dil modeli ağırlıkları yüklenmez.
+
+```powershell
+python experiments/tokenizasyon.py
+```
+
+İlk çalıştırmada tokenizer dosyalarını indirmek için internet
+bağlantısı gerekir.
+
+Ölçüm dosyası:
+`experiments/tokenizasyon_sonuclari.csv`
+
+Yöntem, sonuçlar ve sınırlamalar:
+[Tokenizasyon karşılaştırması](docs/tokenizasyon-karsilastirmasi.md)
