@@ -1,6 +1,11 @@
 import pytest
 
-from scoring import evaluate_choice, parse_choice, score_choice
+from scoring import (
+    evaluate_choice,
+    parse_choice,
+    score_choice,
+    summarize_results,
+)
 
 
 def test_correct_choice_scores_one():
@@ -50,3 +55,34 @@ def test_evaluate_choice_rejects_invalid_expected_answer(expected):
 
 def test_evaluate_choice_respects_available_options():
     assert evaluate_choice("E", "B", labels="ABCD") == (0, False)
+
+
+def test_summarize_results_counts_invalid_answers_in_total():
+    results = [(1, True), (0, True), (0, False), (1, True)]
+
+    assert summarize_results(results) == {
+        "total": 4,
+        "correct": 2,
+        "invalid": 1,
+        "accuracy": 0.5,
+        "invalid_rate": 0.25,
+    }
+
+
+def test_summarize_results_all_correct():
+    summary = summarize_results([(1, True), (1, True)])
+
+    assert summary["accuracy"] == 1.0
+    assert summary["invalid_rate"] == 0.0
+
+
+def test_summarize_results_all_invalid():
+    summary = summarize_results([(0, False), (0, False)])
+
+    assert summary["accuracy"] == 0.0
+    assert summary["invalid_rate"] == 1.0
+
+
+def test_summarize_results_rejects_empty_input():
+    with pytest.raises(ValueError):
+        summarize_results([])
