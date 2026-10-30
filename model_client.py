@@ -1,0 +1,62 @@
+from typing import Any
+
+import httpx
+
+
+class ModelClientError(Exception):
+    """Model servisiyle iletişim sırasında oluşan hata."""
+
+
+class AigencyClient:
+    def __init__(
+        self,
+        base_url: str,
+        token: str,
+        assistant_id: int,
+    ) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.token = token
+        self.assistant_id = assistant_id
+
+    def ask(self, question: str) -> dict[str, Any]:
+        if not question.strip():
+            raise ModelClientError("Soru boş olamaz.")
+
+        try:
+            response = httpx.post(
+                f"{self.base_url}/newChat/{self.assistant_id}/{self.token}",
+                headers={"User-Agent": "Terazi-Staj/0.1"},
+                json={"message": question},
+                timeout=60.0,
+                follow_redirects=False,
+            )
+        except httpx.TimeoutException:
+            raise ModelClientError(
+                "Model isteği zaman aşımına uğradı; "
+                "sunucuda işlenip işlenmediği bilinmiyor."
+            ) from None
+        except httpx.RequestError:
+            raise ModelClientError("Model servisiyle iletişim kurulamadı.") from None
+
+        if not response.is_success:
+            raise ModelClientError(
+                f"Model servisi HTTP {response.status_code} döndürdü."
+            )
+
+        try:
+            data = response.json()
+        except ValueError:
+            raise ModelClientError("Model servisi geçerli JSON döndürmedi.") from None
+
+        if not isinstance(data, dict) or data.get("status") is not True:
+            raise ModelClientError(
+                "Model servisi başarılı bir işlem sonucu döndürmedi."
+            )
+
+        if not isinstance(data.get("message"), str):
+            raise ModelClientError("Yanıtta cevap metni bulunamadı.")
+
+        if not isinstance(data.get("chat_id"), str):
+            raise ModelClientError("Yanıtta sohbet kimliği bulunamadı.")
+
+        return data
