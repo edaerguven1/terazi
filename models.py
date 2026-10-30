@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import (
+    JSON,
     CheckConstraint,
     DateTime,
     Float,
@@ -41,14 +42,36 @@ class Benchmark(Base):
 class Question(Base):
     __tablename__ = "questions"
 
+    __table_args__ = (
+        UniqueConstraint(
+            "benchmark_id",
+            "source_id",
+            name="uq_questions_benchmark_source",
+        ),
+    )
+
     id: Mapped[int] = mapped_column(primary_key=True)
+
     benchmark_id: Mapped[int] = mapped_column(
         ForeignKey("benchmarks.id"),
         nullable=False,
         index=True,
     )
+
     question_text: Mapped[str] = mapped_column(Text, nullable=False)
     expected_answer: Mapped[str] = mapped_column(Text, nullable=False)
+
+    passage: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    choices: Mapped[list[str] | None] = mapped_column(
+        JSON,
+        nullable=True,
+    )
+
+    source_id: Mapped[str | None] = mapped_column(
+        String(200),
+        nullable=True,
+    )
 
 
 class Run(Base):

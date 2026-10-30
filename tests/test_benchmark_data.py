@@ -1,6 +1,8 @@
 import pytest
+from sqlalchemy.exc import IntegrityError
 
 from benchmark_data import convert_belebele_record
+from models import Benchmark, Question
 
 
 @pytest.fixture
@@ -44,3 +46,65 @@ def test_convert_rejects_invalid_answer_number(record, answer):
 
     with pytest.raises(ValueError):
         convert_belebele_record(record, source_id="deneme:0")
+
+
+def test_converted_question_can_be_saved(db_session, record):
+    converted = convert_belebele_record(
+        record,
+        source_id="deneme:0",
+    )
+
+    benchmark = Benchmark(name="Veri yükleme testi")
+    db_session.add(benchmark)
+    db_session.flush()
+
+    question = Question(
+        benchmark_id=benchmark.id,
+        question_text=converted.question,
+        expected_answer="ABCD"[converted.correct_index],
+        passage=converted.passage,
+        choices=list(converted.choices),
+        source_id=converted.source_id,
+    )
+
+    db_session.add(question)
+    db_session.flush()
+
+    question_id = question.id
+    db_session.expire_all()
+
+    saved = db_session.get(Question, question_id)
+
+    assert saved is not None
+    assert saved.question_text == converted.question
+    assert saved.expected_answer == "B"
+    assert saved.passage == converted.passage
+    assert saved.choices == ["İstanbul", "Ankara", "İzmir", "Bursa"]
+    assert saved.source_id == "deneme:0"
+
+
+def test_duplicate_source_in_same_benchmark_is_rejected(db_session):
+    benchmark = Benchmark(name="Tekrarlı soru testi")
+    db_session.add(benchmark)
+    db_session.flush()
+
+    first = Question(
+        benchmark_id=benchmark.id,
+        question_text="Deneme sorusu?",
+        expected_answer="A",
+        source_id="deneme:0",
+    )
+    db_session.add(first)
+    db_session.flush()
+
+    with pytest.raises(IntegrityError) as error, db_session.begin_nested():
+        duplicate = Question(
+            benchmark_id=benchmark.id,
+            question_text="Deneme sorusu?",
+            expected_answer="A",
+            source_id="deneme:0",
+        )
+        db_session.add(duplicate)
+        db_session.flush()
+
+    assert error.value.orig.diag.constraint_name == "uq_questions_benchmark_source"
