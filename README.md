@@ -163,6 +163,27 @@ Bu betik uygulama veritabanında yeni model, kıyaslama seti,
 soru ve koşu kayıtları oluşturur. Gerçek model cevabını kaydeder
 ve yeni oturumdan geri okur. Her çalıştırma yeni kayıtlar oluşturur.
 
+### Aynı sorunun tekrar gönderilmesini önleme
+
+`ask_and_save_answer(session_factory, client, run_id, question_id)`
+cevabın kimliğini (`int`) döndürür. Betik bu akışı kullanır.
+Önce `question_executions` tablosunda koşu ve soru için benzersiz
+bir `processing` kaydı oluşturulup commit edilir. Sonra oturum
+kapatılır ve model çağrılır. Cevap ve `completed` durumu yeni bir
+transaction içinde birlikte kaydedilir.
+
+Aynı koşu ve soru için eşzamanlı ikinci istek modele gönderilmez.
+Çağrı veya cevap kaydı başarısız olursa işlem `uncertain` olarak
+işaretlenir ve otomatik tekrar yapılmaz. Veritabanına erişilemiyorsa
+veya süreç aniden kapanırsa kayıt `processing` kalabilir; bu durum
+da yeniden çağrıyı engeller. Bu kayıtlar zaman aşımıyla otomatik
+silinmez. Tekrar denemeden önce sağlayıcıdaki işlem sonucu ve yerel
+kayıtlar incelenmelidir; kredi iadesi veya sağlayıcı tarafında tam
+bir kez işleme garantisi verilmez.
+
+Testler gerçek API çağırmadan başarı, hata, transaction geri alma
+ve iki ayrı PostgreSQL bağlantısıyla eşzamanlı sahiplenmeyi sınar.
+
 ### İstem ve çıktı örnekleri
 
 ```powershell

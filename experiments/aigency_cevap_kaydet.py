@@ -49,14 +49,12 @@ def main() -> None:
     print("Hazırlanan soru ID:", question_id)
 
     # Gerçek modeli çağır ve cevabı servis üzerinden kaydet.
-    with SessionLocal() as db:
-        answer = ask_and_save_answer(
-            db=db,
-            client=client,
-            run_id=run_id,
-            question_id=question_id,
-        )
-        answer_id = answer.id
+    answer_id = ask_and_save_answer(
+        session_factory=SessionLocal,
+        client=client,
+        run_id=run_id,
+        question_id=question_id,
+    )
 
     # Yeni oturum açarak kaydın veritabanında olduğunu doğrula.
     with SessionLocal() as db:

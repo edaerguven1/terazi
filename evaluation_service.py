@@ -79,74 +79,46 @@ def claim_question_execution(
 
 
 def ask_and_save_answer(
-    db: Session,
+    session_factory: sessionmaker[Session],
     client: AigencyClient,
     run_id: int,
     question_id: int,
-) -> Answer:
-    run, question = validate_run_question(
-        db,
-        run_id,
-        question_id,
-    )
-
-    statement = select(Answer).where(
-        Answer.run_id == run.id,
-        Answer.question_id == question.id,
-    )
-    existing_answer = db.scalar(statement)
-
-    if existing_answer is not None:
-        raise ValueError("Bu koşuda soru zaten cevaplanmış.")
-
-    model = db.get(Model, run.model_id)
-
-    if model is None:
-        raise ValueError("Koşunun model kaydı bulunamadı.")
-
-    if model.provider != "aigency":
-        raise ValueError("Modelin sağlayıcısı AIGENCY değil.")
-
-    if model.assistant_id != client.assistant_id:
-        raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
-
-    logger.info(
-        "Soru model çağrısına hazır: run_id=%s question_id=%s model_id=%s",
-        run_id,
-        question_id,
-        run.model_id,
-    )
-
-    result = client.ask(question.question_text)
-
-    answer = Answer(
-        run_id=run.id,
-        question_id=question.id,
-        response_text=result["message"],
+) -> int:
+    """Soruyu bir kez sahiplenir; HTTP çağrısı boyunca DB oturumu tutmaz."""
+    prepared = prepare_question_execution(
+        session_factory, run_id, question_id, client.assistant_id
     )
 
     try:
-        db.add(answer)
-        db.commit()
-    except SQLAlchemyError:
-        db.rollback()
-        logger.error(
-            "Cevap kaydedilemedi: run_id=%s question_id=%s",
-            run_id,
-            question_id,
-        )
+        result = client.ask(prepared.question_text)
+        return save_execution_answer(session_factory, prepared, result["message"])
+    except Exception:
+        # Çağrı yapılmış olabilir. Yeniden göndererek ikinci kez ücretlendirmeyiz.
+        try:
+            mark_execution_uncertain(session_factory, prepared.execution_id)
+        except SQLAlchemyError:
+            # DB erişilemiyorsa kalıcı processing kaydı da tekrar çağrıyı engeller.
+            logger.error(
+                "İşlem durumu kaydedilemedi; otomatik tekrar yasak: execution_id=%s",
+                prepared.execution_id,
+            )
         raise
 
-    db.refresh(answer)
 
-    logger.info(
-        "Cevap kaydedildi: answer_id=%s run_id=%s question_id=%s",
-        answer.id,
-        run_id,
-        question_id,
+def mark_execution_uncertain(
+    session_factory: sessionmaker[Session],
+    execution_id: int,
+) -> None:
+    with session_factory.begin() as db:
+        execution = db.get(QuestionExecution, execution_id, with_for_update=True)
+        if execution is not None and execution.status == "processing":
+            execution.status = "uncertain"
+            execution.finished_at = datetime.now(UTC)
+
+    logger.warning(
+        "İşlem sonucu belirsiz; otomatik tekrar yasak: execution_id=%s",
+        execution_id,
     )
-
-    return answer
 
 
 def prepare_question_execution(

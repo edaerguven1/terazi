@@ -1,4 +1,5 @@
 import pytest
+from sqlalchemy.orm import sessionmaker
 
 from evaluation_service import (
     ask_and_save_answer,
@@ -7,7 +8,15 @@ from evaluation_service import (
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
 
 
-def test_ask_and_save_answer(db_session):
+@pytest.fixture
+def evaluation_factory(db_session):
+    return sessionmaker(
+        bind=db_session.bind,
+        join_transaction_mode="create_savepoint",
+    )
+
+
+def test_ask_and_save_answer(db_session, evaluation_factory):
     model = Model(
         name="Test modeli",
         provider="aigency",
@@ -38,14 +47,13 @@ def test_ask_and_save_answer(db_session):
             assert question_text == question.question_text
             return {"message": "Ankara"}
 
-    answer = ask_and_save_answer(
-        db=db_session,
+    answer_id = ask_and_save_answer(
+        session_factory=evaluation_factory,
         client=FakeClient(),
         run_id=run.id,
         question_id=question.id,
     )
 
-    answer_id = answer.id
     db_session.expire_all()
     saved_answer = db_session.get(Answer, answer_id)
 
@@ -55,7 +63,7 @@ def test_ask_and_save_answer(db_session):
     assert saved_answer.response_text == "Ankara"
 
 
-def test_rejects_question_from_another_benchmark(db_session):
+def test_rejects_question_from_another_benchmark(db_session, evaluation_factory):
     model = Model(
         name="Test modeli",
         provider="aigency",
@@ -81,19 +89,21 @@ def test_rejects_question_from_another_benchmark(db_session):
     db_session.flush()
 
     class UnexpectedClient:
+        assistant_id = 16
+
         def ask(self, question_text):
             pytest.fail("Yanlış sete ait soru modele gönderilmemeli.")
 
     with pytest.raises(ValueError, match="kıyaslama setine ait değil"):
         ask_and_save_answer(
-            db=db_session,
+            session_factory=evaluation_factory,
             client=UnexpectedClient(),
             run_id=run.id,
             question_id=question.id,
         )
 
 
-def test_rejects_already_answered_question(db_session):
+def test_rejects_already_answered_question(db_session, evaluation_factory):
     model = Model(
         name="Test modeli",
         provider="aigency",
@@ -126,19 +136,21 @@ def test_rejects_already_answered_question(db_session):
     db_session.flush()
 
     class UnexpectedClient:
+        assistant_id = 16
+
         def ask(self, question_text):
             pytest.fail("Cevaplanmış soru tekrar gönderilmemeli.")
 
     with pytest.raises(ValueError, match="zaten cevaplanmış"):
         ask_and_save_answer(
-            db=db_session,
+            session_factory=evaluation_factory,
             client=UnexpectedClient(),
             run_id=run.id,
             question_id=question.id,
         )
 
 
-def test_rejects_mismatched_assistant(db_session):
+def test_rejects_mismatched_assistant(db_session, evaluation_factory):
     model = Model(
         name="Alparslan",
         provider="aigency",
@@ -170,7 +182,7 @@ def test_rejects_mismatched_assistant(db_session):
 
     with pytest.raises(ValueError, match="asistan kimliği eşleşmiyor"):
         ask_and_save_answer(
-            db=db_session,
+            session_factory=evaluation_factory,
             client=UnexpectedClient(),
             run_id=run.id,
             question_id=question.id,

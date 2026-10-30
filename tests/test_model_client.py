@@ -1,6 +1,7 @@
+import logging
+
 import httpx
 import pytest
-import logging
 
 from model_client import AigencyClient, ModelClientError, RateLimitError
 
@@ -314,6 +315,7 @@ def test_get_credit_preserves_rate_limit_without_retrying(monkeypatch):
     assert error.value.retry_after == "30"
     assert call_count == 1
     assert waits == []
+
 
 @pytest.mark.parametrize("timeout", [False, True])
 def test_ask_logs_without_exposing_sensitive_data(
