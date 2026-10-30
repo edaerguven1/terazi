@@ -1,0 +1,121 @@
+import pytest
+
+from evaluation_service import ask_and_save_answer
+from models import Answer, Benchmark, Model, Question, Run
+
+
+def test_ask_and_save_answer(db_session):
+    model = Model(name="Test modeli")
+    benchmark = Benchmark(name="Test soru seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    question = Question(
+        benchmark_id=benchmark.id,
+        question_text="Türkiye'nin başkenti neresidir?",
+        expected_answer="Ankara",
+    )
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+
+    db_session.add_all([question, run])
+    db_session.flush()
+
+    class FakeClient:
+        def ask(self, question_text):
+            assert question_text == question.question_text
+            return {"message": "Ankara"}
+
+    answer = ask_and_save_answer(
+        db=db_session,
+        client=FakeClient(),
+        run_id=run.id,
+        question_id=question.id,
+    )
+
+    answer_id = answer.id
+    db_session.expire_all()
+    saved_answer = db_session.get(Answer, answer_id)
+
+    assert saved_answer is not None
+    assert saved_answer.run_id == run.id
+    assert saved_answer.question_id == question.id
+    assert saved_answer.response_text == "Ankara"
+
+
+def test_rejects_question_from_another_benchmark(db_session):
+    model = Model(name="Test modeli")
+    run_benchmark = Benchmark(name="Koşunun seti")
+    other_benchmark = Benchmark(name="Başka set")
+
+    db_session.add_all([model, run_benchmark, other_benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=run_benchmark.id,
+    )
+    question = Question(
+        benchmark_id=other_benchmark.id,
+        question_text="2 + 2 kaçtır?",
+        expected_answer="4",
+    )
+
+    db_session.add_all([run, question])
+    db_session.flush()
+
+    class UnexpectedClient:
+        def ask(self, question_text):
+            pytest.fail("Yanlış sete ait soru modele gönderilmemeli.")
+
+    with pytest.raises(ValueError, match="kıyaslama setine ait değil"):
+        ask_and_save_answer(
+            db=db_session,
+            client=UnexpectedClient(),
+            run_id=run.id,
+            question_id=question.id,
+        )
+
+
+def test_rejects_already_answered_question(db_session):
+    model = Model(name="Test modeli")
+    benchmark = Benchmark(name="Test seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    question = Question(
+        benchmark_id=benchmark.id,
+        question_text="Türkiye'nin başkenti neresidir?",
+        expected_answer="Ankara",
+    )
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+
+    db_session.add_all([question, run])
+    db_session.flush()
+
+    existing_answer = Answer(
+        run_id=run.id,
+        question_id=question.id,
+        response_text="Ankara",
+    )
+    db_session.add(existing_answer)
+    db_session.flush()
+
+    class UnexpectedClient:
+        def ask(self, question_text):
+            pytest.fail("Cevaplanmış soru tekrar gönderilmemeli.")
+
+    with pytest.raises(ValueError, match="zaten cevaplanmış"):
+        ask_and_save_answer(
+            db=db_session,
+            client=UnexpectedClient(),
+            run_id=run.id,
+            question_id=question.id,
+        )
