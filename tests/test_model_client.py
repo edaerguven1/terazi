@@ -105,3 +105,85 @@ def test_ask_handles_rate_limit_without_retrying(monkeypatch):
 
     assert error.value.retry_after == "30"
     assert call_count == 1
+
+
+def test_get_credit_retries_connection_error(monkeypatch):
+    call_count = 0
+    waits = []
+
+    def fake_get(*args, **kwargs):
+        nonlocal call_count
+        call_count += 1
+
+        if call_count == 1:
+            raise httpx.ConnectError("Test bağlantı hatası")
+
+        return httpx.Response(
+            status_code=200,
+            json={"credit": 100000},
+        )
+
+    monkeypatch.setattr("model_client.httpx.get", fake_get)
+    monkeypatch.setattr("model_client.time.sleep", waits.append)
+
+    client = AigencyClient(
+        base_url="https://example.test",
+        token="fake-test-token",
+        assistant_id=16,
+    )
+
+    result = client.get_credit()
+
+    assert result["credit"] == 100000
+    assert call_count == 2
+    assert waits == [1]
+
+
+def test_get_credit_stops_after_three_attempts(monkeypatch):
+    call_count = 0
+    waits = []
+
+    def fake_get(*args, **kwargs):
+        nonlocal call_count
+        call_count += 1
+        raise httpx.ConnectError("Test bağlantı hatası")
+
+    monkeypatch.setattr("model_client.httpx.get", fake_get)
+    monkeypatch.setattr("model_client.time.sleep", waits.append)
+
+    client = AigencyClient(
+        base_url="https://example.test",
+        token="fake-test-token",
+        assistant_id=16,
+    )
+
+    with pytest.raises(ModelClientError, match="3 denemede"):
+        client.get_credit()
+
+    assert call_count == 3
+    assert waits == [1, 2]
+
+
+def test_get_credit_does_not_retry_401(monkeypatch):
+    call_count = 0
+    waits = []
+
+    def fake_get(*args, **kwargs):
+        nonlocal call_count
+        call_count += 1
+        return httpx.Response(status_code=401)
+
+    monkeypatch.setattr("model_client.httpx.get", fake_get)
+    monkeypatch.setattr("model_client.time.sleep", waits.append)
+
+    client = AigencyClient(
+        base_url="https://example.test",
+        token="fake-test-token",
+        assistant_id=16,
+    )
+
+    with pytest.raises(ModelClientError, match="HTTP 401"):
+        client.get_credit()
+
+    assert call_count == 1
+    assert waits == []

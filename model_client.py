@@ -1,3 +1,4 @@
+import time
 from typing import Any
 
 import httpx
@@ -71,5 +72,52 @@ class AigencyClient:
 
         if not isinstance(data.get("chat_id"), str):
             raise ModelClientError("Yanıtta sohbet kimliği bulunamadı.")
+
+        return data
+
+    def get_credit(self) -> dict[str, Any]:
+        max_attempts = 3
+
+        for attempt in range(max_attempts):
+            try:
+                response = httpx.get(
+                    f"{self.base_url}/credit/{self.token}",
+                    headers={"User-Agent": "Terazi-Staj/0.1"},
+                    timeout=20.0,
+                    follow_redirects=False,
+                )
+            except httpx.RequestError:
+                if attempt == max_attempts - 1:
+                    raise ModelClientError(
+                        "Bakiye sorgusuna 3 denemede ulaşılamadı."
+                    ) from None
+            else:
+                if response.status_code == 429:
+                    raise RateLimitError(
+                        retry_after=response.headers.get("Retry-After"),
+                    )
+
+                if response.status_code not in (502, 503, 504):
+                    break
+
+                if attempt == max_attempts - 1:
+                    raise ModelClientError(
+                        "Bakiye servisi geçici hatadan sonra düzelmedi."
+                    )
+
+            time.sleep(2**attempt)
+
+        if not response.is_success:
+            raise ModelClientError(
+                f"Bakiye servisi HTTP {response.status_code} döndürdü."
+            )
+
+        try:
+            data = response.json()
+        except ValueError:
+            raise ModelClientError("Bakiye servisi geçerli JSON döndürmedi.") from None
+
+        if not isinstance(data, dict):
+            raise ModelClientError("Bakiye yanıtının yapısı geçersiz.")
 
         return data
