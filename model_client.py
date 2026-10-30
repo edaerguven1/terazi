@@ -7,6 +7,14 @@ class ModelClientError(Exception):
     """Model servisiyle iletişim sırasında oluşan hata."""
 
 
+class RateLimitError(ModelClientError):
+    """API'nin istek hız sınırına ulaşıldı."""
+
+    def __init__(self, retry_after: str | None = None) -> None:
+        super().__init__("API hız sınırına ulaşıldı. Daha sonra tekrar deneyin.")
+        self.retry_after = retry_after
+
+
 class AigencyClient:
     def __init__(
         self,
@@ -37,6 +45,11 @@ class AigencyClient:
             ) from None
         except httpx.RequestError:
             raise ModelClientError("Model servisiyle iletişim kurulamadı.") from None
+
+        if response.status_code == 429:
+            raise RateLimitError(
+                retry_after=response.headers.get("Retry-After"),
+            )
 
         if not response.is_success:
             raise ModelClientError(

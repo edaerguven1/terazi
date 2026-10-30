@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from model_client import AigencyClient, ModelClientError
+from model_client import AigencyClient, ModelClientError, RateLimitError
 
 
 def test_ask_returns_answer(monkeypatch):
@@ -78,3 +78,30 @@ def test_ask_handles_timeout(monkeypatch):
 
     with pytest.raises(ModelClientError, match="zaman aşımına uğradı"):
         client.ask("Merhaba")
+
+
+def test_ask_handles_rate_limit_without_retrying(monkeypatch):
+    call_count = 0
+
+    def fake_post(*args, **kwargs):
+        nonlocal call_count
+        call_count += 1
+
+        return httpx.Response(
+            status_code=429,
+            headers={"Retry-After": "30"},
+        )
+
+    monkeypatch.setattr("model_client.httpx.post", fake_post)
+
+    client = AigencyClient(
+        base_url="https://example.test",
+        token="fake-test-token",
+        assistant_id=16,
+    )
+
+    with pytest.raises(RateLimitError, match="hız sınırına") as error:
+        client.ask("Merhaba")
+
+    assert error.value.retry_after == "30"
+    assert call_count == 1
