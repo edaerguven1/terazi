@@ -1,0 +1,293 @@
+import pytest
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+
+import evaluation_runner
+from evaluation_runner import evaluate_question, evaluate_run
+from model_client import ModelClientError
+from models import Answer, Question, QuestionExecution, Run, Score
+from scoring_service import score_saved_answer
+
+
+def test_evaluate_question_saves_answer_and_scores(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.question_text = "Türkiye'nin başkenti neresidir?"
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    calls = []
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            calls.append(prompt)
+            assert "Ankara, Türkiye'nin başkentidir." in prompt
+            assert "B) Ankara" in prompt
+            return {"message": "B"}
+
+    answer_id = evaluate_question(
+        session_factory=session_factory,
+        client=FakeClient(),
+        run_id=run_id,
+        question_id=question_id,
+    )
+
+    with session_factory() as db:
+        answer = db.get(Answer, answer_id)
+        assert answer is not None
+        assert answer.response_text == "B"
+
+        scores = db.scalars(select(Score).where(Score.answer_id == answer_id)).all()
+
+        assert {score.metric_name: score.value for score in scores} == {
+            "accuracy": 1.0,
+            "format_valid": 1.0,
+        }
+
+        execution = db.scalar(
+            select(QuestionExecution).where(
+                QuestionExecution.run_id == run_id,
+                QuestionExecution.question_id == question_id,
+            )
+        )
+
+        assert execution is not None
+        assert execution.status == "completed"
+
+    assert len(calls) == 1
+
+
+def test_scoring_failure_preserves_answer(
+    session_factory,
+    question_ids,
+    monkeypatch,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    calls = []
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            calls.append(prompt)
+            return {"message": "B"}
+
+    def broken_scoring(db, answer_id):
+        raise SQLAlchemyError("Puanlama kaydı başarısız.")
+
+    monkeypatch.setattr(
+        evaluation_runner,
+        "score_saved_answer",
+        broken_scoring,
+    )
+
+    with pytest.raises(SQLAlchemyError):
+        evaluate_question(
+            session_factory,
+            FakeClient(),
+            run_id,
+            question_id,
+        )
+
+    with session_factory() as db:
+        answer = db.scalar(
+            select(Answer).where(
+                Answer.run_id == run_id,
+                Answer.question_id == question_id,
+            )
+        )
+
+        assert answer is not None
+        assert answer.response_text == "B"
+        answer_id = answer.id
+
+        assert db.scalar(select(Score).where(Score.answer_id == answer_id)) is None
+
+    with session_factory.begin() as db:
+        result = score_saved_answer(db, answer_id)
+
+    assert result == (1, True)
+    assert len(calls) == 1
+
+
+def test_evaluate_run_completes_all_questions(
+    session_factory,
+    question_ids,
+):
+    _, benchmark_id, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        first = db.get(Question, question_id)
+        first.passage = "Ankara, Türkiye'nin başkentidir."
+        first.question_text = "Türkiye'nin başkenti neresidir?"
+        first.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        first.expected_answer = "B"
+
+        second = Question(
+            benchmark_id=benchmark_id,
+            passage="Paris, Fransa'nın başkentidir.",
+            question_text="Fransa'nın başkenti neresidir?",
+            choices=["Lyon", "Paris", "Nice", "Marsilya"],
+            expected_answer="B",
+        )
+        db.add(second)
+        db.flush()
+
+        expected_question_ids = [first.id, second.id]
+
+    calls = []
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            calls.append(prompt)
+            return {"message": "B"}
+
+    answer_ids = evaluate_run(
+        session_factory=session_factory,
+        client=FakeClient(),
+        run_id=run_id,
+    )
+
+    assert len(calls) == 2
+    assert len(answer_ids) == 2
+
+    with session_factory() as db:
+        run = db.get(Run, run_id)
+        assert run.status == "completed"
+
+        answers = [db.get(Answer, answer_id) for answer_id in answer_ids]
+
+        assert [answer.question_id for answer in answers] == expected_question_ids
+        assert all(answer.run_id == run_id for answer in answers)
+
+        for answer_id in answer_ids:
+            scores = db.scalars(select(Score).where(Score.answer_id == answer_id)).all()
+
+            assert {score.metric_name: score.value for score in scores} == {
+                "accuracy": 1.0,
+                "format_valid": 1.0,
+            }
+
+
+def test_failed_run_reuses_saved_answer(
+    session_factory,
+    question_ids,
+    monkeypatch,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    calls = []
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            calls.append(prompt)
+            return {"message": "B"}
+
+    def broken_scoring(db, answer_id):
+        raise SQLAlchemyError("Puanlama başarısız.")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            evaluation_runner,
+            "score_saved_answer",
+            broken_scoring,
+        )
+
+        with pytest.raises(SQLAlchemyError):
+            evaluate_run(session_factory, FakeClient(), run_id)
+
+    with session_factory() as db:
+        assert db.get(Run, run_id).status == "failed"
+
+        saved_answer_id = db.scalar(
+            select(Answer.id).where(
+                Answer.run_id == run_id,
+                Answer.question_id == question_id,
+            )
+        )
+        assert saved_answer_id is not None
+
+    answer_ids = evaluate_run(session_factory, FakeClient(), run_id)
+
+    assert answer_ids == [saved_answer_id]
+    assert len(calls) == 1
+
+    with session_factory() as db:
+        assert db.get(Run, run_id).status == "completed"
+
+        scores = db.scalars(
+            select(Score).where(Score.answer_id == saved_answer_id)
+        ).all()
+
+        assert {score.metric_name: score.value for score in scores} == {
+            "accuracy": 1.0,
+            "format_valid": 1.0,
+        }
+
+
+def test_failed_model_call_is_not_repeated(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    calls = []
+
+    class FailingClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            calls.append(prompt)
+            raise ModelClientError("Model yanıtı alınamadı.")
+
+    with pytest.raises(ModelClientError):
+        evaluate_run(session_factory, FailingClient(), run_id)
+
+    with session_factory() as db:
+        assert db.get(Run, run_id).status == "failed"
+
+        execution = db.scalar(
+            select(QuestionExecution).where(
+                QuestionExecution.run_id == run_id,
+                QuestionExecution.question_id == question_id,
+            )
+        )
+        assert execution.status == "uncertain"
+
+        assert db.scalar(select(Answer).where(Answer.run_id == run_id)) is None
+
+    with pytest.raises(ValueError, match="işleme kaydı zaten mevcut"):
+        evaluate_run(session_factory, FailingClient(), run_id)
+
+    assert len(calls) == 1
