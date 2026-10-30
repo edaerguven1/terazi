@@ -3,6 +3,7 @@ from pathlib import Path
 
 from huggingface_hub import hf_hub_download
 
+from benchmark_data import convert_belebele_record
 from prompts import build_reading_prompt
 
 REVISION = "7899cdfa4e1e0d733fd77c848e2c273cb1d32be2"
@@ -32,13 +33,18 @@ def main() -> None:
 
     correct_index = int(first["correct_answer_num"]) - 1
     print("Doğru seçenek:", "ABCD"[correct_index])
-    choices = [first[f"mc_answer{number}"] for number in range(1, 5)]
+    question = convert_belebele_record(
+        first,
+        source_id=f"belebele:{REVISION}:tur_Latn:0",
+    )
 
     prompt = build_reading_prompt(
-        passage=first["flores_passage"],
-        question=first["question"],
-        choices=choices,
+        passage=question.passage,
+        question=question.question,
+        choices=list(question.choices),
     )
+
+    print("Kaynak kimliği:", question.source_id)
 
     print("\nMODELE GÖNDERİLECEK İSTEM:\n")
     print(prompt)
