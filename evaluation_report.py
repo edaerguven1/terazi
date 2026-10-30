@@ -1,0 +1,82 @@
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from models import Answer, Question, Run, Score
+from scoring import summarize_results
+
+
+def get_run_results(
+    db: Session,
+    run_id: int,
+) -> list[dict[str, str | int | float | None]]:
+    run = db.get(Run, run_id)
+
+    if run is None:
+        raise ValueError("Koşu bulunamadı.")
+
+    if run.status != "completed":
+        raise ValueError("Sonuç raporu için koşu tamamlanmış olmalı.")
+
+    answers = db.execute(
+        select(Answer, Question)
+        .join(Question, Answer.question_id == Question.id)
+        .where(Answer.run_id == run_id)
+        .order_by(Question.id)
+    ).all()
+
+    scores = db.scalars(
+        select(Score)
+        .join(Answer, Score.answer_id == Answer.id)
+        .where(Answer.run_id == run_id)
+    ).all()
+
+    metrics = {(score.answer_id, score.metric_name): score.value for score in scores}
+
+    results = []
+
+    for answer, question in answers:
+        accuracy = metrics.get((answer.id, "accuracy"))
+        format_valid = metrics.get((answer.id, "format_valid"))
+
+        if accuracy is None or format_valid is None:
+            raise ValueError("Cevabın puanları eksik.")
+
+        results.append(
+            {
+                "question_id": question.id,
+                "answer_id": answer.id,
+                "source_id": question.source_id,
+                "response": answer.response_text,
+                "expected": question.expected_answer,
+                "accuracy": accuracy,
+                "format_valid": format_valid,
+            }
+        )
+
+    return results
+
+
+def summarize_run(
+    db: Session,
+    run_id: int,
+) -> dict[str, int | float]:
+    rows = get_run_results(db, run_id)
+
+    results = []
+
+    for row in rows:
+        accuracy = row["accuracy"]
+        format_valid = row["format_valid"]
+
+        if accuracy not in (0.0, 1.0) or format_valid not in (0.0, 1.0):
+            raise ValueError("Kayıtlı puanlar 0 veya 1 olmalı.")
+
+        if accuracy == 1.0 and format_valid == 0.0:
+            raise ValueError("Geçersiz yanıt doğru olarak puanlanamaz.")
+
+        results.append((int(accuracy), format_valid == 1.0))
+
+    summary = summarize_results(results)
+    summary["wrong"] = summary["total"] - summary["correct"] - summary["invalid"]
+
+    return summary
