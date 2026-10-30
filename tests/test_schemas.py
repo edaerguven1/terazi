@@ -54,3 +54,14 @@ def test_name_trims_surrounding_whitespace(schema):
     data = schema(name="  Deneme adı  ")
 
     assert data.name == "Deneme adı"
+
+
+@pytest.mark.parametrize("schema", [ModelCreate, ModelUpdate])
+@pytest.mark.parametrize("assistant_id", [0, -1, "16", True])
+def test_model_rejects_invalid_assistant_id(schema, assistant_id):
+    with pytest.raises(ValidationError):
+        schema(
+            name="Test modeli",
+            provider="aigency",
+            assistant_id=assistant_id,
+        )

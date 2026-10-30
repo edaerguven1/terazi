@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -31,11 +31,35 @@ logger = logging.getLogger(__name__)
 class ModelCreate(BaseModel):
     name: Name
     description: str | None = None
+    provider: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=50,
+            ),
+        ]
+        | None
+    ) = None
+    assistant_id: int | None = Field(default=None, strict=True, gt=0)
 
 
 class ModelUpdate(BaseModel):
     name: Name | None = None
     description: str | None = None
+    provider: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=50,
+            ),
+        ]
+        | None
+    ) = None
+    assistant_id: int | None = Field(default=None, strict=True, gt=0)
 
 
 class BenchmarkCreate(BaseModel):
@@ -54,6 +78,8 @@ class ModelResponse(BaseModel):
     id: int
     name: str
     description: str | None = None
+    provider: str | None = None
+    assistant_id: int | None = None
 
 
 class BenchmarkResponse(BaseModel):
@@ -88,6 +114,8 @@ def create_model(
     new_model = Model(
         name=model.name,
         description=model.description,
+        provider=model.provider,
+        assistant_id=model.assistant_id,
     )
 
     db.add(new_model)

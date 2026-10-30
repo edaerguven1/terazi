@@ -177,3 +177,54 @@ def test_delete_model_with_run_returns_409(client, db_session):
     fetched = client.get(f"/models/{model_id}")
     assert fetched.status_code == 200
     assert fetched.json()["id"] == model_id
+
+
+def test_create_model_saves_provider_and_assistant_id(client):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Alparslan",
+            "provider": "aigency",
+            "assistant_id": 16,
+        },
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+    assert data["provider"] == "aigency"
+    assert data["assistant_id"] == 16
+
+    fetched = client.get(f"/models/{data['id']}")
+
+    assert fetched.status_code == 200
+    assert fetched.json()["provider"] == "aigency"
+    assert fetched.json()["assistant_id"] == 16
+
+
+def test_update_model_saves_provider_and_assistant_id(client):
+    created = client.post(
+        "/models",
+        json={"name": "Bağlantısı hazırlanacak model"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    response = client.patch(
+        f"/models/{model_id}",
+        json={
+            "provider": "aigency",
+            "assistant_id": 16,
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["provider"] == "aigency"
+    assert response.json()["assistant_id"] == 16
+    assert response.json()["name"] == "Bağlantısı hazırlanacak model"
+
+    fetched = client.get(f"/models/{model_id}")
+
+    assert fetched.status_code == 200
+    assert fetched.json()["provider"] == "aigency"
+    assert fetched.json()["assistant_id"] == 16
