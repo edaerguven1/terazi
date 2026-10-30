@@ -3,7 +3,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from model_client import AigencyClient
-from models import Answer, Question, Run
+from models import Answer, Model, Question, Run
 
 
 def validate_run_question(
@@ -47,6 +47,17 @@ def ask_and_save_answer(
 
     if existing_answer is not None:
         raise ValueError("Bu koşuda soru zaten cevaplanmış.")
+
+    model = db.get(Model, run.model_id)
+
+    if model is None:
+        raise ValueError("Koşunun model kaydı bulunamadı.")
+
+    if model.provider != "aigency":
+        raise ValueError("Modelin sağlayıcısı AIGENCY değil.")
+
+    if model.assistant_id != client.assistant_id:
+        raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
 
     result = client.ask(question.question_text)
 

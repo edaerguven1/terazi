@@ -5,7 +5,11 @@ from models import Answer, Benchmark, Model, Question, Run
 
 
 def test_ask_and_save_answer(db_session):
-    model = Model(name="Test modeli")
+    model = Model(
+        name="Test modeli",
+        provider="aigency",
+        assistant_id=16,
+    )
     benchmark = Benchmark(name="Test soru seti")
 
     db_session.add_all([model, benchmark])
@@ -25,6 +29,8 @@ def test_ask_and_save_answer(db_session):
     db_session.flush()
 
     class FakeClient:
+        assistant_id = 16
+
         def ask(self, question_text):
             assert question_text == question.question_text
             return {"message": "Ankara"}
@@ -47,7 +53,11 @@ def test_ask_and_save_answer(db_session):
 
 
 def test_rejects_question_from_another_benchmark(db_session):
-    model = Model(name="Test modeli")
+    model = Model(
+        name="Test modeli",
+        provider="aigency",
+        assistant_id=16,
+    )
     run_benchmark = Benchmark(name="Koşunun seti")
     other_benchmark = Benchmark(name="Başka set")
 
@@ -81,7 +91,11 @@ def test_rejects_question_from_another_benchmark(db_session):
 
 
 def test_rejects_already_answered_question(db_session):
-    model = Model(name="Test modeli")
+    model = Model(
+        name="Test modeli",
+        provider="aigency",
+        assistant_id=16,
+    )
     benchmark = Benchmark(name="Test seti")
 
     db_session.add_all([model, benchmark])
@@ -113,6 +127,45 @@ def test_rejects_already_answered_question(db_session):
             pytest.fail("Cevaplanmış soru tekrar gönderilmemeli.")
 
     with pytest.raises(ValueError, match="zaten cevaplanmış"):
+        ask_and_save_answer(
+            db=db_session,
+            client=UnexpectedClient(),
+            run_id=run.id,
+            question_id=question.id,
+        )
+
+
+def test_rejects_mismatched_assistant(db_session):
+    model = Model(
+        name="Alparslan",
+        provider="aigency",
+        assistant_id=16,
+    )
+    benchmark = Benchmark(name="Test seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    question = Question(
+        benchmark_id=benchmark.id,
+        question_text="Türkiye'nin başkenti neresidir?",
+        expected_answer="Ankara",
+    )
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+
+    db_session.add_all([question, run])
+    db_session.flush()
+
+    class UnexpectedClient:
+        assistant_id = 277
+
+        def ask(self, question_text):
+            pytest.fail("Asistan eşleşmiyorsa istek gönderilmemeli.")
+
+    with pytest.raises(ValueError, match="asistan kimliği eşleşmiyor"):
         ask_and_save_answer(
             db=db_session,
             client=UnexpectedClient(),
