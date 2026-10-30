@@ -125,3 +125,66 @@ bağlantısı gerekir.
 
 Yöntem, sonuçlar ve sınırlamalar:
 [Tokenizasyon karşılaştırması](docs/tokenizasyon-karsilastirmasi.md)
+
+## AIGENCY model erişimi
+
+`.env.example` dosyasındaki AIGENCY alanlarını kendi `.env`
+dosyanızda doldurun. Gerçek API anahtarını Git’e eklemeyin.
+
+- `AIGENCY_BASE_URL`: API adresi.
+- `AIGENCY_API_TOKEN`: Uygulamaya ait erişim anahtarı.
+- `AIGENCY_ASSISTANT_ID`: Kullanılacak asistan kimliği.
+
+İsteklerde `User-Agent: Terazi-Staj/0.1` başlığı gönderilir.
+`newChat` çağrısı JSON gövdesi kullanır.
+
+### İlk model çağrısı
+
+```powershell
+python -m experiments.aigency_ilk_soru
+```
+
+### Cevabı PostgreSQL’e kaydetme denemesi
+
+```powershell
+python -m experiments.aigency_cevap_kaydet
+```
+
+Bu betik uygulama veritabanında yeni model, kıyaslama seti,
+soru ve koşu kayıtları oluşturur. Gerçek model cevabını kaydeder
+ve yeni oturumdan geri okur. Her çalıştırma yeni kayıtlar oluşturur.
+
+### İstem ve çıktı örnekleri
+
+```powershell
+python -m experiments.istem_tasarimi
+python -m experiments.yapili_cevap
+```
+
+İlk betik zero-shot ve few-shot için iki ayrı çağrı yapar.
+İkinci betik JSON biçiminde cevap ister ve modelin ürettiği
+metinden `answer` alanını doğrulayarak çıkarır.
+
+Bu betikler gerçek API kullanımı ve kredi tüketimi oluşturabilir.
+Yapılı cevap ayrıştırıcısı henüz kayıt servisine bağlı değildir;
+kayıt servisi modelin ham cevap metnini saklar.
+
+### Hata ve yeniden deneme davranışı
+
+- Model çağrısında zaman aşımı, HTTP ve yanıt biçimi hataları ele alınır.
+- HTTP 429, ayrı hata türüyle bildirilir; varsa Retry-After saklanır.
+- Yeni sohbet çağrıları otomatik tekrarlanmaz. Yanıt alınamasa bile
+  sunucu işlemi tamamlamış ve kredi tüketmiş olabilir.
+- Bakiye sorgusunda bağlantı hataları ve HTTP 502/503/504 için
+  en fazla üç deneme yapılır; aralarda 1 ve 2 saniye beklenir.
+- Bakiye sorgusunda HTTP 429 ve diğer HTTP hataları otomatik tekrarlanmaz.
+
+### Üretim ayarları sınırlaması
+
+İncelenen resmî API tanımında newChat için temperature,
+top_p ve çıktı uzunluğu parametreleri belgelenmiyor.
+
+Bu nedenle mevcut istemci bu ayarları göndermiyor ve
+üretim ayarlarının sabitlendiğini iddia etmiyoruz.
+Değerlendirmelerde kullanılacak ayarlar sağlayıcıyla
+netleştirilmelidir.
