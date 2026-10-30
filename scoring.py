@@ -44,3 +44,22 @@ def summarize_results(
         "accuracy": correct / total,
         "invalid_rate": invalid / total,
     }
+
+
+def rotate_choices(
+    choices: list[str],
+    correct_index: int,
+    shift: int,
+) -> tuple[list[str], int]:
+    if len(choices) < 2:
+        raise ValueError("En az iki seçenek gerekli.")
+
+    if not 0 <= correct_index < len(choices):
+        raise ValueError("Doğru seçenek indeksi geçersiz.")
+
+    shift = shift % len(choices)
+
+    rotated = choices[shift:] + choices[:shift]
+    new_correct_index = (correct_index - shift) % len(choices)
+
+    return rotated, new_correct_index

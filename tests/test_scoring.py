@@ -3,6 +3,7 @@ import pytest
 from scoring import (
     evaluate_choice,
     parse_choice,
+    rotate_choices,
     score_choice,
     summarize_results,
 )
@@ -86,3 +87,37 @@ def test_summarize_results_all_invalid():
 def test_summarize_results_rejects_empty_input():
     with pytest.raises(ValueError):
         summarize_results([])
+
+
+@pytest.mark.parametrize("shift", [0, 1, 2, 3, 4, 5, -1])
+def test_rotation_preserves_correct_answer(shift):
+    choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+
+    rotated, correct_index = rotate_choices(choices, 1, shift)
+
+    assert rotated[correct_index] == "Ankara"
+    assert sorted(rotated) == sorted(choices)
+    assert choices == ["İstanbul", "Ankara", "İzmir", "Bursa"]
+
+
+def test_rotation_moves_choices_left():
+    rotated, correct_index = rotate_choices(
+        ["İstanbul", "Ankara", "İzmir", "Bursa"],
+        correct_index=1,
+        shift=1,
+    )
+
+    assert rotated == ["Ankara", "İzmir", "Bursa", "İstanbul"]
+    assert correct_index == 0
+
+
+@pytest.mark.parametrize("choices", [[], ["Ankara"]])
+def test_rotation_rejects_too_few_choices(choices):
+    with pytest.raises(ValueError):
+        rotate_choices(choices, 0, 1)
+
+
+@pytest.mark.parametrize("correct_index", [-1, 4])
+def test_rotation_rejects_invalid_correct_index(correct_index):
+    with pytest.raises(ValueError):
+        rotate_choices(["İstanbul", "Ankara", "İzmir", "Bursa"], correct_index, 1)
