@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from scoring import rotate_choices
+
 
 @dataclass(frozen=True)
 class ReadingQuestion:
@@ -33,5 +35,26 @@ def convert_belebele_record(
         passage=passage,
         question=question,
         choices=choices,
+        correct_index=correct_index,
+    )
+
+
+def rotate_reading_question(
+    question: ReadingQuestion,
+    shift: int,
+) -> ReadingQuestion:
+    choices, correct_index = rotate_choices(
+        choices=list(question.choices),
+        correct_index=question.correct_index,
+        shift=shift,
+    )
+
+    normalized_shift = shift % len(question.choices)
+
+    return ReadingQuestion(
+        source_id=f"{question.source_id}:rotation:{normalized_shift}",
+        passage=question.passage,
+        question=question.question,
+        choices=tuple(choices),
         correct_index=correct_index,
     )

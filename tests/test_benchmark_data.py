@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from benchmark_data import convert_belebele_record
+from benchmark_data import convert_belebele_record, rotate_reading_question
 from benchmark_import import import_reading_questions
 from models import Benchmark, Question
 
@@ -140,3 +140,27 @@ def test_import_skips_existing_question(db_session, record):
     )
 
     assert count == 1
+
+
+@pytest.mark.parametrize(
+    ("shift", "expected_index"),
+    [(0, 1), (1, 0), (2, 3), (3, 2)],
+)
+def test_rotated_question_preserves_correct_answer(
+    record,
+    shift,
+    expected_index,
+):
+    original = convert_belebele_record(record, source_id="deneme:0")
+
+    rotated = rotate_reading_question(original, shift)
+
+    assert rotated.correct_index == expected_index
+    assert rotated.choices[rotated.correct_index] == "Ankara"
+    assert rotated.source_id == f"deneme:0:rotation:{shift}"
+
+    assert rotated.passage == original.passage
+    assert rotated.question == original.question
+
+    assert original.correct_index == 1
+    assert original.choices == ("İstanbul", "Ankara", "İzmir", "Bursa")
