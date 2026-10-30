@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from model_client import AigencyClient
 from models import Answer, Model, Question, QuestionExecution, Run
+from prompts import build_reading_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -86,18 +87,27 @@ def ask_and_save_answer(
 ) -> int:
     """Soruyu bir kez sahiplenir; HTTP çağrısı boyunca DB oturumu tutmaz."""
     prepared = prepare_question_execution(
-        session_factory, run_id, question_id, client.assistant_id
+        session_factory,
+        run_id,
+        question_id,
+        client.assistant_id,
     )
 
     try:
         result = client.ask(prepared.question_text)
-        return save_execution_answer(session_factory, prepared, result["message"])
+        return save_execution_answer(
+            session_factory,
+            prepared,
+            result["message"],
+        )
     except Exception:
-        # Çağrı yapılmış olabilir. Yeniden göndererek ikinci kez ücretlendirmeyiz.
+        # Çağrı yapılmış olabilir; otomatik tekrar göndermiyoruz.
         try:
-            mark_execution_uncertain(session_factory, prepared.execution_id)
+            mark_execution_uncertain(
+                session_factory,
+                prepared.execution_id,
+            )
         except SQLAlchemyError:
-            # DB erişilemiyorsa kalıcı processing kaydı da tekrar çağrıyı engeller.
             logger.error(
                 "İşlem durumu kaydedilemedi; otomatik tekrar yasak: execution_id=%s",
                 prepared.execution_id,
@@ -140,6 +150,18 @@ def prepare_question_execution(
         if model.assistant_id != assistant_id:
             raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
 
+        if question.choices is not None:
+            if question.passage is None:
+                raise ValueError("Seçenekli sorunun okuma metni eksik.")
+
+            prompt = build_reading_prompt(
+                passage=question.passage,
+                question=question.question_text,
+                choices=question.choices,
+            )
+        else:
+            prompt = question.question_text
+
         execution_id = claim_question_execution(
             db,
             run_id,
@@ -150,7 +172,7 @@ def prepare_question_execution(
             execution_id=execution_id,
             run_id=run_id,
             question_id=question_id,
-            question_text=question.question_text,
+            question_text=prompt,
         )
 
     return prepared

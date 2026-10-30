@@ -258,3 +258,44 @@ def test_failed_status_write_keeps_claim_and_original_error(
         assert execution.status == "processing"
     with pytest.raises(ValueError, match="işleme kaydı zaten mevcut"):
         ask_and_save_answer(session_factory, Client(), run_id, question_id)
+
+
+def test_reading_question_sends_passage_and_choices(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.question_text = "Türkiye'nin başkenti neresidir?"
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            assert "Ankara, Türkiye'nin başkentidir." in prompt
+            assert "Türkiye'nin başkenti neresidir?" in prompt
+            assert "A) İstanbul" in prompt
+            assert "B) Ankara" in prompt
+            assert "C) İzmir" in prompt
+            assert "D) Bursa" in prompt
+            assert prompt.endswith("Cevap:")
+
+            return {"message": "B"}
+
+    answer_id = ask_and_save_answer(
+        session_factory=session_factory,
+        client=FakeClient(),
+        run_id=run_id,
+        question_id=question_id,
+    )
+
+    with session_factory() as db:
+        answer = db.get(Answer, answer_id)
+
+        assert answer is not None
+        assert answer.response_text == "B"
