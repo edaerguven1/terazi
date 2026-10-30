@@ -1,12 +1,14 @@
 import os
+from pathlib import Path
 
 import pytest
+from alembic import command
+from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 
-import models  # noqa: F401 -- Tablo tanımlarını metadata'ya kaydeder.
-from database import Base, database_url, get_db
+from database import database_url, get_db
 from main import app
 
 test_database_name = os.environ["TEST_DB_NAME"]
@@ -18,17 +20,35 @@ if test_database_name == database_url.database:
     raise RuntimeError("Test ve uygulama veritabanları aynı olamaz.")
 
 test_database_url = database_url.set(database=test_database_name)
-
 test_engine = create_engine(test_database_url)
 
 
 @pytest.fixture(scope="session")
 def db_engine():
-    Base.metadata.create_all(bind=test_engine)
+    project_dir = Path(__file__).resolve().parent.parent
 
-    yield test_engine
+    config = Config(str(project_dir / "alembic.ini"))
+    config.set_main_option(
+        "script_location",
+        str(project_dir / "migrations"),
+    )
+    config.attributes["skip_logging"] = True
 
-    test_engine.dispose()
+    try:
+        with test_engine.begin() as connection:
+            actual_database = connection.execute(
+                text("SELECT current_database()")
+            ).scalar_one()
+
+            if actual_database != "terazi_test":
+                raise RuntimeError("Test bağlantısı yanlış veritabanına ait.")
+
+            config.attributes["connection"] = connection
+            command.upgrade(config, "head")
+
+        yield test_engine
+    finally:
+        test_engine.dispose()
 
 
 @pytest.fixture
