@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -61,6 +61,14 @@ class ModelUpdate(BaseModel):
     ) = None
     assistant_id: int | None = Field(default=None, strict=True, gt=0)
 
+    @field_validator("name")
+    @classmethod
+    def reject_null_name(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("Ad null olamaz.")
+
+        return value
+
 
 class BenchmarkCreate(BaseModel):
     name: Name
@@ -70,6 +78,14 @@ class BenchmarkCreate(BaseModel):
 class BenchmarkUpdate(BaseModel):
     name: Name | None = None
     description: str | None = None
+
+    @field_validator("name")
+    @classmethod
+    def reject_null_name(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("Ad null olamaz.")
+
+        return value
 
 
 class ModelResponse(BaseModel):
@@ -154,12 +170,6 @@ def update_model(
         raise HTTPException(status_code=404, detail="Model bulunamadı")
 
     changes = update.model_dump(exclude_unset=True)
-
-    if "name" in changes and changes["name"] is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Model adı null olamaz",
-        )
 
     for field, value in changes.items():
         setattr(model, field, value)
@@ -268,12 +278,6 @@ def update_benchmark(
         )
 
     changes = update.model_dump(exclude_unset=True)
-
-    if "name" in changes and changes["name"] is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Kıyaslama seti adı null olamaz",
-        )
 
     for field, value in changes.items():
         setattr(benchmark, field, value)
