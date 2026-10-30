@@ -1,7 +1,9 @@
 import pytest
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
 from benchmark_data import convert_belebele_record
+from benchmark_import import import_reading_questions
 from models import Benchmark, Question
 
 
@@ -108,3 +110,33 @@ def test_duplicate_source_in_same_benchmark_is_rejected(db_session):
         db_session.flush()
 
     assert error.value.orig.diag.constraint_name == "uq_questions_benchmark_source"
+
+
+def test_import_skips_existing_question(db_session, record):
+    benchmark = Benchmark(name="İçe aktarma testi")
+    db_session.add(benchmark)
+    db_session.flush()
+
+    question = convert_belebele_record(record, source_id="deneme:0")
+
+    first_result = import_reading_questions(
+        db_session,
+        benchmark.id,
+        [question],
+    )
+    second_result = import_reading_questions(
+        db_session,
+        benchmark.id,
+        [question],
+    )
+
+    assert first_result == (1, 0)
+    assert second_result == (0, 1)
+
+    count = db_session.scalar(
+        select(func.count())
+        .select_from(Question)
+        .where(Question.benchmark_id == benchmark.id)
+    )
+
+    assert count == 1
