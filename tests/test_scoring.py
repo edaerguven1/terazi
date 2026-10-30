@@ -1,6 +1,7 @@
 import pytest
 
 from scoring import (
+    bootstrap_accuracy_interval,
     evaluate_choice,
     parse_choice,
     rotate_choices,
@@ -121,3 +122,42 @@ def test_rotation_rejects_too_few_choices(choices):
 def test_rotation_rejects_invalid_correct_index(correct_index):
     with pytest.raises(ValueError):
         rotate_choices(["İstanbul", "Ankara", "İzmir", "Bursa"], correct_index, 1)
+
+
+def test_bootstrap_is_reproducible():
+    scores = [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
+
+    first = bootstrap_accuracy_interval(scores, seed=42)
+    second = bootstrap_accuracy_interval(scores, seed=42)
+
+    assert first == second
+
+
+def test_bootstrap_interval_has_valid_bounds():
+    scores = [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
+
+    lower, upper = bootstrap_accuracy_interval(scores)
+
+    assert 0 <= lower < upper <= 1
+
+
+@pytest.mark.parametrize(
+    ("scores", "expected"),
+    [
+        ([1, 1, 1], (1.0, 1.0)),
+        ([0, 0, 0], (0.0, 0.0)),
+    ],
+)
+def test_bootstrap_with_identical_scores(scores, expected):
+    assert bootstrap_accuracy_interval(scores) == expected
+
+
+@pytest.mark.parametrize("scores", [[], [1], [0, 2], [-1, 1]])
+def test_bootstrap_rejects_invalid_scores(scores):
+    with pytest.raises(ValueError):
+        bootstrap_accuracy_interval(scores)
+
+
+def test_bootstrap_rejects_too_few_repetitions():
+    with pytest.raises(ValueError):
+        bootstrap_accuracy_interval([0, 1], repetitions=99)

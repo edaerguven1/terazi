@@ -1,4 +1,8 @@
-from scoring import evaluate_choice, summarize_results
+from scoring import (
+    bootstrap_accuracy_interval,
+    evaluate_choice,
+    summarize_results,
+)
 
 
 def main() -> None:
@@ -25,6 +29,12 @@ def main() -> None:
     print(f"\nToplam soru: {summary['total']}")
     print(f"Doğruluk: %{summary['accuracy'] * 100:.1f}")
     print(f"Geçersiz yanıt oranı: %{summary['invalid_rate'] * 100:.1f}")
+
+    scores = [score for score, _ in results]
+    lower, upper = bootstrap_accuracy_interval(scores)
+
+    print(f"%95 bootstrap güven aralığı: %{lower * 100:.1f}–%{upper * 100:.1f}")
+    print("Bu dört örnek yalnızca kod denemesidir; model başarımı ölçümü değildir.")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,7 @@
+import random
+from statistics import quantiles
+
+
 def score_choice(predicted: str, expected: str) -> int:
     return int(predicted == expected)
 
@@ -63,3 +67,31 @@ def rotate_choices(
     new_correct_index = (correct_index - shift) % len(choices)
 
     return rotated, new_correct_index
+
+
+def bootstrap_accuracy_interval(
+    scores: list[int],
+    repetitions: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    if len(scores) < 2:
+        raise ValueError("En az iki soru puanı gerekli.")
+
+    if any(score not in (0, 1) for score in scores):
+        raise ValueError("Puanlar yalnızca 0 veya 1 olabilir.")
+
+    if repetitions < 100:
+        raise ValueError("En az 100 tekrar gerekli.")
+
+    rng = random.Random(seed)
+    sample_size = len(scores)
+    accuracies = []
+
+    for _ in range(repetitions):
+        sample = rng.choices(scores, k=sample_size)
+        accuracy = sum(sample) / sample_size
+        accuracies.append(accuracy)
+
+    boundaries = quantiles(accuracies, n=40, method="inclusive")
+
+    return boundaries[0], boundaries[-1]
