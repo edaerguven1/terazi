@@ -1,9 +1,13 @@
+import logging
+
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from model_client import AigencyClient
 from models import Answer, Model, Question, Run
+
+logger = logging.getLogger(__name__)
 
 
 def validate_run_question(
@@ -59,6 +63,13 @@ def ask_and_save_answer(
     if model.assistant_id != client.assistant_id:
         raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
 
+    logger.info(
+        "Soru model çağrısına hazır: run_id=%s question_id=%s model_id=%s",
+        run_id,
+        question_id,
+        run.model_id,
+    )
+
     result = client.ask(question.question_text)
 
     answer = Answer(
@@ -72,7 +83,20 @@ def ask_and_save_answer(
         db.commit()
     except SQLAlchemyError:
         db.rollback()
+        logger.error(
+            "Cevap kaydedilemedi: run_id=%s question_id=%s",
+            run_id,
+            question_id,
+        )
         raise
 
     db.refresh(answer)
+
+    logger.info(
+        "Cevap kaydedildi: answer_id=%s run_id=%s question_id=%s",
+        answer.id,
+        run_id,
+        question_id,
+    )
+
     return answer

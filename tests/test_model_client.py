@@ -1,5 +1,6 @@
 import httpx
 import pytest
+import logging
 
 from model_client import AigencyClient, ModelClientError, RateLimitError
 
@@ -313,3 +314,52 @@ def test_get_credit_preserves_rate_limit_without_retrying(monkeypatch):
     assert error.value.retry_after == "30"
     assert call_count == 1
     assert waits == []
+
+@pytest.mark.parametrize("timeout", [False, True])
+def test_ask_logs_without_exposing_sensitive_data(
+    monkeypatch,
+    caplog,
+    timeout,
+):
+    token = "fake-secret-token"
+    question = "Özel test sorusu"
+    answer = "Özel test cevabı"
+    base_url = "https://example.test"
+
+    def fake_post(*args, **kwargs):
+        if timeout:
+            raise httpx.ReadTimeout("Test zaman aşımı")
+
+        return httpx.Response(
+            status_code=200,
+            json={
+                "status": True,
+                "message": answer,
+                "chat_id": "test-chat-id",
+            },
+        )
+
+    monkeypatch.setattr("model_client.httpx.post", fake_post)
+    caplog.set_level(logging.INFO, logger="model_client")
+
+    client = AigencyClient(
+        base_url=base_url,
+        token=token,
+        assistant_id=16,
+    )
+
+    if timeout:
+        with pytest.raises(ModelClientError):
+            client.ask(question)
+    else:
+        client.ask(question)
+
+    assert "Model çağrısı başladı" in caplog.text
+
+    if timeout:
+        assert "Model çağrısı başarısız" in caplog.text
+    else:
+        assert "Model çağrısı başarılı" in caplog.text
+
+    for sensitive_value in (token, base_url, question, answer):
+        assert sensitive_value not in caplog.text

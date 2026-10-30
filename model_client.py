@@ -1,7 +1,10 @@
+import logging
 import time
 from typing import Any
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 
 class ModelClientError(Exception):
@@ -28,6 +31,37 @@ class AigencyClient:
         self.assistant_id = assistant_id
 
     def ask(self, question: str) -> dict[str, Any]:
+        started_at = time.perf_counter()
+
+        logger.info(
+            "Model çağrısı başladı: assistant_id=%s",
+            self.assistant_id,
+        )
+
+        try:
+            result = self._ask_once(question)
+        except ModelClientError as exc:
+            elapsed = time.perf_counter() - started_at
+
+            logger.warning(
+                "Model çağrısı başarısız: assistant_id=%s hata_turu=%s sure_s=%.3f",
+                self.assistant_id,
+                type(exc).__name__,
+                elapsed,
+            )
+            raise
+
+        elapsed = time.perf_counter() - started_at
+
+        logger.info(
+            "Model çağrısı başarılı: assistant_id=%s sure_s=%.3f",
+            self.assistant_id,
+            elapsed,
+        )
+
+        return result
+
+    def _ask_once(self, question: str) -> dict[str, Any]:
         if not question.strip():
             raise ModelClientError("Soru boş olamaz.")
 
