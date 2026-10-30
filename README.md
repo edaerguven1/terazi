@@ -82,11 +82,20 @@ python -m pytest -v
 
 Testler için Uvicorn'un çalışması gerekmez.
 
-Test hazırlığı tabloları `terazi_test` üzerinde oluşturur.
-API testleri ayrı test oturumu kullanır ve her testin sonunda
-veri değişiklikleri geri alınır. Kimlik sayaçları ilerleyebilir.
+Veritabanı kullanan testlerin hazırlığında bağlantının
+`terazi_test` olduğu doğrulanır ve Alembic migration'ları
+`head` sürümüne uygulanır. Uygulama veritabanı değiştirilmez.
 
-Testler, migration dosyalarının doğruluğunu ayrıca sınamaz.
+API ve servis testleri ayrı test oturumu kullanır. Her testin
+sonunda veri değişiklikleri geri alınır; kimlik sayaçları ilerleyebilir.
+
+Bu hazırlık migration'ları kullanır ancak mevcut veritabanı
+zaten güncelse bütün migration zincirinin boş veritabanında
+çalıştığını doğrulamaz. Downgrade işlemleri ayrıca test edilmez.
+
+Eski create_all düzeninden geçişte kullanılan
+`experiments/test_semasi_baslangic.py` tek seferlik bir araçtır.
+Yeni kurulumlarda veya normal test çalıştırmalarında kullanılmaz.
 
 ## Kod denetimi ve biçimlendirme
 
