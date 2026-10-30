@@ -6,7 +6,7 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from database import database_url, get_db
 from main import app
@@ -80,3 +80,19 @@ def client(db_session):
             yield test_client
     finally:
         app.dependency_overrides.pop(get_db, None)
+
+
+@pytest.fixture
+def session_factory(db_engine):
+    with db_engine.connect() as connection:
+        transaction = connection.begin()
+
+        factory = sessionmaker(
+            bind=connection,
+            join_transaction_mode="create_savepoint",
+        )
+
+        try:
+            yield factory
+        finally:
+            transaction.rollback()

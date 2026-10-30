@@ -1,4 +1,15 @@
-from sqlalchemy import Float, ForeignKey, String, Text, UniqueConstraint
+from datetime import datetime
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
@@ -111,3 +122,43 @@ class Score(Base):
         nullable=False,
     )
     value: Mapped[float] = mapped_column(Float, nullable=False)
+
+
+class QuestionExecution(Base):
+    __tablename__ = "question_executions"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "run_id",
+            "question_id",
+            name="uq_question_executions_run_question",
+        ),
+        CheckConstraint(
+            "status IN ('processing', 'completed', 'uncertain')",
+            name="ck_question_executions_status",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    run_id: Mapped[int] = mapped_column(
+        ForeignKey("runs.id"),
+        nullable=False,
+    )
+    question_id: Mapped[int] = mapped_column(
+        ForeignKey("questions.id"),
+        nullable=False,
+    )
+    status: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+    )
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+    finished_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
