@@ -1,6 +1,10 @@
 import pytest
 
-from evaluation_report import get_run_results, summarize_run
+from evaluation_report import (
+    get_run_confidence_interval,
+    get_run_results,
+    summarize_run,
+)
 from models import Answer, Question, Run, Score
 
 
@@ -47,6 +51,7 @@ def test_report_matches_answers_with_scores(session_factory, question_ids):
             "question_id": question_id,
             "answer_id": answer_id,
             "source_id": "deneme:0",
+            "passage": None,
             "response": "C",
             "expected": "B",
             "accuracy": 0.0,
@@ -127,3 +132,65 @@ def test_run_summary_counts_each_result_type(session_factory, question_ids):
     assert summary["invalid"] == 1
     assert summary["accuracy"] == pytest.approx(1 / 3)
     assert summary["invalid_rate"] == pytest.approx(1 / 3)
+
+
+def test_confidence_interval_groups_questions_by_passage(
+    session_factory,
+    question_ids,
+):
+    _, benchmark_id, run_id, first_question_id = question_ids
+
+    examples = [
+        ("Birinci okuma metni.", 1.0),
+        ("Birinci okuma metni.", 0.0),
+        ("İkinci okuma metni.", 1.0),
+        ("İkinci okuma metni.", 0.0),
+    ]
+
+    with session_factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.status = "completed"
+
+        for index, (passage, accuracy) in enumerate(examples):
+            if index == 0:
+                question = db.get(Question, first_question_id)
+            else:
+                question = Question(
+                    benchmark_id=benchmark_id,
+                    question_text=f"Deneme sorusu {index}?",
+                    expected_answer="B",
+                )
+                db.add(question)
+
+            question.passage = passage
+            question.expected_answer = "B"
+            db.flush()
+
+            answer = Answer(
+                run_id=run_id,
+                question_id=question.id,
+                response_text="B" if accuracy == 1.0 else "C",
+            )
+            db.add(answer)
+            db.flush()
+
+            db.add_all(
+                [
+                    Score(
+                        answer_id=answer.id,
+                        metric_name="accuracy",
+                        value=accuracy,
+                    ),
+                    Score(
+                        answer_id=answer.id,
+                        metric_name="format_valid",
+                        value=1.0,
+                    ),
+                ]
+            )
+
+    with session_factory() as db:
+        lower, upper = get_run_confidence_interval(db, run_id)
+
+    assert lower == 0.5
+    assert upper == 0.5

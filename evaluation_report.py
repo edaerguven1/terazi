@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from models import Answer, Question, Run, Score
-from scoring import summarize_results
+from scoring import bootstrap_grouped_accuracy_interval, summarize_results
 
 
 def get_run_results(
@@ -46,6 +46,7 @@ def get_run_results(
                 "question_id": question.id,
                 "answer_id": answer.id,
                 "source_id": question.source_id,
+                "passage": question.passage,
                 "response": answer.response_text,
                 "expected": question.expected_answer,
                 "accuracy": accuracy,
@@ -80,3 +81,32 @@ def summarize_run(
     summary["wrong"] = summary["total"] - summary["correct"] - summary["invalid"]
 
     return summary
+
+
+def get_run_confidence_interval(
+    db: Session,
+    run_id: int,
+    repetitions: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    rows = get_run_results(db, run_id)
+
+    groups: dict[str, list[int]] = {}
+
+    for row in rows:
+        passage = row["passage"]
+        accuracy = row["accuracy"]
+
+        if not isinstance(passage, str) or not passage.strip():
+            raise ValueError("Gruplama için okuma metni gerekli.")
+
+        if accuracy not in (0.0, 1.0):
+            raise ValueError("Doğruluk puanı 0 veya 1 olmalı.")
+
+        groups.setdefault(passage, []).append(int(accuracy))
+
+    return bootstrap_grouped_accuracy_interval(
+        groups=list(groups.values()),
+        repetitions=repetitions,
+        seed=seed,
+    )

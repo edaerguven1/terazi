@@ -95,3 +95,36 @@ def bootstrap_accuracy_interval(
     boundaries = quantiles(accuracies, n=40, method="inclusive")
 
     return boundaries[0], boundaries[-1]
+
+
+def bootstrap_grouped_accuracy_interval(
+    groups: list[list[int]],
+    repetitions: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    if len(groups) < 2:
+        raise ValueError("En az iki bağımsız metin grubu gerekli.")
+
+    if any(not group for group in groups):
+        raise ValueError("Soru grupları boş olamaz.")
+
+    if any(score not in (0, 1) for group in groups for score in group):
+        raise ValueError("Puanlar yalnızca 0 veya 1 olabilir.")
+
+    if repetitions < 100:
+        raise ValueError("En az 100 tekrar gerekli.")
+
+    rng = random.Random(seed)
+    accuracies = []
+
+    for _ in range(repetitions):
+        sampled_groups = rng.choices(groups, k=len(groups))
+
+        correct = sum(sum(group) for group in sampled_groups)
+        total = sum(len(group) for group in sampled_groups)
+
+        accuracies.append(correct / total)
+
+    boundaries = quantiles(accuracies, n=40, method="inclusive")
+
+    return boundaries[0], boundaries[-1]

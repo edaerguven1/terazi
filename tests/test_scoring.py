@@ -2,6 +2,7 @@ import pytest
 
 from scoring import (
     bootstrap_accuracy_interval,
+    bootstrap_grouped_accuracy_interval,
     evaluate_choice,
     parse_choice,
     rotate_choices,
@@ -161,3 +162,43 @@ def test_bootstrap_rejects_invalid_scores(scores):
 def test_bootstrap_rejects_too_few_repetitions():
     with pytest.raises(ValueError):
         bootstrap_accuracy_interval([0, 1], repetitions=99)
+
+
+def test_grouped_bootstrap_preserves_question_groups():
+    groups = [[1, 0], [1, 0], [1, 0]]
+
+    lower, upper = bootstrap_grouped_accuracy_interval(groups)
+
+    assert lower == 0.5
+    assert upper == 0.5
+
+
+def test_grouped_bootstrap_is_reproducible():
+    groups = [[1, 1], [0, 0], [1, 0]]
+
+    first = bootstrap_grouped_accuracy_interval(groups, seed=42)
+    second = bootstrap_grouped_accuracy_interval(groups, seed=42)
+
+    assert first == second
+
+
+@pytest.mark.parametrize(
+    "groups",
+    [
+        [],
+        [[1, 0]],
+        [[1], []],
+        [[1], [2]],
+    ],
+)
+def test_grouped_bootstrap_rejects_invalid_groups(groups):
+    with pytest.raises(ValueError):
+        bootstrap_grouped_accuracy_interval(groups)
+
+
+def test_grouped_bootstrap_rejects_too_few_repetitions():
+    with pytest.raises(ValueError):
+        bootstrap_grouped_accuracy_interval(
+            [[1], [0]],
+            repetitions=99,
+        )
