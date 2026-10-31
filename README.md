@@ -218,3 +218,31 @@ Bu nedenle mevcut istemci bu ayarları göndermiyor ve
 üretim ayarlarının sabitlendiğini iddia etmiyoruz.
 Değerlendirmelerde kullanılacak ayarlar sağlayıcıyla
 netleştirilmelidir.
+
+## Değerlendirme koşuları
+
+Belebele Türkçe soruları üzerinde çoktan seçmeli değerlendirme
+desteklenir. Model yanıtları, doğruluk ve biçim geçerliliği
+puanları PostgreSQL'e kaydedilir.
+
+Mevcut bir koşuyu çalıştırmak veya tamamlanmış koşuyu raporlamak:
+
+```powershell
+python -m experiments.kosu_calistir --run-id KOSU_ID
+```
+
+`KOSU_ID` yerine mevcut koşunun sayısal kimliğini yazın.
+Tamamlanmamış koşuda gerçek model çağrıları kredi tüketebilir.
+Tamamlanmış koşuda yalnızca kayıtlı sonuçlar okunur.
+
+Sonuçları CSV'ye aktarmak:
+
+```powershell
+python -m experiments.sonuc_disa_aktar --run-id KOSU_ID
+```
+
+CSV dosyası `results/run_KOSU_ID.csv` yolunda oluşturulur.
+
+Yöntem, veri kaynağı, lisans, örneklem seçimi, seçenek rotasyonu,
+bootstrap hesabı ve ilk sonuçlar:
+[Değerlendirme yöntemi](docs/degerlendirme-yontemi.md).

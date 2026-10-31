@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
+from conftest import seed_question
 from sqlalchemy import delete, event, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
@@ -85,23 +86,6 @@ def test_prepare_question_saves_claim(session_factory):
 @pytest.fixture
 def question_ids(session_factory):
     return seed_question(session_factory)
-
-
-def seed_question(factory):
-    with factory.begin() as db:
-        model = Model(name="Akış modeli", provider="aigency", assistant_id=16)
-        benchmark = Benchmark(name="Akış seti")
-        db.add_all([model, benchmark])
-        db.flush()
-        question = Question(
-            benchmark_id=benchmark.id,
-            question_text="Başkent?",
-            expected_answer="Ankara",
-        )
-        run = Run(model_id=model.id, benchmark_id=benchmark.id)
-        db.add_all([question, run])
-        db.flush()
-        return model.id, benchmark.id, run.id, question.id
 
 
 @pytest.mark.parametrize("failure", ["timeout", "save", "empty"])
