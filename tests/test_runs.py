@@ -75,3 +75,60 @@ def test_create_run_rejects_missing_benchmark(client, db_session):
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Kıyaslama seti bulunamadı."
+
+
+def test_enqueue_pending_run(client, db_session):
+    model = Model(
+        name="Kuyruk testi modeli",
+        provider="aigency",
+        assistant_id=16,
+    )
+    benchmark = Benchmark(name="Kuyruk testi seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    run_id = run.id
+    assert run.status == "pending"
+
+    response = client.post(f"/runs/{run_id}/enqueue")
+
+    assert response.status_code == 202, response.json()
+    assert response.json()["id"] == run_id
+    assert response.json()["status"] == "queued"
+
+    db_session.expire_all()
+    saved = db_session.get(Run, run_id)
+
+    assert saved.status == "queued"
+
+
+def test_enqueue_rejects_already_queued_run(client, db_session):
+    model = Model(name="Tekrar kuyruk testi modeli")
+    benchmark = Benchmark(name="Tekrar kuyruk testi seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+        status="queued",
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    response = client.post(f"/runs/{run.id}/enqueue")
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == ("Yalnızca bekleyen koşu kuyruğa alınabilir.")
+
+    db_session.refresh(run)
+    assert run.status == "queued"

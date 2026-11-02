@@ -367,3 +367,33 @@ def create_run(
     db.refresh(run)
 
     return run
+
+
+@app.post(
+    "/runs/{run_id}/enqueue",
+    status_code=202,
+    response_model=RunResponse,
+)
+def enqueue_run(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    run = db.get(Run, run_id, with_for_update=True)
+
+    if run is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Koşu bulunamadı.",
+        )
+
+    if run.status != "pending":
+        raise HTTPException(
+            status_code=409,
+            detail="Yalnızca bekleyen koşu kuyruğa alınabilir.",
+        )
+
+    run.status = "queued"
+    db.commit()
+    db.refresh(run)
+
+    return run
