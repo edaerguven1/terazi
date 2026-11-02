@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import Benchmark, Model
+from models import Benchmark, Model, Run
 
 Name = Annotated[
     str,
@@ -106,6 +106,20 @@ class BenchmarkResponse(BaseModel):
     id: int
     name: str
     description: str | None = None
+
+
+class RunCreate(BaseModel):
+    model_id: int = Field(gt=0, strict=True)
+    benchmark_id: int = Field(gt=0, strict=True)
+
+
+class RunResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    model_id: int
+    benchmark_id: int
+    status: str
 
 
 app = FastAPI(title="Terazi API")
@@ -320,3 +334,36 @@ def delete_benchmark(
             ) from exc
 
         raise
+
+
+@app.post("/runs", status_code=201, response_model=RunResponse)
+def create_run(
+    request: RunCreate,
+    db: Annotated[Session, Depends(get_db)],
+):
+    model = db.get(Model, request.model_id)
+
+    if model is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Model bulunamadı.",
+        )
+
+    benchmark = db.get(Benchmark, request.benchmark_id)
+
+    if benchmark is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Kıyaslama seti bulunamadı.",
+        )
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+
+    db.add(run)
+    db.commit()
+    db.refresh(run)
+
+    return run
