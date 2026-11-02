@@ -35,17 +35,24 @@ def evaluate_question(
 def evaluate_run(
     session_factory: sessionmaker[Session],
     client: AigencyClient,
-    run_id: int,
+    run_id: int | None = None,
 ) -> list[int]:
     with session_factory.begin() as db:
-        run = db.get(Run, run_id, with_for_update=True)
+        if run_id is None:
+            run = select_queued_run(db, client.assistant_id)
 
-        if run is None:
-            raise ValueError("Koşu bulunamadı.")
+            if run is None:
+                return []
+        else:
+            run = db.get(Run, run_id, with_for_update=True)
 
-        if run.status not in ("pending", "failed"):
-            raise ValueError("Koşu başlatılmaya uygun değil.")
+            if run is None:
+                raise ValueError("Koşu bulunamadı.")
 
+            if run.status not in ("pending", "failed"):
+                raise ValueError("Koşu başlatılmaya uygun değil.")
+
+        run_id = run.id
         model = db.get(Model, run.model_id)
 
         if (
@@ -124,3 +131,23 @@ def evaluate_run(
         raise
 
     return answer_ids
+
+
+def select_queued_run(
+    db: Session,
+    assistant_id: int,
+) -> Run | None:
+    statement = (
+        select(Run)
+        .join(Model, Run.model_id == Model.id)
+        .where(
+            Run.status == "queued",
+            Model.provider == "aigency",
+            Model.assistant_id == assistant_id,
+        )
+        .order_by(Run.id)
+        .limit(1)
+        .with_for_update(of=Run, skip_locked=True)
+    )
+
+    return db.scalar(statement)

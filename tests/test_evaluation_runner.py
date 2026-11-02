@@ -291,3 +291,69 @@ def test_failed_model_call_is_not_repeated(
         evaluate_run(session_factory, FailingClient(), run_id)
 
     assert len(calls) == 1
+
+
+def test_evaluate_run_selects_queued_work(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.status = "queued"
+
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.question_text = "Türkiye'nin başkenti neresidir?"
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    calls = []
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            calls.append(prompt)
+            return {"message": "B"}
+
+    answer_ids = evaluate_run(
+        session_factory=session_factory,
+        client=FakeClient(),
+    )
+
+    assert len(calls) == 1
+    assert len(answer_ids) == 1
+
+    with session_factory() as db:
+        assert db.get(Run, run_id).status == "completed"
+
+        answer = db.get(Answer, answer_ids[0])
+
+        assert answer.run_id == run_id
+        assert answer.question_id == question_id
+        assert answer.response_text == "B"
+
+
+def test_queue_does_not_start_pending_run(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, _ = question_ids
+
+    class UnexpectedClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            pytest.fail("Kuyruğa alınmamış koşu modeli çağırmamalı.")
+
+    answer_ids = evaluate_run(
+        session_factory=session_factory,
+        client=UnexpectedClient(),
+    )
+
+    assert answer_ids == []
+
+    with session_factory() as db:
+        assert db.get(Run, run_id).status == "pending"
