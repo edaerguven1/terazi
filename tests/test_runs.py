@@ -1,6 +1,10 @@
 import pytest
+from conftest import seed_question
+from sqlalchemy import select
+from sqlalchemy.orm import sessionmaker
 
-from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
+from evaluation_runner import evaluate_run
+from models import Answer, Benchmark, Model, Question, QuestionExecution, Run, Score
 
 
 def test_create_run(client, db_session):
@@ -308,3 +312,57 @@ def test_retry_rejects_running_run(client, db_session):
 
     db_session.refresh(run)
     assert run.status == "running"
+
+
+def test_retry_reuses_saved_answer(client, db_session):
+    factory = sessionmaker(
+        bind=db_session.bind,
+        join_transaction_mode="create_savepoint",
+    )
+
+    _, _, run_id, question_id = seed_question(factory)
+
+    with factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.status = "failed"
+
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+        answer = Answer(
+            run_id=run_id,
+            question_id=question_id,
+            response_text="B",
+        )
+        db.add(answer)
+        db.flush()
+        answer_id = answer.id
+
+    response = client.post(f"/runs/{run_id}/retry")
+
+    assert response.status_code == 202
+
+    class UnexpectedClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            pytest.fail("Kayıtlı cevap yeniden modele sorulmamalı.")
+
+    answer_ids = evaluate_run(
+        session_factory=factory,
+        client=UnexpectedClient(),
+    )
+
+    assert answer_ids == [answer_id]
+
+    with factory() as db:
+        assert db.get(Run, run_id).status == "completed"
+
+        scores = db.scalars(select(Score).where(Score.answer_id == answer_id)).all()
+
+        assert {score.metric_name: score.value for score in scores} == {
+            "accuracy": 1.0,
+            "format_valid": 1.0,
+        }
