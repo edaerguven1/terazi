@@ -1,6 +1,6 @@
 import pytest
 
-from models import Answer, Benchmark, Model, Question, Run
+from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
 
 
 def test_create_run(client, db_session):
@@ -210,3 +210,101 @@ def test_progress_counts_saved_answers(client, db_session):
     assert data["status"] == "running"
     assert data["total_questions"] == 2
     assert data["answered_questions"] == 1
+
+
+def test_retry_failed_run_without_blocked_questions(client, db_session):
+    model = Model(name="Yeniden deneme testi modeli")
+    benchmark = Benchmark(name="Yeniden deneme testi seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+        status="failed",
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    run_id = run.id
+
+    response = client.post(f"/runs/{run_id}/retry")
+
+    assert response.status_code == 202, response.json()
+    assert response.json()["id"] == run_id
+    assert response.json()["status"] == "queued"
+
+    db_session.refresh(run)
+    assert run.status == "queued"
+
+
+@pytest.mark.parametrize("execution_status", ["processing", "uncertain"])
+def test_retry_rejects_blocked_question(
+    client,
+    db_session,
+    execution_status,
+):
+    model = Model(name="Engellenen yeniden deneme modeli")
+    benchmark = Benchmark(name="Engellenen yeniden deneme seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    question = Question(
+        benchmark_id=benchmark.id,
+        question_text="Deneme sorusu?",
+        expected_answer="B",
+    )
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+        status="failed",
+    )
+
+    db_session.add_all([question, run])
+    db_session.flush()
+
+    execution = QuestionExecution(
+        run_id=run.id,
+        question_id=question.id,
+        status=execution_status,
+    )
+    db_session.add(execution)
+    db_session.flush()
+
+    response = client.post(f"/runs/{run.id}/retry")
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == (
+        "Koşuda incelenmesi gereken soru işlemleri var."
+    )
+
+    db_session.refresh(run)
+    db_session.refresh(execution)
+
+    assert run.status == "failed"
+    assert execution.status == execution_status
+
+
+def test_retry_rejects_running_run(client, db_session):
+    model = Model(name="Çalışan koşu testi modeli")
+    benchmark = Benchmark(name="Çalışan koşu testi seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+        status="running",
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    response = client.post(f"/runs/{run.id}/retry")
+
+    assert response.status_code == 409
+
+    db_session.refresh(run)
+    assert run.status == "running"

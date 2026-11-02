@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import Answer, Benchmark, Model, Question, Run
+from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
 
 Name = Annotated[
     str,
@@ -454,3 +454,48 @@ def get_run_progress(
         total_questions=total,
         answered_questions=answered,
     )
+
+
+@app.post(
+    "/runs/{run_id}/retry",
+    status_code=202,
+    response_model=RunResponse,
+)
+def retry_run(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    run = db.get(Run, run_id, with_for_update=True)
+
+    if run is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Koşu bulunamadı.",
+        )
+
+    if run.status != "failed":
+        raise HTTPException(
+            status_code=409,
+            detail="Yalnızca başarısız koşu yeniden kuyruğa alınabilir.",
+        )
+
+    blocked_execution = db.scalar(
+        select(QuestionExecution.id)
+        .where(
+            QuestionExecution.run_id == run.id,
+            QuestionExecution.status.in_(["processing", "uncertain"]),
+        )
+        .limit(1)
+    )
+
+    if blocked_execution is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="Koşuda incelenmesi gereken soru işlemleri var.",
+        )
+
+    run.status = "queued"
+    db.commit()
+    db.refresh(run)
+
+    return run
