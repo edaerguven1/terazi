@@ -246,3 +246,6 @@ CSV dosyası `results/run_KOSU_ID.csv` yolunda oluşturulur.
 Yöntem, veri kaynağı, lisans, örneklem seçimi, seçenek rotasyonu,
 bootstrap hesabı ve ilk sonuçlar:
 [Değerlendirme yöntemi](docs/degerlendirme-yontemi.md).
+
+Arka plan çalıştırma ve kurtarma sınırları:
+[Arka plan koşuları](docs/arka-plan-kosulari.md).
