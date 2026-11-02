@@ -4,12 +4,12 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
-from models import Benchmark, Model, Run
+from models import Answer, Benchmark, Model, Question, Run
 
 Name = Annotated[
     str,
@@ -120,6 +120,11 @@ class RunResponse(BaseModel):
     model_id: int
     benchmark_id: int
     status: str
+
+
+class RunProgressResponse(RunResponse):
+    total_questions: int
+    answered_questions: int
 
 
 app = FastAPI(title="Terazi API")
@@ -397,3 +402,55 @@ def enqueue_run(
     db.refresh(run)
 
     return run
+
+
+@app.get("/runs/{run_id}", response_model=RunResponse)
+def get_run(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    run = db.get(Run, run_id)
+
+    if run is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Koşu bulunamadı.",
+        )
+
+    return run
+
+
+@app.get(
+    "/runs/{run_id}/progress",
+    response_model=RunProgressResponse,
+)
+def get_run_progress(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    run = db.get(Run, run_id)
+
+    if run is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Koşu bulunamadı.",
+        )
+
+    total = db.scalar(
+        select(func.count())
+        .select_from(Question)
+        .where(Question.benchmark_id == run.benchmark_id)
+    )
+
+    answered = db.scalar(
+        select(func.count()).select_from(Answer).where(Answer.run_id == run.id)
+    )
+
+    return RunProgressResponse(
+        id=run.id,
+        model_id=run.model_id,
+        benchmark_id=run.benchmark_id,
+        status=run.status,
+        total_questions=total,
+        answered_questions=answered,
+    )
