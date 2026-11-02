@@ -46,3 +46,37 @@ def test_worker_calls_engine_and_reports_result(
 
     assert calls == ["called"]
     assert expected_output in capsys.readouterr().out
+
+
+def test_watch_processes_work_then_waits(monkeypatch, capsys):
+    monkeypatch.setenv("AIGENCY_BASE_URL", "https://example.invalid")
+    monkeypatch.setenv("AIGENCY_API_TOKEN", "test-token")
+    monkeypatch.setenv("AIGENCY_ASSISTANT_ID", "16")
+
+    results = iter([[41], []])
+    calls = []
+    waits = []
+
+    def fake_evaluate_run(session_factory, client):
+        calls.append("called")
+        return next(results)
+
+    def fake_sleep(seconds):
+        waits.append(seconds)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(worker, "SessionLocal", object())
+    monkeypatch.setattr(
+        worker,
+        "AigencyClient",
+        lambda **kwargs: object(),
+    )
+    monkeypatch.setattr(worker, "evaluate_run", fake_evaluate_run)
+    monkeypatch.setattr(worker.time, "sleep", fake_sleep)
+
+    with pytest.raises(KeyboardInterrupt):
+        worker.main(watch=True)
+
+    assert calls == ["called", "called"]
+    assert waits == [2]
+    assert "İşlenen cevap sayısı: 1" in capsys.readouterr().out
