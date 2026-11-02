@@ -357,3 +357,41 @@ def test_queue_does_not_start_pending_run(
 
     with session_factory() as db:
         assert db.get(Run, run_id).status == "pending"
+
+
+def test_interrupt_marks_run_and_question(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    class InterruptedClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        evaluate_run(
+            session_factory,
+            InterruptedClient(),
+            run_id,
+        )
+
+    with session_factory() as db:
+        assert db.get(Run, run_id).status == "failed"
+
+        execution = db.scalar(
+            select(QuestionExecution).where(
+                QuestionExecution.run_id == run_id,
+                QuestionExecution.question_id == question_id,
+            )
+        )
+
+        assert execution.status == "uncertain"

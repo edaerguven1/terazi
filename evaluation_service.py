@@ -100,7 +100,7 @@ def ask_and_save_answer(
             prepared,
             result["message"],
         )
-    except Exception:
+    except (Exception, KeyboardInterrupt):
         # Çağrı yapılmış olabilir; otomatik tekrar göndermiyoruz.
         try:
             mark_execution_uncertain(

@@ -118,7 +118,7 @@ def evaluate_run(
             run = db.get(Run, run_id)
             run.status = "completed"
 
-    except Exception:
+    except (Exception, KeyboardInterrupt):
         try:
             with session_factory.begin() as db:
                 run = db.get(Run, run_id)
