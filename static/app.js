@@ -1,54 +1,214 @@
-async function loadRuns() {
-    const message = document.getElementById("status-message");
-    const tableBody = document.getElementById("runs-body");
+// Bu sayfa yalnızca kayıtları okur; değerlendirme veya model çağrısı başlatmaz.
+const state = {
+    runs: [],
+    models: new Map(),
+    benchmarks: new Map(),
+    progress: new Map(),
+    summaries: new Map(),
+};
+const statusLabels = {
+    pending: "Bekliyor", queued: "Kuyrukta", running: "Çalışıyor",
+    completed: "Tamamlandı", failed: "Başarısız",
+};
+const percent = (value) => (value * 100).toLocaleString("tr-TR", {
+    maximumFractionDigits: 1,
+}) + "%";
 
-    try {
-        const response = await fetch("/runs");
+async function readJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+}
 
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+function makeCell(label) {
+    const cell = document.createElement("td");
+    cell.dataset.label = label;
+    return cell;
+}
+
+function openRun(runId) {
+    activateTab("runs-tab");
+    loadRunResults(runId);
+}
+
+function renderRuns() {
+    const body = document.getElementById("runs-body");
+    const search = document.getElementById("run-search").value.trim().toLocaleLowerCase("tr-TR");
+    const modelId = document.getElementById("model-filter").value;
+    const status = document.getElementById("status-filter").value;
+    const selectedId = document.getElementById("run-results").dataset.runId;
+    const visible = state.runs.filter((run) => {
+        const text = [run.id, `koşu ${run.id}`, state.models.get(run.model_id),
+            state.benchmarks.get(run.benchmark_id), statusLabels[run.status]]
+            .join(" ").toLocaleLowerCase("tr-TR");
+        return (!modelId || String(run.model_id) === modelId)
+            && (!status || run.status === status) && (!search || text.includes(search));
+    });
+    body.replaceChildren();
+    for (const run of visible) {
+        const row = document.createElement("tr");
+        row.dataset.runId = String(run.id);
+        row.classList.toggle("is-selected", selectedId === String(run.id));
+        const runCell = makeCell("Koşu");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "run-button";
+        button.textContent = `Koşu ${run.id}`;
+        button.setAttribute("aria-label", `Koşu ${run.id} sonuçlarını incele`);
+        button.setAttribute("aria-controls", "run-results");
+        button.setAttribute("aria-pressed", String(selectedId === String(run.id)));
+        button.addEventListener("click", () => openRun(run.id));
+        runCell.appendChild(button);
+        row.appendChild(runCell);
+        for (const [label, name, id] of [
+            ["Model", state.models.get(run.model_id) ?? `Model ${run.model_id}`, run.model_id],
+            ["Kıyaslama seti", state.benchmarks.get(run.benchmark_id) ?? `Set ${run.benchmark_id}`, run.benchmark_id],
+        ]) {
+            const cell = makeCell(label);
+            const title = document.createElement("span");
+            title.className = "cell-name";
+            title.textContent = name;
+            const identity = document.createElement("small");
+            identity.className = "cell-id";
+            identity.textContent = `ID ${id}`;
+            cell.append(title, identity);
+            row.appendChild(cell);
         }
-
-        const runs = await response.json();
-        tableBody.replaceChildren();
-
-        for (const run of runs) {
-            const row = document.createElement("tr");
-
-            for (const value of [
-                run.id,
-                run.model_id,
-                run.benchmark_id,
-                run.status,
-            ]) {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
+        const statusCell = makeCell("Durum");
+        const badge = document.createElement("span");
+        badge.className = "status-badge";
+        badge.dataset.status = run.status;
+        badge.textContent = statusLabels[run.status] ?? run.status;
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        const progressCell = makeCell("İlerleme");
+        progressCell.className = "progress-cell";
+        const progress = state.progress.get(run.id);
+        if (progress) {
+            const group = document.createElement("div");
+            if (progress.total_questions > 0) {
+                const bar = document.createElement("progress");
+                bar.max = progress.total_questions;
+                bar.value = progress.answered_questions;
+                bar.setAttribute("aria-label", `Koşu ${run.id}: cevaplanan soru sayısı`);
+                group.appendChild(bar);
             }
-            const actionCell = document.createElement("td");
-            const button = document.createElement("button");
-
-            button.type = "button";
-            button.textContent = "Sonuçlar";
-
-            button.addEventListener("click", () => {
-                loadRunResults(run.id);
-            });
-
-            actionCell.appendChild(button);
-            row.appendChild(actionCell);
-
-            tableBody.appendChild(row);
+            const count = document.createElement("span");
+            count.className = "progress-count";
+            count.textContent = `${progress.answered_questions}/${progress.total_questions}`;
+            group.appendChild(count);
+            progressCell.appendChild(group);
+        } else {
+            progressCell.textContent = "—";
         }
+        row.appendChild(progressCell);
+        const accuracyCell = makeCell("Doğruluk");
+        accuracyCell.className = "accuracy-value";
+        const result = state.summaries.get(run.id);
+        accuracyCell.textContent = result ? percent(result.accuracy) : "—";
+        row.appendChild(accuracyCell);
+        body.appendChild(row);
+    }
+    document.getElementById("status-message").textContent = state.runs.length === 0
+        ? "Henüz kayıtlı koşu yok."
+        : visible.length === 0 ? "Aramana veya filtrelerine uyan koşu bulunamadı."
+        : `${state.runs.length} koşudan ${visible.length} tanesi gösteriliyor.`;
+}
 
-        message.textContent = runs.length === 0
-            ? "Henüz kayıtlı koşu yok."
-            : `${runs.length} koşu listelendi.`;
+function fillSelect(select, pairs, placeholder) {
+    const previous = select.value;
+    select.replaceChildren(new Option(placeholder, ""));
+    for (const [id, name] of pairs) select.add(new Option(name, String(id)));
+    if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+}
+
+async function loadRuns() {
+    const refresh = document.getElementById("refresh-runs");
+    refresh.disabled = true;
+    document.getElementById("status-message").textContent = "Koşular yükleniyor…";
+    try {
+        const [runs, models, benchmarks] = await Promise.all([
+            readJson("/runs"), readJson("/models").catch(() => []),
+            readJson("/benchmarks").catch(() => []),
+        ]);
+        state.runs = runs;
+        state.models = new Map(models.map((item) => [item.id, item.name]));
+        state.benchmarks = new Map(benchmarks.map((item) => [item.id, item.name]));
+        state.progress.clear();
+        state.summaries.clear();
+        fillSelect(document.getElementById("model-filter"),
+            [...new Set(runs.map((run) => run.model_id))].map((id) => [id, state.models.get(id) ?? `Model ${id}`]), "Tüm modeller");
+        fillSelect(document.getElementById("comparison-benchmark"),
+            [...new Set(runs.filter((run) => run.status === "completed").map((run) => run.benchmark_id))]
+                .map((id) => [id, state.benchmarks.get(id) ?? `Set ${id}`]), "Bir kıyaslama seti seç");
+        for (const [id, count] of [
+            ["total-runs", runs.length],
+            ["completed-runs", runs.filter((run) => run.status === "completed").length],
+            ["active-runs", runs.filter((run) => ["running", "queued"].includes(run.status)).length],
+            ["failed-runs", runs.filter((run) => run.status === "failed").length],
+        ]) document.getElementById(id).textContent = count;
+        document.getElementById("run-count").textContent = runs.length;
+        renderRuns();
+        renderComparison();
+        await Promise.all(runs.map(async (run) => {
+            const [progress, summary] = await Promise.all([
+                readJson(`/runs/${run.id}/progress`).catch(() => null),
+                run.status === "completed" ? readJson(`/runs/${run.id}/results`).catch(() => null) : null,
+            ]);
+            if (progress) state.progress.set(run.id, progress);
+            if (summary) state.summaries.set(run.id, summary);
+        }));
+        renderRuns();
+        document.getElementById("last-updated").textContent =
+            `Son güncelleme: ${new Date().toLocaleTimeString("tr-TR")}`;
     } catch {
-        message.textContent =
-            "Koşular yüklenemedi. Sayfayı yenileyerek tekrar deneyin.";
+        document.getElementById("status-message").textContent = "Koşular yüklenemedi. Yenile düğmesiyle tekrar deneyebilirsin.";
+        document.getElementById("last-updated").textContent = "Güncelleme başarısız";
+    } finally {
+        refresh.disabled = false;
     }
 }
+
+// Aynı set için farklı model kaydı yoksa karşılaştırma sonucu üretmeyiz.
+function renderComparison() {
+    const benchmarkId = document.getElementById("comparison-benchmark").value;
+    const message = document.getElementById("comparison-message");
+    const candidates = document.getElementById("comparison-candidates");
+    candidates.replaceChildren();
+    if (!benchmarkId) {
+        message.textContent = "Karşılaştırma adaylarını görmek için bir set seç.";
+        return;
+    }
+    const runs = state.runs.filter((run) => run.status === "completed" && String(run.benchmark_id) === benchmarkId);
+    const modelCount = new Set(runs.map((run) => run.model_id)).size;
+    message.textContent = modelCount < 2
+        ? "Bu sette yalnızca bir modelin tamamlanmış koşusu var. Model karşılaştırması için aynı sette ikinci bir modelin koşusu gerekiyor."
+        : "Bu sette farklı modellerin koşuları var. Karşılaştırma hesaplaması eklenmeden önce kayıtlı yöntem ayarları ve soru kapsamının eşleşmesi doğrulanmalıdır.";
+    for (const run of runs) {
+        const item = document.createElement("div");
+        item.className = "candidate";
+        const label = document.createElement("p");
+        label.textContent = state.models.get(run.model_id) ?? `Model ${run.model_id}`;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "run-button";
+        button.textContent = `Koşu ${run.id} ↗`;
+        button.addEventListener("click", () => openRun(run.id));
+        item.append(label, button);
+        candidates.appendChild(item);
+    }
+}
+
+function activateTab(id) {
+    if (id !== "runs-tab") closeReport(false);
+    for (const tab of document.querySelectorAll('[role="tab"]')) {
+        const selected = tab.id === id;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    }
+}
+
 async function loadRunResults(runId) {
     const section = document.getElementById("run-results");
     const title = document.getElementById("results-title");
@@ -56,10 +216,20 @@ async function loadRunResults(runId) {
     const summary = document.getElementById("results-summary");
 
     section.hidden = false;
+    document.querySelector(".report-column").classList.add("is-open");
     section.dataset.runId = String(runId);
-    title.textContent = `Koşu ${runId} sonuçları`;
+    title.textContent = `Koşu #${String(runId).padStart(2, "0")}`;
     message.textContent = "Sonuçlar yükleniyor...";
+    message.dataset.tone = "neutral";
     summary.replaceChildren();
+    for (const row of document.querySelectorAll("#runs-body tr")) {
+        const selected = row.dataset.runId === String(runId);
+        row.classList.toggle("is-selected", selected);
+        row.querySelector(".run-button").setAttribute("aria-pressed", String(selected));
+    }
+    if (window.matchMedia("(max-width: 760px)").matches) {
+        document.getElementById("close-report").focus();
+    }
 
     try {
         const response = await fetch(`/runs/${runId}/results`);
@@ -70,6 +240,7 @@ async function loadRunResults(runId) {
         }
 
         if (!response.ok) {
+            message.dataset.tone = "error";
             message.textContent =
                 typeof data.detail === "string"
                     ? data.detail
@@ -90,33 +261,87 @@ async function loadRunResults(runId) {
         }
 
         const fields = [
+            ["Doğruluk", percent(data.accuracy)],
             ["Toplam soru", data.total],
             ["Doğru", data.correct],
             ["Yanlış", data.wrong],
             ["Geçersiz yanıt", data.invalid],
-            ["Doğruluk", percent(data.accuracy)],
             ["Geçersiz yanıt oranı", percent(data.invalid_rate)],
             ["%95 güven aralığı", intervalText],
         ];
 
         for (const [label, value] of fields) {
+            const card = document.createElement("div");
+            card.className = "metric";
+            if (label === "Doğruluk") card.classList.add("metric--accuracy");
+            if (label === "Doğru") card.classList.add("metric--correct");
+            if (label === "Yanlış") card.classList.add("metric--wrong");
+            if (label === "Geçersiz yanıt") card.classList.add("metric--invalid");
+            if (label === "%95 güven aralığı") card.classList.add("metric--interval");
             const term = document.createElement("dt");
             const description = document.createElement("dd");
 
             term.textContent = label;
             description.textContent = value;
 
-            summary.append(term, description);
+            card.append(term, description);
+            if (label === "Doğruluk") {
+                const track = document.createElement("div");
+                track.className = "accuracy-track";
+                track.setAttribute("aria-hidden", "true");
+                const fill = document.createElement("span");
+                fill.style.width = `${Math.max(0, Math.min(100, data.accuracy * 100))}%`;
+                track.appendChild(fill);
+                card.appendChild(track);
+            }
+            summary.appendChild(card);
         }
 
         message.textContent =
             data.confidence_interval_note ?? "Sonuçlar yüklendi.";
+        message.dataset.tone = data.confidence_interval_note ? "warning" : "neutral";
     } catch {
         if (section.dataset.runId === String(runId)) {
+            message.dataset.tone = "error";
             message.textContent =
                 "Sonuçlar yüklenemedi. Yeniden deneyin.";
         }
     }
 }
 
+function closeReport(restoreFocus = true) {
+    const report = document.querySelector(".report-column");
+    report.classList.remove("is-open");
+    if (restoreFocus) {
+        const selectedRow = document.querySelector("#runs-body tr.is-selected");
+        selectedRow?.querySelector(".run-button").focus();
+    }
+}
+
+document.getElementById("close-report").addEventListener("click", () => closeReport());
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && window.matchMedia("(max-width: 760px)").matches) closeReport();
+});
+document.getElementById("refresh-runs").addEventListener("click", loadRuns);
+document.getElementById("run-search").addEventListener("input", () => {
+    activateTab("runs-tab");
+    renderRuns();
+});
+for (const id of ["model-filter", "status-filter"]) {
+    document.getElementById(id).addEventListener("change", renderRuns);
+}
+document.getElementById("comparison-benchmark").addEventListener("change", renderComparison);
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+for (const tab of tabs) {
+    tab.addEventListener("click", () => activateTab(tab.id));
+    tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const index = tabs.indexOf(tab);
+        const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1]
+            : tabs[(index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        activateTab(target.id);
+        target.focus();
+    });
+}
 loadRuns();

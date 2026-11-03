@@ -3,35 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terazi — Değerlendirme Koşuları</title>
+    <title>Terazi — Değerlendirme paneli</title>
     <link rel="stylesheet" href="/static/style.css">
     <script src="/static/app.js" defer></script>
 </head>
 <body>
-    <main>
-        <h1>Terazi</h1>
-        <p>Değerlendirme koşuları</p>
-
-        <p id="status-message" role="status">Koşular yükleniyor...</p>
-
-        <table>
-            <caption>Kayıtlı koşular</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Koşu</th>
-                    <th scope="col">Model kimliği</th>
-                    <th scope="col">Kıyaslama seti kimliği</th>
-                    <th scope="col">Durum</th>
-                    <th scope="col">İşlem</th>
-                </tr>
-            </thead>
-            <tbody id="runs-body"></tbody>
-        </table>
-        <section id="run-results" hidden>
-        <h2 id="results-title">Koşu sonuçları</h2>
-        <p id="results-message" role="status"></p>
-        <dl id="results-summary"></dl>
-        </section>        
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Terazi ana sayfa">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5v21M7 27h18M5 10h22M7 10 3 19h8L7 10Zm18 0-4 9h8l-4-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span><strong>Terazi</strong><small>Türkçe dil modeli değerlendirme paneli</small></span>
+        </a>
+        <div class="topbar-tools">
+            <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Koşu, model veya set ara</span><input id="run-search" type="search" placeholder="Koşu, model veya set ara…" autocomplete="off"></label>
+            <a class="docs-link" href="/docs">API dokümanı ↗</a>
+        </div>
+    </header>
+    <main class="page-shell">
+        <div class="page-heading"><div><p class="eyebrow">DEĞERLENDİRME ALANI</p><h1>Koşular ve sonuçlar</h1></div><span class="workspace-label">Yerel çalışma alanı</span></div>
+        <section class="overview" aria-label="Koşu özeti">
+            <div class="overview-item"><span>TOPLAM KOŞU</span><strong id="total-runs">—</strong><small>Kayıtlı değerlendirme</small></div>
+            <div class="overview-item"><span><i class="dot dot--green"></i>TAMAMLANAN</span><strong id="completed-runs">—</strong><small>İşlemi tamamlandı</small></div>
+            <div class="overview-item"><span><i class="dot dot--blue"></i>ÇALIŞIYOR / KUYRUKTA</span><strong id="active-runs">—</strong><small>Devam eden işler</small></div>
+            <div class="overview-item"><span><i class="dot dot--red"></i>BAŞARISIZ</span><strong id="failed-runs">—</strong><small>İnceleme gerekiyor</small></div>
+        </section>
+        <div class="tabbar">
+            <div role="tablist" aria-label="Panel bölümleri">
+                <button id="runs-tab" role="tab" aria-selected="true" aria-controls="runs-view" tabindex="0">Koşular <span id="run-count">—</span></button>
+                <button id="comparison-tab" role="tab" aria-selected="false" aria-controls="comparison-view" tabindex="-1">Model karşılaştırma</button>
+            </div>
+            <p id="last-updated" role="status">Liste yükleniyor</p>
+        </div>
+        <section id="runs-view" role="tabpanel" aria-labelledby="runs-tab">
+            <div class="workspace-grid">
+                <section class="runs-panel" aria-labelledby="runs-title">
+                    <div class="panel-heading">
+                        <div><h2 id="runs-title">Koşu listesi</h2><p>Ayrıntıları görmek için koşu numarasına tıkla.</p></div>
+                        <div class="filters">
+                            <label><span class="sr-only">Modele göre filtrele</span><select id="model-filter"><option value="">Tüm modeller</option></select></label>
+                            <label><span class="sr-only">Duruma göre filtrele</span><select id="status-filter"><option value="">Tüm durumlar</option><option value="completed">Tamamlandı</option><option value="running">Çalışıyor</option><option value="queued">Kuyrukta</option><option value="pending">Bekliyor</option><option value="failed">Başarısız</option></select></label>
+                            <button id="refresh-runs" class="refresh-button" type="button" aria-label="Koşu listesini yenile" title="Listeyi yenile">↻</button>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                    <table>
+                        <caption class="sr-only">En yeni kayıt önce, değerlendirme koşuları</caption>
+                        <thead><tr><th scope="col">Koşu</th><th scope="col">Model</th><th scope="col">Kıyaslama seti</th><th scope="col">Durum</th><th scope="col">İlerleme</th><th scope="col">Doğruluk</th></tr></thead>
+                        <tbody id="runs-body"></tbody>
+                    </table>
+                    </div>
+                    <p id="status-message" class="table-footer" role="status">Koşular yükleniyor…</p>
+                </section>
+                <aside class="report-column">
+                    <section id="run-results" class="results-panel" aria-labelledby="results-title">
+                        <div class="report-heading"><span class="report-mark" aria-hidden="true">↗</span><div><p class="eyebrow">KOŞU AYRINTISI</p><h2 id="results-title">Bir koşu seç</h2></div><button id="close-report" type="button" aria-label="Koşu ayrıntısını kapat">×</button></div>
+                        <p id="results-message" role="status">Listeden bir koşunun numarasına tıklayarak sonuçlarını inceleyebilirsin.</p>
+                        <dl id="results-summary"></dl>
+                    </section>
+                    <div class="method-note"><span aria-hidden="true">ⓘ</span><p><strong>Skoru bağlamıyla oku.</strong> Güven aralığı yalnızca kayıtlı yöntem ayarları varsa hesaplanır. Az sayıda soru, genel model başarımını göstermez.</p></div>
+                </aside>
+            </div>
+        </section>
+        <section id="comparison-view" role="tabpanel" aria-labelledby="comparison-tab" hidden>
+            <div class="comparison-panel">
+                <div class="panel-heading"><div><h2>Model karşılaştırma</h2><p>Aynı kıyaslama setindeki tamamlanmış koşuları incele.</p></div></div>
+                <div class="comparison-body">
+                    <label class="field-label" for="comparison-benchmark">Kıyaslama seti</label>
+                    <select id="comparison-benchmark"><option value="">Bir kıyaslama seti seç</option></select>
+                    <div id="comparison-message" class="comparison-message" role="status">Karşılaştırma adaylarını görmek için bir set seç.</div>
+                    <div id="comparison-candidates"></div>
+                    <p class="comparison-footnote">Adil bir karşılaştırma için soru kapsamı ve kayıtlı yöntem ayarları eşleşmelidir. Bu bölümde henüz istatistiksel üstünlük testi yapılmaz.</p>
+                </div>
+            </div>
+        </section>
     </main>
+    <footer class="page-footer"><span><strong>Terazi</strong> — Türkçe dil modelleri için değerlendirme</span><a href="/docs">API dokümantasyonu ↗</a></footer>
 </body>
 </html>
