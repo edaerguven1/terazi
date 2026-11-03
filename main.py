@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
+from evaluation_report import get_run_confidence_interval, summarize_run
 from logging_config import configure_logging
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
 from run_validation import validate_run_configuration
@@ -122,6 +123,17 @@ class RunResponse(BaseModel):
 class RunProgressResponse(RunResponse):
     total_questions: int
     answered_questions: int
+
+
+class RunResultsResponse(BaseModel):
+    run_id: int
+    total: int
+    correct: int
+    wrong: int
+    invalid: int
+    accuracy: float
+    invalid_rate: float
+    confidence_interval: tuple[float, float]
 
 
 app = FastAPI(title="Terazi API")
@@ -408,6 +420,14 @@ def enqueue_run(
     return run
 
 
+@app.get("/runs", response_model=list[RunResponse])
+def list_runs(
+    db: Annotated[Session, Depends(get_db)],
+):
+    statement = select(Run).order_by(Run.id.desc())
+    return db.scalars(statement).all()
+
+
 @app.get("/runs/{run_id}", response_model=RunResponse)
 def get_run(
     run_id: int,
@@ -510,3 +530,35 @@ def retry_run(
     db.refresh(run)
 
     return run
+
+
+@app.get(
+    "/runs/{run_id}/results",
+    response_model=RunResultsResponse,
+)
+def get_run_results_endpoint(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    run = db.get(Run, run_id)
+
+    if run is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Koşu bulunamadı.",
+        )
+
+    try:
+        summary = summarize_run(db, run_id)
+        interval = get_run_confidence_interval(db, run_id)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc
+
+    return {
+        "run_id": run_id,
+        **summary,
+        "confidence_interval": interval,
+    }

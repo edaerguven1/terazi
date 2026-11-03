@@ -460,3 +460,157 @@ def test_retry_rejects_empty_benchmark(client, db_session):
 
     db_session.refresh(run)
     assert run.status == "failed"
+
+
+def test_list_runs_includes_created_run(client, db_session):
+    model = Model(name="Liste testi modeli")
+    benchmark = Benchmark(name="Liste testi seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    response = client.get("/runs")
+
+    assert response.status_code == 200
+    assert {
+        "id": run.id,
+        "model_id": model.id,
+        "benchmark_id": benchmark.id,
+        "status": "pending",
+    } in response.json()
+
+
+def test_list_runs_orders_newest_first(client, db_session):
+    model = Model(name="Sıralama testi modeli")
+    benchmark = Benchmark(name="Sıralama testi seti")
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    older_run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+    db_session.add(older_run)
+    db_session.flush()
+
+    newer_run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+    db_session.add(newer_run)
+    db_session.flush()
+
+    response = client.get("/runs")
+
+    assert response.status_code == 200
+
+    run_ids = [item["id"] for item in response.json()]
+
+    assert run_ids.index(newer_run.id) < run_ids.index(older_run.id)
+
+
+def test_run_results_rejects_unfinished_run(client, db_session):
+    factory = sessionmaker(
+        bind=db_session.bind,
+        join_transaction_mode="create_savepoint",
+    )
+    _, _, run_id, _ = seed_question(factory)
+
+    response = client.get(f"/runs/{run_id}/results")
+
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Sonuç raporu için koşu tamamlanmış olmalı."}
+
+
+def test_run_results_returns_summary(client, db_session):
+    factory = sessionmaker(
+        bind=db_session.bind,
+        join_transaction_mode="create_savepoint",
+    )
+    _, _, run_id, question_id = seed_question(factory)
+
+    run = db_session.get(Run, run_id)
+    run.status = "completed"
+    run.settings = dict(DEFAULT_RUN_SETTINGS)
+
+    question = db_session.get(Question, question_id)
+    question.passage = "Ankara, Türkiye'nin başkentidir."
+    question.expected_answer = "B"
+
+    answer = Answer(
+        run_id=run_id,
+        question_id=question_id,
+        response_text="B",
+    )
+    db_session.add(answer)
+    db_session.flush()
+
+    db_session.add_all(
+        [
+            Score(
+                answer_id=answer.id,
+                metric_name="accuracy",
+                value=1.0,
+            ),
+            Score(
+                answer_id=answer.id,
+                metric_name="format_valid",
+                value=1.0,
+            ),
+        ]
+    )
+    db_session.flush()
+
+    second_question = Question(
+        benchmark_id=run.benchmark_id,
+        question_text="Fransa'nın başkenti neresidir?",
+        passage="Paris, Fransa'nın başkentidir.",
+        expected_answer="A",
+    )
+    db_session.add(second_question)
+    db_session.flush()
+
+    second_answer = Answer(
+        run_id=run_id,
+        question_id=second_question.id,
+        response_text="A",
+    )
+    db_session.add(second_answer)
+    db_session.flush()
+
+    db_session.add_all(
+        [
+            Score(
+                answer_id=second_answer.id,
+                metric_name="accuracy",
+                value=1.0,
+            ),
+            Score(
+                answer_id=second_answer.id,
+                metric_name="format_valid",
+                value=1.0,
+            ),
+        ]
+    )
+    db_session.flush()
+
+    response = client.get(f"/runs/{run_id}/results")
+
+    assert response.status_code == 200, response.json()
+    assert response.json() == {
+        "run_id": run_id,
+        "total": 2,
+        "correct": 2,
+        "wrong": 0,
+        "invalid": 0,
+        "accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "confidence_interval": [1.0, 1.0],
+    }
