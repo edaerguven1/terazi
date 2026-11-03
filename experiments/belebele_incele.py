@@ -4,12 +4,14 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download
 
 from benchmark_data import convert_belebele_record
+from logging_config import configure_logging
 from prompts import build_reading_prompt
 
 REVISION = "7899cdfa4e1e0d733fd77c848e2c273cb1d32be2"
 
 
 def main() -> None:
+    configure_logging()
     downloaded_path = hf_hub_download(
         repo_id="facebook/belebele",
         repo_type="dataset",

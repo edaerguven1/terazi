@@ -3,6 +3,10 @@ from pathlib import Path
 
 from transformers import AutoTokenizer
 
+from logging_config import configure_logging
+
+configure_logging()
+
 texts = [
     "Bugün evlerimizden erkenden çıktık.",
     "Arkadaşlarımızla görüşemeyecekmişiz.",

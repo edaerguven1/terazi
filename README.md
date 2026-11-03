@@ -123,7 +123,7 @@ Sabit depo sürümleri kullanılarak 15 Türkçe metin,
 üç tokenizer ile karşılaştırılır. Dil modeli ağırlıkları yüklenmez.
 
 ```powershell
-python experiments/tokenizasyon.py
+python -m experiments.tokenizasyon
 ```
 
 İlk çalıştırmada tokenizer dosyalarını indirmek için internet

@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
+from logging_config import configure_logging
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
 from run_validation import validate_run_configuration
 
@@ -21,12 +22,7 @@ Name = Annotated[
     ),
 ]
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-)
-logging.getLogger("httpx").setLevel(logging.WARNING)
-logging.getLogger("httpcore").setLevel(logging.WARNING)
+configure_logging()
 
 logger = logging.getLogger(__name__)
 

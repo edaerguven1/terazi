@@ -4,11 +4,14 @@ import time
 
 from database import SessionLocal
 from evaluation_runner import evaluate_run
+from logging_config import configure_logging
 from model_client import AigencyClient
 from run_validation import RunConfigurationError
 
 
 def main(watch: bool = False) -> None:
+    configure_logging()
+
     client = AigencyClient(
         base_url=os.environ["AIGENCY_BASE_URL"],
         token=os.environ["AIGENCY_API_TOKEN"],
