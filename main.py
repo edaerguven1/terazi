@@ -11,6 +11,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from comparison_service import compare_runs
 from database import get_db
 from evaluation_report import get_run_confidence_interval, summarize_run
 from logging_config import configure_logging
@@ -138,6 +139,16 @@ class RunResultsResponse(BaseModel):
     invalid_rate: float
     confidence_interval: tuple[float, float] | None
     confidence_interval_note: str | None = None
+
+
+class ComparedRunResponse(RunResultsResponse):
+    model_id: int
+
+
+class RunComparisonResponse(BaseModel):
+    first: ComparedRunResponse
+    second: ComparedRunResponse
+    settings: dict[str, str | int]
 
 
 app = FastAPI(title="Terazi API")
@@ -590,3 +601,27 @@ def get_run_results_endpoint(
         "confidence_interval": interval,
         "confidence_interval_note": note,
     }
+
+
+@app.get(
+    "/runs/{first_run_id}/compare/{second_run_id}",
+    response_model=RunComparisonResponse,
+)
+def compare_runs_endpoint(
+    first_run_id: int,
+    second_run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    if db.get(Run, first_run_id) is None or db.get(Run, second_run_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Karşılaştırılacak koşulardan biri bulunamadı.",
+        )
+
+    try:
+        return compare_runs(db, first_run_id, second_run_id)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc

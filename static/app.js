@@ -171,32 +171,188 @@ async function loadRuns() {
 
 // Aynı set için farklı model kaydı yoksa karşılaştırma sonucu üretmeyiz.
 function renderComparison() {
-    const benchmarkId = document.getElementById("comparison-benchmark").value;
+    const benchmarkId =
+        document.getElementById("comparison-benchmark").value;
     const message = document.getElementById("comparison-message");
-    const candidates = document.getElementById("comparison-candidates");
-    candidates.replaceChildren();
+
+    const runs = state.runs.filter(
+        (run) =>
+            run.status === "completed" &&
+            String(run.benchmark_id) === benchmarkId
+    );
+
+    const options = runs.map((run) => [
+        run.id,
+        `Koşu ${run.id} — ${
+            state.models.get(run.model_id) ?? `Model ${run.model_id}`
+        }`,
+    ]);
+
+    for (const id of ["comparison-first", "comparison-second"]) {
+        const select = document.getElementById(id);
+        fillSelect(select, options, "Bir koşu seç");
+        select.disabled = runs.length < 2;
+    }
+
+    document.getElementById("compare-runs").disabled = true;
+    document.getElementById("comparison-results").replaceChildren();
+    document.getElementById("comparison-candidates").replaceChildren();
+
     if (!benchmarkId) {
-        message.textContent = "Karşılaştırma adaylarını görmek için bir set seç.";
+        message.textContent =
+            "Önce bir kıyaslama seti seç.";
+    } else if (runs.length < 2) {
+        message.textContent =
+            "Bu sette karşılaştırılabilecek iki tamamlanmış koşu yok.";
+    } else {
+        message.textContent =
+            "İki farklı koşu seç. Yöntem ve soru eşleşmesini API denetleyecek.";
+    }
+}
+
+function updateCompareButton() {
+    const firstId = document.getElementById("comparison-first").value;
+    const secondId = document.getElementById("comparison-second").value;
+
+    document.getElementById("compare-runs").disabled =
+        !firstId || !secondId || firstId === secondId;
+
+    document.getElementById("comparison-results").replaceChildren();
+}
+
+async function compareSelectedRuns() {
+    const firstSelect = document.getElementById("comparison-first");
+    const secondSelect = document.getElementById("comparison-second");
+    const benchmarkSelect = document.getElementById("comparison-benchmark");
+    const button = document.getElementById("compare-runs");
+    const message = document.getElementById("comparison-message");
+    const results = document.getElementById("comparison-results");
+
+    const firstId = firstSelect.value;
+    const secondId = secondSelect.value;
+    const benchmarkId = benchmarkSelect.value;
+
+    if (!firstId || !secondId || firstId === secondId) {
         return;
     }
-    const runs = state.runs.filter((run) => run.status === "completed" && String(run.benchmark_id) === benchmarkId);
-    const modelCount = new Set(runs.map((run) => run.model_id)).size;
-    message.textContent = modelCount < 2
-        ? "Bu sette yalnızca bir modelin tamamlanmış koşusu var. Model karşılaştırması için aynı sette ikinci bir modelin koşusu gerekiyor."
-        : "Bu sette farklı modellerin koşuları var. Karşılaştırma hesaplaması eklenmeden önce kayıtlı yöntem ayarları ve soru kapsamının eşleşmesi doğrulanmalıdır.";
-    for (const run of runs) {
-        const item = document.createElement("div");
-        item.className = "candidate";
-        const label = document.createElement("p");
-        label.textContent = state.models.get(run.model_id) ?? `Model ${run.model_id}`;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "run-button";
-        button.textContent = `Koşu ${run.id} ↗`;
-        button.addEventListener("click", () => openRun(run.id));
-        item.append(label, button);
-        candidates.appendChild(item);
+
+    const selectionMatches = () =>
+        firstSelect.value === firstId &&
+        secondSelect.value === secondId &&
+        benchmarkSelect.value === benchmarkId;
+
+    button.disabled = true;
+    results.replaceChildren();
+    message.textContent = "Koşular kontrol ediliyor…";
+
+    try {
+        const response = await fetch(
+            `/runs/${firstId}/compare/${secondId}`
+        );
+        const data = await response.json();
+
+        if (!selectionMatches()) {
+            return;
+        }
+
+        if (!response.ok) {
+            message.textContent =
+                typeof data.detail === "string"
+                    ? data.detail
+                    : "Karşılaştırma yapılamadı.";
+            return;
+        }
+
+        renderComparisonTable(data);
+
+        message.textContent =
+            data.first.model_id === data.second.model_id
+                ? "Aynı modelin iki koşusu gösteriliyor. Set, yöntem ve sorular eşleşiyor."
+                : "Set, yöntem ve sorular eşleşiyor. İki modelin sonuçları hazır.";
+    } catch {
+        if (selectionMatches()) {
+            message.textContent =
+                "Karşılaştırma isteği tamamlanamadı. Yeniden deneyebilirsin.";
+        }
+    } finally {
+        if (selectionMatches()) {
+            button.disabled = false;
+        }
     }
+}
+
+function renderComparisonTable(data) {
+    const results = document.getElementById("comparison-results");
+    const first = data.first;
+    const second = data.second;
+
+    const intervalText = (report) => {
+        const [lower, upper] = report.confidence_interval;
+        return `${percent(lower)} – ${percent(upper)}`;
+    };
+
+    const rows = [
+        ["Toplam soru", first.total, second.total],
+        ["Doğru", first.correct, second.correct],
+        ["Yanlış", first.wrong, second.wrong],
+        ["Geçersiz yanıt", first.invalid, second.invalid],
+        ["Doğruluk", percent(first.accuracy), percent(second.accuracy)],
+        [
+            "Geçersiz yanıt oranı",
+            percent(first.invalid_rate),
+            percent(second.invalid_rate),
+        ],
+        ["%95 güven aralığı", intervalText(first), intervalText(second)],
+    ];
+
+    const table = document.createElement("table");
+    table.className = "comparison-table";
+
+    const caption = document.createElement("caption");
+    caption.textContent = "Koşu sonuçlarının karşılaştırması";
+    table.appendChild(caption);
+
+    const head = document.createElement("thead");
+    const headingRow = document.createElement("tr");
+
+    for (const label of [
+        "Ölçüt",
+        `Koşu ${first.run_id} — ${
+            state.models.get(first.model_id) ?? `Model ${first.model_id}`
+        }`,
+        `Koşu ${second.run_id} — ${
+            state.models.get(second.model_id) ?? `Model ${second.model_id}`
+        }`,
+    ]) {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        headingRow.appendChild(cell);
+    }
+
+    head.appendChild(headingRow);
+    table.appendChild(head);
+
+    const body = document.createElement("tbody");
+
+    for (const [label, firstValue, secondValue] of rows) {
+        const row = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        row.appendChild(heading);
+
+        for (const value of [firstValue, secondValue]) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        }
+
+        body.appendChild(row);
+    }
+
+    table.appendChild(body);
+    results.replaceChildren(table);
 }
 
 function activateTab(id) {
@@ -344,4 +500,17 @@ for (const tab of tabs) {
         target.focus();
     });
 }
+
+for (const id of ["comparison-first", "comparison-second"]) {
+    document.getElementById(id).addEventListener(
+        "change",
+        updateCompareButton
+    );
+}
+
+document.getElementById("compare-runs").addEventListener(
+    "click",
+    compareSelectedRuns
+);
+
 loadRuns();

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terazi — Değerlendirme paneli</title>
-    <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/app.js" defer></script>
+    <link rel="stylesheet" href="/static/style.css?v=2">
+    <script src="/static/app.js?v=2" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -69,6 +69,27 @@
                 <div class="comparison-body">
                     <label class="field-label" for="comparison-benchmark">Kıyaslama seti</label>
                     <select id="comparison-benchmark"><option value="">Bir kıyaslama seti seç</option></select>
+                    <div class="comparison-controls">
+    <label>
+        Birinci koşu
+        <select id="comparison-first">
+            <option value="">Bir koşu seç</option>
+        </select>
+    </label>
+
+    <label>
+        İkinci koşu
+        <select id="comparison-second">
+            <option value="">Bir koşu seç</option>
+        </select>
+    </label>
+
+    <button id="compare-runs" type="button" disabled>
+        Karşılaştır
+    </button>
+</div>
+
+<div id="comparison-results"></div>
                     <div id="comparison-message" class="comparison-message" role="status">Karşılaştırma adaylarını görmek için bir set seç.</div>
                     <div id="comparison-candidates"></div>
                     <p class="comparison-footnote">Adil bir karşılaştırma için soru kapsamı ve kayıtlı yöntem ayarları eşleşmelidir. Bu bölümde henüz istatistiksel üstünlük testi yapılmaz.</p>
