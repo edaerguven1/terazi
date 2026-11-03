@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terazi — Değerlendirme Koşuları</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Terazi</h1>
+        <p>Değerlendirme koşuları</p>
+
+        <p id="status-message" role="status">Koşular yükleniyor...</p>
+
+        <table>
+            <caption>Kayıtlı koşular</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Koşu</th>
+                    <th scope="col">Model kimliği</th>
+                    <th scope="col">Kıyaslama seti kimliği</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col">İşlem</th>
+                </tr>
+            </thead>
+            <tbody id="runs-body"></tbody>
+        </table>
+        <section id="run-results" hidden>
+        <h2 id="results-title">Koşu sonuçları</h2>
+        <p id="results-message" role="status"></p>
+        <dl id="results-summary"></dl>
+        </section>        
+    </main>
+</body>
+</html>

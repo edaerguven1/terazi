@@ -1,8 +1,11 @@
 import logging
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
@@ -133,10 +136,24 @@ class RunResultsResponse(BaseModel):
     invalid: int
     accuracy: float
     invalid_rate: float
-    confidence_interval: tuple[float, float]
+    confidence_interval: tuple[float, float] | None
+    confidence_interval_note: str | None = None
 
 
 app = FastAPI(title="Terazi API")
+
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static",
+)
+
+
+@app.get("/", include_in_schema=False)
+def show_panel():
+    return FileResponse(BASE_DIR / "static" / "index.html")
 
 
 @app.get("/health")
@@ -550,7 +567,17 @@ def get_run_results_endpoint(
 
     try:
         summary = summarize_run(db, run_id)
-        interval = get_run_confidence_interval(db, run_id)
+
+        if run.settings is None:
+            interval = None
+            note = (
+                "Koşunun yöntem ayarları kayıtlı olmadığı için "
+                "güven aralığı hesaplanmadı."
+            )
+        else:
+            interval = get_run_confidence_interval(db, run_id)
+            note = None
+
     except ValueError as exc:
         raise HTTPException(
             status_code=409,
@@ -561,4 +588,5 @@ def get_run_results_endpoint(
         "run_id": run_id,
         **summary,
         "confidence_interval": interval,
+        "confidence_interval_note": note,
     }

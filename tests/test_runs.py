@@ -613,4 +613,58 @@ def test_run_results_returns_summary(client, db_session):
         "accuracy": 1.0,
         "invalid_rate": 0.0,
         "confidence_interval": [1.0, 1.0],
+        "confidence_interval_note": None,
+    }
+
+
+def test_run_results_without_settings_returns_summary(client, db_session):
+    factory = sessionmaker(
+        bind=db_session.bind,
+        join_transaction_mode="create_savepoint",
+    )
+    _, _, run_id, question_id = seed_question(factory)
+
+    run = db_session.get(Run, run_id)
+    run.status = "completed"
+    run.settings = None
+
+    answer = Answer(
+        run_id=run_id,
+        question_id=question_id,
+        response_text="Ankara",
+    )
+    db_session.add(answer)
+    db_session.flush()
+
+    db_session.add_all(
+        [
+            Score(
+                answer_id=answer.id,
+                metric_name="accuracy",
+                value=1.0,
+            ),
+            Score(
+                answer_id=answer.id,
+                metric_name="format_valid",
+                value=1.0,
+            ),
+        ]
+    )
+    db_session.flush()
+
+    response = client.get(f"/runs/{run_id}/results")
+
+    assert response.status_code == 200, response.json()
+    assert response.json() == {
+        "run_id": run_id,
+        "total": 1,
+        "correct": 1,
+        "wrong": 0,
+        "invalid": 0,
+        "accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "confidence_interval": None,
+        "confidence_interval_note": (
+            "Koşunun yöntem ayarları kayıtlı olmadığı için güven aralığı hesaplanmadı."
+        ),
     }
