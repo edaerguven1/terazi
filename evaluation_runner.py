@@ -6,8 +6,8 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from evaluation_service import ask_and_save_answer
 from model_client import AigencyClient
-from models import Answer, Model, Question, Run
-from prompts import build_reading_prompt
+from models import Answer, Model, Run
+from run_validation import RunConfigurationError, validate_run_configuration
 from scoring_service import score_saved_answer
 
 logger = logging.getLogger(__name__)
@@ -37,6 +37,8 @@ def evaluate_run(
     client: AigencyClient,
     run_id: int | None = None,
 ) -> list[int]:
+    validation_error: ValueError | None = None
+
     with session_factory.begin() as db:
         if run_id is None:
             run = select_queued_run(db, client.assistant_id)
@@ -53,39 +55,23 @@ def evaluate_run(
                 raise ValueError("Koşu başlatılmaya uygun değil.")
 
         run_id = run.id
-        model = db.get(Model, run.model_id)
 
-        if (
-            model is None
-            or model.provider != "aigency"
-            or model.assistant_id != client.assistant_id
-        ):
-            raise ValueError("Koşunun modeli istemciyle eşleşmiyor.")
-
-        questions = db.scalars(
-            select(Question)
-            .where(Question.benchmark_id == run.benchmark_id)
-            .order_by(Question.id)
-        ).all()
-
-        if not questions:
-            raise ValueError("Kıyaslama setinde soru yok.")
-
-        for question in questions:
-            if question.passage is None or question.choices is None:
-                raise ValueError("Koşudaki sorunun metni veya seçenekleri eksik.")
-
-            build_reading_prompt(
-                question.passage,
-                question.question_text,
-                question.choices,
+        try:
+            question_ids = validate_run_configuration(
+                db,
+                run,
+                assistant_id=client.assistant_id,
             )
+        except RunConfigurationError as exc:
+            run.status = "failed"
+            run.error_message = str(exc)
+            validation_error = exc
+        else:
+            run.status = "running"
+            run.error_message = None
 
-            if question.expected_answer not in ("A", "B", "C", "D"):
-                raise ValueError("Koşudaki sorunun doğru seçeneği geçersiz.")
-
-        question_ids = [question.id for question in questions]
-        run.status = "running"
+    if validation_error is not None:
+        raise validation_error
 
     answer_ids = []
 

@@ -395,3 +395,71 @@ def test_interrupt_marks_run_and_question(
         )
 
         assert execution.status == "uncertain"
+
+
+def test_invalid_queued_run_is_marked_failed(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, _ = question_ids
+
+    with session_factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.status = "queued"
+
+    class UnexpectedClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            pytest.fail("Geçersiz soru modele gönderilmemeli.")
+
+    with pytest.raises(ValueError, match="metni veya seçenekleri eksik"):
+        evaluate_run(
+            session_factory=session_factory,
+            client=UnexpectedClient(),
+        )
+
+    with session_factory() as db:
+        saved = db.get(Run, run_id)
+
+        assert saved.status == "failed"
+        assert saved.error_message == ("Koşudaki sorunun metni veya seçenekleri eksik.")
+
+    answer_ids = evaluate_run(
+        session_factory=session_factory,
+        client=UnexpectedClient(),
+    )
+
+    assert answer_ids == []
+
+
+@pytest.mark.parametrize("expected_answer", ["F", "b", "AB", ""])
+def test_invalid_expected_answer_marks_run_failed(
+    session_factory,
+    question_ids,
+    expected_answer,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        db.get(Run, run_id).status = "queued"
+
+        question = db.get(Question, question_id)
+        question.passage = "Deneme metni."
+        question.choices = ["Bir", "İki", "Üç", "Dört"]
+        question.expected_answer = expected_answer
+
+    class UnexpectedClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            pytest.fail("Geçersiz soru modele gönderilmemeli.")
+
+    with pytest.raises(ValueError, match="doğru seçeneği geçersiz"):
+        evaluate_run(session_factory, UnexpectedClient())
+
+    with session_factory() as db:
+        run = db.get(Run, run_id)
+
+        assert run.status == "failed"
+        assert run.error_message == ("Koşudaki sorunun doğru seçeneği geçersiz.")

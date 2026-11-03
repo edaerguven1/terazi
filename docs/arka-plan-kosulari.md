@@ -78,3 +78,15 @@ almak güvenli kabul edilmez.
 - Kayıtlı cevabın yeniden model çağrısı olmadan puanlanması sınandı.
 - Gerçek koşu 5, API'den kuyruğa alınıp ayrı worker ile tamamlandı;
   dört cevabın kaydedildiği ilerleme uç noktasından doğrulandı.
+
+## Geçersiz koşuların yönetimi
+
+Kuyruğa alma ve yeniden kuyruğa alma işlemleri, model bağlantısını
+ve soruların çalıştırılabilirliğini ortak doğrulamayla kontrol eder.
+
+Worker'da yapılandırma doğrulaması başarısız olursa koşu `failed`
+yapılır ve güvenli açıklama `error_message` alanına kaydedilir.
+Bu değişiklik commit edildikten sonra hata dışarı iletilir.
+
+Sürekli worker, RunConfigurationError sonrasında sıradaki işe geçer.
+Diğer işlenmeyen hatalar worker'ı durdurmaya devam eder.

@@ -1,6 +1,7 @@
 import pytest
 
 import worker
+from run_validation import RunConfigurationError
 
 
 @pytest.mark.parametrize(
@@ -79,4 +80,47 @@ def test_watch_processes_work_then_waits(monkeypatch, capsys):
 
     assert calls == ["called", "called"]
     assert waits == [2]
+    assert "İşlenen cevap sayısı: 1" in capsys.readouterr().out
+
+
+def test_watch_continues_after_invalid_run(monkeypatch, capsys):
+    monkeypatch.setenv("AIGENCY_BASE_URL", "https://example.invalid")
+    monkeypatch.setenv("AIGENCY_API_TOKEN", "test-token")
+    monkeypatch.setenv("AIGENCY_ASSISTANT_ID", "16")
+
+    results = iter(
+        [
+            RunConfigurationError("Kıyaslama setinde soru yok."),
+            [41],
+            [],
+        ]
+    )
+    calls = []
+
+    def fake_evaluate_run(session_factory, client):
+        calls.append("called")
+        result = next(results)
+
+        if isinstance(result, Exception):
+            raise result
+
+        return result
+
+    def fake_sleep(seconds):
+        assert seconds == 2
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(worker, "SessionLocal", object())
+    monkeypatch.setattr(
+        worker,
+        "AigencyClient",
+        lambda **kwargs: object(),
+    )
+    monkeypatch.setattr(worker, "evaluate_run", fake_evaluate_run)
+    monkeypatch.setattr(worker.time, "sleep", fake_sleep)
+
+    with pytest.raises(KeyboardInterrupt):
+        worker.main(watch=True)
+
+    assert len(calls) == 3
     assert "İşlenen cevap sayısı: 1" in capsys.readouterr().out

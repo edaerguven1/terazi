@@ -94,6 +94,10 @@ class Run(Base):
         nullable=False,
         default="pending",
     )
+    error_message: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
 
 
 class Answer(Base):

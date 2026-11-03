@@ -101,6 +101,16 @@ def test_enqueue_pending_run(client, db_session):
     db_session.add(run)
     db_session.flush()
 
+    question = Question(
+        benchmark_id=benchmark.id,
+        passage="Ankara, Türkiye'nin başkentidir.",
+        question_text="Türkiye'nin başkenti neresidir?",
+        choices=["İstanbul", "Ankara", "İzmir", "Bursa"],
+        expected_answer="B",
+    )
+    db_session.add(question)
+    db_session.flush()
+
     run_id = run.id
     assert run.status == "pending"
 
@@ -217,7 +227,11 @@ def test_progress_counts_saved_answers(client, db_session):
 
 
 def test_retry_failed_run_without_blocked_questions(client, db_session):
-    model = Model(name="Yeniden deneme testi modeli")
+    model = Model(
+        name="Yeniden deneme testi modeli",
+        provider="aigency",
+        assistant_id=16,
+    )
     benchmark = Benchmark(name="Yeniden deneme testi seti")
 
     db_session.add_all([model, benchmark])
@@ -229,6 +243,16 @@ def test_retry_failed_run_without_blocked_questions(client, db_session):
         status="failed",
     )
     db_session.add(run)
+    db_session.flush()
+
+    question = Question(
+        benchmark_id=benchmark.id,
+        passage="Ankara, Türkiye'nin başkentidir.",
+        question_text="Türkiye'nin başkenti neresidir?",
+        choices=["İstanbul", "Ankara", "İzmir", "Bursa"],
+        expected_answer="B",
+    )
+    db_session.add(question)
     db_session.flush()
 
     run_id = run.id
@@ -366,3 +390,72 @@ def test_retry_reuses_saved_answer(client, db_session):
             "accuracy": 1.0,
             "format_valid": 1.0,
         }
+
+
+@pytest.mark.parametrize(
+    ("provider", "assistant_id", "expected_detail"),
+    [
+        ("aigency", 16, "Kıyaslama setinde soru yok."),
+        (None, None, "Modelin AIGENCY bağlantı bilgileri geçersiz."),
+        ("aigency", None, "Modelin AIGENCY bağlantı bilgileri geçersiz."),
+    ],
+)
+def test_enqueue_rejects_invalid_configuration(
+    client,
+    db_session,
+    provider,
+    assistant_id,
+    expected_detail,
+):
+    model = Model(
+        name="Geçersiz yapılandırma testi",
+        provider=provider,
+        assistant_id=assistant_id,
+    )
+    benchmark = Benchmark(name="Boş test seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    response = client.post(f"/runs/{run.id}/enqueue")
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == expected_detail
+
+    db_session.refresh(run)
+    assert run.status == "pending"
+
+
+def test_retry_rejects_empty_benchmark(client, db_session):
+    model = Model(
+        name="Boş set retry testi modeli",
+        provider="aigency",
+        assistant_id=16,
+    )
+    benchmark = Benchmark(name="Boş retry seti")
+
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+
+    run = Run(
+        model_id=model.id,
+        benchmark_id=benchmark.id,
+        status="failed",
+    )
+    db_session.add(run)
+    db_session.flush()
+
+    response = client.post(f"/runs/{run.id}/retry")
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == "Kıyaslama setinde soru yok."
+
+    db_session.refresh(run)
+    assert run.status == "failed"

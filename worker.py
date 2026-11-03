@@ -5,6 +5,7 @@ import time
 from database import SessionLocal
 from evaluation_runner import evaluate_run
 from model_client import AigencyClient
+from run_validation import RunConfigurationError
 
 
 def main(watch: bool = False) -> None:
@@ -18,10 +19,17 @@ def main(watch: bool = False) -> None:
         print("Kuyruk dinleniyor. İş yokken 2 saniye beklenecek.")
 
     while True:
-        answer_ids = evaluate_run(
-            session_factory=SessionLocal,
-            client=client,
-        )
+        try:
+            answer_ids = evaluate_run(
+                session_factory=SessionLocal,
+                client=client,
+            )
+        except RunConfigurationError as exc:
+            if not watch:
+                raise
+
+            print(f"Geçersiz koşu atlandı: {exc}", flush=True)
+            continue
 
         if answer_ids:
             print("Koşu tamamlandı.")

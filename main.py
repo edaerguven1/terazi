@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
+from run_validation import validate_run_configuration
 
 Name = Annotated[
     str,
@@ -396,6 +397,13 @@ def enqueue_run(
             status_code=409,
             detail="Yalnızca bekleyen koşu kuyruğa alınabilir.",
         )
+    try:
+        validate_run_configuration(db, run)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc
 
     run.status = "queued"
     db.commit()
@@ -493,6 +501,13 @@ def retry_run(
             status_code=409,
             detail="Koşuda incelenmesi gereken soru işlemleri var.",
         )
+    try:
+        validate_run_configuration(db, run)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc
 
     run.status = "queued"
     db.commit()
