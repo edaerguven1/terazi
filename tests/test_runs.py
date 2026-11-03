@@ -5,6 +5,7 @@ from sqlalchemy.orm import sessionmaker
 
 from evaluation_runner import evaluate_run
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run, Score
+from run_validation import DEFAULT_RUN_SETTINGS
 
 
 def test_create_run(client, db_session):
@@ -349,7 +350,7 @@ def test_retry_reuses_saved_answer(client, db_session):
     with factory.begin() as db:
         run = db.get(Run, run_id)
         run.status = "failed"
-
+        run.settings = dict(DEFAULT_RUN_SETTINGS)
         question = db.get(Question, question_id)
         question.passage = "Ankara, Türkiye'nin başkentidir."
         question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]

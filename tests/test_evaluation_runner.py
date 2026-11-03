@@ -6,6 +6,7 @@ import evaluation_runner
 from evaluation_runner import evaluate_question, evaluate_run
 from model_client import ModelClientError
 from models import Answer, Question, QuestionExecution, Run, Score
+from run_validation import DEFAULT_RUN_SETTINGS
 from scoring_service import score_saved_answer
 
 
@@ -463,3 +464,76 @@ def test_invalid_expected_answer_marks_run_failed(
 
         assert run.status == "failed"
         assert run.error_message == ("Koşudaki sorunun doğru seçeneği geçersiz.")
+
+
+def test_run_records_method_and_times(session_factory, question_ids):
+    _, _, run_id, question_id = question_ids
+
+    expected_settings = {
+        "prompt_version": "reading-v1",
+        "parser_rule": "single-letter-v1",
+        "bootstrap_repetitions": 2000,
+        "bootstrap_seed": 42,
+    }
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            with session_factory() as db:
+                run = db.get(Run, run_id)
+
+                assert run.settings == expected_settings
+                assert run.status == "running"
+                assert run.started_at is not None
+                assert run.finished_at is None
+
+            return {"message": "B"}
+
+    evaluate_run(session_factory, FakeClient(), run_id)
+
+    with session_factory() as db:
+        run = db.get(Run, run_id)
+
+        assert run.settings == expected_settings
+        assert run.status == "completed"
+        assert run.started_at is not None
+        assert run.finished_at is not None
+        assert run.finished_at >= run.started_at
+
+
+@pytest.mark.parametrize("name", ["prompt_version", "parser_rule"])
+def test_run_rejects_unsupported_method(
+    session_factory,
+    question_ids,
+    name,
+):
+    _, _, run_id, _ = question_ids
+
+    with session_factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.settings = {
+            **DEFAULT_RUN_SETTINGS,
+            name: "unsupported",
+        }
+
+    class UnexpectedClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            pytest.fail("Desteklenmeyen yöntemle çağrı yapılmamalı.")
+
+    with pytest.raises(ValueError, match="Desteklenmeyen yöntem"):
+        evaluate_run(session_factory, UnexpectedClient(), run_id)
+
+    with session_factory() as db:
+        run = db.get(Run, run_id)
+
+        assert run.status == "failed"
+        assert run.settings[name] == "unsupported"

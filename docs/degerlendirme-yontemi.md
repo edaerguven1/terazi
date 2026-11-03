@@ -120,3 +120,21 @@ miktarı da ayrıca doğrulanmadı.
 
 Sonuç, bu örneklem ve erişilen asistan için uçtan uca ön ölçümdür.
 900 soruluk tam set sonucu veya genel Türkçe başarımı değildir.
+
+## Koşuya bağlı yöntem kaydı
+
+Yeni koşularda istem sürümü, ayrıştırma kuralı, bootstrap tekrar
+sayısı ve seed, ilk model çağrısından önce Run.settings içine
+kaydedilir. Rapor, bootstrap ayarlarını bu kayıttan okur.
+Desteklenmeyen istem veya ayrıştırma sürümüyle çalıştırma reddedilir.
+
+İlk başlangıç zamanı started_at alanında korunur. Normal bitiş
+ve yakalanan hatalarda finished_at güncellenir. Ani kapanmada
+bitiş zamanı boş kalabilir.
+
+Eski koşuların bilinmeyen ayarları varsayılanlarla doldurulmaz.
+Yöntem kaydı olmayan eski koşular için bu raporlama yolu yeni
+bir güven aralığı üretmez; mevcut cevaplar ve CSV'ler korunur.
+
+Sürüm etiketlerinin karşılık geldiği kod Git geçmişinde korunmalıdır.
+Bu kayıt, sağlayıcıdaki bilinmeyen üretim ayarlarını doğrulamaz.

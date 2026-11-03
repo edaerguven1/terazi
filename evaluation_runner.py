@@ -1,4 +1,5 @@
 import logging
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -7,7 +8,11 @@ from sqlalchemy.orm import Session, sessionmaker
 from evaluation_service import ask_and_save_answer
 from model_client import AigencyClient
 from models import Answer, Model, Run
-from run_validation import RunConfigurationError, validate_run_configuration
+from run_validation import (
+    DEFAULT_RUN_SETTINGS,
+    RunConfigurationError,
+    validate_run_configuration,
+)
 from scoring_service import score_saved_answer
 
 logger = logging.getLogger(__name__)
@@ -62,13 +67,32 @@ def evaluate_run(
                 run,
                 assistant_id=client.assistant_id,
             )
+
+            if run.settings is None:
+                existing_answer_id = db.scalar(
+                    select(Answer.id).where(Answer.run_id == run.id).limit(1)
+                )
+
+                if existing_answer_id is not None:
+                    raise RunConfigurationError(
+                        "Kayıtlı cevapların yöntem bilgisi eksik."
+                    )
+
+                run.settings = dict(DEFAULT_RUN_SETTINGS)
+
         except RunConfigurationError as exc:
             run.status = "failed"
+            run.finished_at = datetime.now(UTC)
             run.error_message = str(exc)
             validation_error = exc
         else:
             run.status = "running"
             run.error_message = None
+
+            if run.started_at is None:
+                run.started_at = datetime.now(UTC)
+
+            run.finished_at = None
 
     if validation_error is not None:
         raise validation_error
@@ -103,12 +127,14 @@ def evaluate_run(
         with session_factory.begin() as db:
             run = db.get(Run, run_id)
             run.status = "completed"
+            run.finished_at = datetime.now(UTC)
 
     except (Exception, KeyboardInterrupt):
         try:
             with session_factory.begin() as db:
                 run = db.get(Run, run_id)
                 run.status = "failed"
+                run.finished_at = datetime.now(UTC)
         except SQLAlchemyError:
             logger.error(
                 "Koşunun hata durumu kaydedilemedi: run_id=%s",

@@ -86,10 +86,21 @@ def summarize_run(
 def get_run_confidence_interval(
     db: Session,
     run_id: int,
-    repetitions: int = 2000,
-    seed: int = 42,
 ) -> tuple[float, float]:
     rows = get_run_results(db, run_id)
+    run = db.get(Run, run_id)
+
+    if run is None or not isinstance(run.settings, dict):
+        raise ValueError("Koşunun kayıtlı yöntem ayarları yok.")
+
+    repetitions = run.settings.get("bootstrap_repetitions")
+    seed = run.settings.get("bootstrap_seed")
+
+    if any(
+        not isinstance(value, int) or isinstance(value, bool)
+        for value in (repetitions, seed)
+    ):
+        raise ValueError("Kayıtlı bootstrap ayarları geçersiz.")
 
     groups: dict[str, list[int]] = {}
 

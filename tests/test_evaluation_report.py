@@ -1,11 +1,13 @@
 import pytest
 
+import evaluation_report
 from evaluation_report import (
     get_run_confidence_interval,
     get_run_results,
     summarize_run,
 )
 from models import Answer, Question, Run, Score
+from run_validation import DEFAULT_RUN_SETTINGS
 
 
 def test_report_matches_answers_with_scores(session_factory, question_ids):
@@ -150,7 +152,7 @@ def test_confidence_interval_groups_questions_by_passage(
     with session_factory.begin() as db:
         run = db.get(Run, run_id)
         run.status = "completed"
-
+        run.settings = dict(DEFAULT_RUN_SETTINGS)
         for index, (passage, accuracy) in enumerate(examples):
             if index == 0:
                 question = db.get(Question, first_question_id)
@@ -194,3 +196,54 @@ def test_confidence_interval_groups_questions_by_passage(
 
     assert lower == 0.5
     assert upper == 0.5
+
+
+def test_confidence_interval_uses_saved_settings(monkeypatch):
+    run = Run(
+        settings={
+            "bootstrap_repetitions": 300,
+            "bootstrap_seed": 7,
+        }
+    )
+
+    class FakeDB:
+        def get(self, model, run_id):
+            assert model is Run
+            assert run_id == 123
+            return run
+
+    def fake_results(db, run_id):
+        return [
+            {"passage": "Birinci metin", "accuracy": 1.0},
+            {"passage": "İkinci metin", "accuracy": 0.0},
+        ]
+
+    received = {}
+
+    def fake_bootstrap(groups, repetitions, seed):
+        received.update(
+            groups=groups,
+            repetitions=repetitions,
+            seed=seed,
+        )
+        return 0.1, 0.9
+
+    monkeypatch.setattr(
+        evaluation_report,
+        "get_run_results",
+        fake_results,
+    )
+    monkeypatch.setattr(
+        evaluation_report,
+        "bootstrap_grouped_accuracy_interval",
+        fake_bootstrap,
+    )
+
+    result = get_run_confidence_interval(FakeDB(), 123)
+
+    assert received == {
+        "groups": [[1], [0]],
+        "repetitions": 300,
+        "seed": 7,
+    }
+    assert result == (0.1, 0.9)

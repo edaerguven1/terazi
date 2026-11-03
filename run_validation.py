@@ -4,6 +4,13 @@ from sqlalchemy.orm import Session
 from models import Model, Question, Run
 from prompts import build_reading_prompt
 
+DEFAULT_RUN_SETTINGS = {
+    "prompt_version": "reading-v1",
+    "parser_rule": "single-letter-v1",
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 42,
+}
+
 
 class RunConfigurationError(ValueError):
     """Koşunun çalıştırma bilgileri geçersiz."""
@@ -14,6 +21,13 @@ def validate_run_configuration(
     run: Run,
     assistant_id: int | None = None,
 ) -> list[int]:
+    if run.settings is not None:
+        if not isinstance(run.settings, dict):
+            raise RunConfigurationError("Koşunun yöntem ayarları geçersiz.")
+
+        for name in ("prompt_version", "parser_rule"):
+            if run.settings.get(name) != DEFAULT_RUN_SETTINGS[name]:
+                raise RunConfigurationError(f"Desteklenmeyen yöntem ayarı: {name}.")
     model = db.get(Model, run.model_id)
 
     if (

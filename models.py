@@ -98,6 +98,20 @@ class Run(Base):
         Text,
         nullable=True,
     )
+    settings: Mapped[dict[str, str | int] | None] = mapped_column(
+        JSON,
+        nullable=True,
+    )
+
+    started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    finished_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
 
 
 class Answer(Base):
