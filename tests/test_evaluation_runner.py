@@ -6,7 +6,7 @@ import evaluation_runner
 from evaluation_runner import evaluate_question, evaluate_run
 from model_client import ModelClientError
 from models import Answer, Question, QuestionExecution, Run, Score
-from run_validation import DEFAULT_RUN_SETTINGS
+from run_validation import DEFAULT_RUN_SETTINGS, MORPHOLOGY_RUN_SETTINGS
 from scoring_service import score_saved_answer
 
 
@@ -537,3 +537,59 @@ def test_run_rejects_unsupported_method(
 
         assert run.status == "failed"
         assert run.settings[name] == "unsupported"
+
+
+def test_evaluate_morphology_run(session_factory, question_ids):
+    _, _, run_id, question_id = question_ids
+
+    record = {
+        "kimlik": "test-proper-noun",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kırık",
+        "altin": "Kırık'a",
+        "secenek": ["Kırık'e", "Kırık'a", "Kırıka"],
+        "altin_sira": 1,
+        "gercek": True,
+    }
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.task_type = "morphology"
+        question.question_text = "Verilen özel ada yönelme hâli eki getir."
+        question.expected_answer = "B"
+        question.choices = list(record["secenek"])
+        question.passage = None
+        question.source_id = "turkmorfbench:3.8.0:cekirdek:test-proper-noun"
+        question.source_data = record
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            assert "Gövde: Kırık" in prompt
+            assert "A, B, C." in prompt
+            return {"message": "B"}
+
+    answer_ids = evaluate_run(
+        session_factory,
+        FakeClient(),
+        run_id,
+    )
+
+    assert len(answer_ids) == 1
+
+    with session_factory() as db:
+        run = db.get(Run, run_id)
+        answer = db.get(Answer, answer_ids[0])
+
+        assert run.status == "completed"
+        assert run.settings == MORPHOLOGY_RUN_SETTINGS
+        assert answer.response_text == "B"
+
+        scores = db.scalars(select(Score).where(Score.answer_id == answer.id)).all()
+
+        assert {item.metric_name: item.value for item in scores} == {
+            "accuracy": 1.0,
+            "format_valid": 1.0,
+        }

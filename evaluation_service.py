@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from model_client import AigencyClient
 from models import Answer, Model, Question, QuestionExecution, Run
-from prompts import build_reading_prompt
+from question_prompts import build_question_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -150,17 +150,7 @@ def prepare_question_execution(
         if model.assistant_id != assistant_id:
             raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
 
-        if question.choices is not None:
-            if question.passage is None:
-                raise ValueError("Seçenekli sorunun okuma metni eksik.")
-
-            prompt = build_reading_prompt(
-                passage=question.passage,
-                question=question.question_text,
-                choices=question.choices,
-            )
-        else:
-            prompt = question.question_text
+        prompt = build_question_prompt(question)
 
         execution_id = claim_question_execution(
             db,

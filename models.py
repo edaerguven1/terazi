@@ -73,6 +73,17 @@ class Question(Base):
         nullable=True,
     )
 
+    task_type: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="reading",
+        server_default="reading",
+    )
+    source_data: Mapped[dict[str, object] | None] = mapped_column(
+        JSON,
+        nullable=True,
+    )
+
 
 class Run(Base):
     __tablename__ = "runs"

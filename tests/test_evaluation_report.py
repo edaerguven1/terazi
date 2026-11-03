@@ -7,7 +7,7 @@ from evaluation_report import (
     summarize_run,
 )
 from models import Answer, Question, Run, Score
-from run_validation import DEFAULT_RUN_SETTINGS
+from run_validation import DEFAULT_RUN_SETTINGS, MORPHOLOGY_RUN_SETTINGS
 
 
 def test_report_matches_answers_with_scores(session_factory, question_ids):
@@ -247,3 +247,64 @@ def test_confidence_interval_uses_saved_settings(monkeypatch):
         "seed": 7,
     }
     assert result == (0.1, 0.9)
+
+
+def test_confidence_interval_groups_morphology_by_stem(
+    session_factory,
+    question_ids,
+):
+    _, benchmark_id, run_id, first_question_id = question_ids
+    examples = [
+        ("Kırık", 1.0),
+        ("Kırık", 0.0),
+        ("Ankara", 1.0),
+    ]
+
+    with session_factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.status = "completed"
+        run.settings = dict(MORPHOLOGY_RUN_SETTINGS)
+
+        for index, (stem, accuracy) in enumerate(examples):
+            if index == 0:
+                question = db.get(Question, first_question_id)
+            else:
+                question = Question(
+                    benchmark_id=benchmark_id,
+                    question_text=f"Deneme sorusu {index}",
+                    expected_answer="B",
+                )
+                db.add(question)
+
+            question.task_type = "morphology"
+            question.passage = None
+            question.source_data = {"govde": stem}
+            db.flush()
+
+            answer = Answer(
+                run_id=run_id,
+                question_id=question.id,
+                response_text="B" if accuracy == 1.0 else "C",
+            )
+            db.add(answer)
+            db.flush()
+
+            db.add_all(
+                [
+                    Score(
+                        answer_id=answer.id,
+                        metric_name="accuracy",
+                        value=accuracy,
+                    ),
+                    Score(
+                        answer_id=answer.id,
+                        metric_name="format_valid",
+                        value=1.0,
+                    ),
+                ]
+            )
+
+    with session_factory() as db:
+        interval = get_run_confidence_interval(db, run_id)
+
+    assert interval == (0.5, 1.0)

@@ -19,13 +19,28 @@ def score_saved_answer(
     if question is None:
         raise ValueError("Soru bulunamadı.")
 
-    if question.choices is None or len(question.choices) != 4:
-        raise ValueError("Puanlama için dört seçenekli soru gerekli.")
+    if question.task_type == "reading":
+        if not isinstance(question.choices, list) or len(question.choices) != 4:
+            raise ValueError("Puanlama için dört seçenekli soru gerekli.")
+
+        labels = "ABCD"
+
+    elif question.task_type == "morphology":
+        if (
+            not isinstance(question.choices, list)
+            or not 3 <= len(question.choices) <= 5
+        ):
+            raise ValueError("Morfoloji puanlaması için üç ile beş seçenek gerekli.")
+
+        labels = "ABCDE"[: len(question.choices)]
+
+    else:
+        raise ValueError("Desteklenmeyen soru türü.")
 
     score, valid = evaluate_choice(
         response=answer.response_text,
         expected=question.expected_answer,
-        labels="ABCD",
+        labels=labels,
     )
 
     metrics = {

@@ -9,8 +9,8 @@ from evaluation_service import ask_and_save_answer
 from model_client import AigencyClient
 from models import Answer, Model, Run
 from run_validation import (
-    DEFAULT_RUN_SETTINGS,
     RunConfigurationError,
+    get_default_run_settings,
     validate_run_configuration,
 )
 from scoring_service import score_saved_answer
@@ -78,7 +78,7 @@ def evaluate_run(
                         "Kayıtlı cevapların yöntem bilgisi eksik."
                     )
 
-                run.settings = dict(DEFAULT_RUN_SETTINGS)
+                run.settings = get_default_run_settings(db, run)
 
         except RunConfigurationError as exc:
             run.status = "failed"

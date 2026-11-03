@@ -84,3 +84,49 @@ def test_scoring_same_answer_does_not_duplicate_metrics(
             "accuracy": 1.0,
             "format_valid": 1.0,
         }
+
+
+@pytest.mark.parametrize(
+    ("choice_count", "expected", "response", "score", "valid"),
+    [
+        (3, "B", "D", 0, False),
+        (5, "E", "E", 1, True),
+    ],
+)
+def test_morphology_scoring_uses_available_labels(
+    session_factory,
+    question_ids,
+    choice_count,
+    expected,
+    response,
+    score,
+    valid,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.task_type = "morphology"
+        question.choices = [
+            f"Seçenek {number}" for number in range(1, choice_count + 1)
+        ]
+        question.expected_answer = expected
+
+        answer = Answer(
+            run_id=run_id,
+            question_id=question_id,
+            response_text=response,
+        )
+        db.add(answer)
+        db.flush()
+        answer_id = answer.id
+
+    with session_factory.begin() as db:
+        assert score_saved_answer(db, answer_id) == (score, valid)
+
+        scores = db.scalars(select(Score).where(Score.answer_id == answer_id)).all()
+
+        assert {item.metric_name: item.value for item in scores} == {
+            "accuracy": float(score),
+            "format_valid": float(valid),
+        }

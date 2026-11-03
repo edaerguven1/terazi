@@ -102,19 +102,50 @@ def get_run_confidence_interval(
     ):
         raise ValueError("Kayıtlı bootstrap ayarları geçersiz.")
 
+    grouping = run.settings.get("bootstrap_grouping", "passage")
+
+    if grouping not in ("passage", "stem"):
+        raise ValueError("Desteklenmeyen bootstrap gruplaması.")
+
+    stems = {}
+
+    if grouping == "stem":
+        questions = db.scalars(
+            select(Question)
+            .join(Answer, Answer.question_id == Question.id)
+            .where(Answer.run_id == run_id)
+        ).all()
+
+        for question in questions:
+            if question.task_type != "morphology" or not isinstance(
+                question.source_data, dict
+            ):
+                raise ValueError("Gövde gruplaması için morfoloji kaydı gerekli.")
+
+            stem = question.source_data.get("govde")
+
+            if not isinstance(stem, str) or not stem.strip():
+                raise ValueError("Gruplama için gövde gerekli.")
+
+            stems[question.id] = stem
+
     groups: dict[str, list[int]] = {}
 
     for row in rows:
-        passage = row["passage"]
         accuracy = row["accuracy"]
-
-        if not isinstance(passage, str) or not passage.strip():
-            raise ValueError("Gruplama için okuma metni gerekli.")
 
         if accuracy not in (0.0, 1.0):
             raise ValueError("Doğruluk puanı 0 veya 1 olmalı.")
 
-        groups.setdefault(passage, []).append(int(accuracy))
+        if grouping == "passage":
+            group_key = row["passage"]
+
+            if not isinstance(group_key, str) or not group_key.strip():
+                raise ValueError("Gruplama için okuma metni gerekli.")
+        else:
+            group_key = stems[row["question_id"]]
+
+        groups.setdefault(group_key, []).append(int(accuracy))
 
     return bootstrap_grouped_accuracy_interval(
         groups=list(groups.values()),
