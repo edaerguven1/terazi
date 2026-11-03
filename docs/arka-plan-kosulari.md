@@ -90,3 +90,44 @@ Bu değişiklik commit edildikten sonra hata dışarı iletilir.
 
 Sürekli worker, RunConfigurationError sonrasında sıradaki işe geçer.
 Diğer işlenmeyen hatalar worker'ı durdurmaya devam eder.
+
+## Manuel kurtarma prosedürü
+
+Otomatik devralma yapılmaz. Bakım işleminden önce bütün worker
+süreçlerinin durduğu doğrulanmalıdır. `--worker-stopped` bu insan
+teyidini belirtir; otomatik canlılık kontrolü değildir.
+
+1. Koşuyu ve inceleme gerektiren soru işlemlerini listele:
+
+```powershell
+python -m experiments.kosu_bakim --run-id KOSU_ID
+```
+
+2. Worker durmuş fakat koşu `running` kalmışsa gerekçeyle
+`failed` olarak işaretle:
+
+```powershell
+python -m experiments.kosu_bakim --run-id KOSU_ID --mark-failed --worker-stopped --reason "Kapanma durumu ve inceleme gerekçesi"
+```
+
+3. Sağlayıcıdaki çağrı durumunu incele. Seçilen belirsiz işlemin
+yeniden gönderilmesine açıkça karar verildiyse:
+
+```powershell
+python -m experiments.kosu_bakim --run-id KOSU_ID --release-execution ISLEM_ID --worker-stopped --approve-resend --reason "Sağlayıcı incelemesi ve yeniden gönderim gerekçesi"
+```
+
+Bu işlem öncesinde eski kayıt JSON olarak yedeklenir.
+Yedek yazılamazsa veritabanı değişikliğine geçilmez.
+Cevap ve puan kayıtları silinmez; koşu otomatik başlatılmaz.
+
+4. Koşuyu yeniden listele. Başka engelleyici işlem yoksa ve
+yapılandırma geçerliyse mevcut retry uç noktası kullanılabilir.
+Worker kayıtlı cevapları tekrar modele göndermeden kullanır.
+
+Önceki çağrının ücretlendirilmediği garanti edilmez.
+Yöntemi bilinmeyen eski cevaplara varsayılan yöntem atanmaz.
+
+Yedekler yerel maintenance_backups klasöründedir ve Git dışında
+tutulur. Bunlar işlem öncesi görüntülerdir; dosyanın bulunması,
+veritabanı değişikliğinin commit edildiğini tek başına kanıtlamaz.
