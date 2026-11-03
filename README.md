@@ -249,3 +249,76 @@ bootstrap hesabı ve ilk sonuçlar:
 
 Arka plan çalıştırma ve kurtarma sınırları:
 [Arka plan koşuları](docs/arka-plan-kosulari.md).
+
+## Docker ile çalıştırma
+
+Docker Desktop ve Docker Compose gereklidir.
+Docker Desktop’ın Linux motoru çalışıyor olmalıdır.
+
+İlk kurulumda `.env` dosyası yoksa `.env.example` dosyasından oluşturun.
+Aşağıdaki ayarları doldurun:
+
+- `DOCKER_DB_PASSWORD`
+- `AIGENCY_BASE_URL`
+- `AIGENCY_API_TOKEN`
+- `AIGENCY_ASSISTANT_ID`
+
+Gerçek parolaları ve API anahtarını Git’e eklemeyin.
+
+### Başlatma
+
+```powershell
+docker compose up -d --build
+```
+
+Başlatma sırası:
+
+1. PostgreSQL bağlantı kabul etmeye hazır olur.
+2. `migrate`, Alembic migration’larını uygular ve başarıyla kapanır.
+3. API ve worker başlar.
+
+Adresler:
+
+- Panel: http://127.0.0.1:8001/
+- API dokümantasyonu: http://127.0.0.1:8001/docs
+- Sağlık kontrolü: http://127.0.0.1:8001/health
+
+Worker kuyruğu izler. Kuyrukta uygun bir koşu bulunduğunda
+model çağrıları yapabilir ve AIGENCY kredisi kullanabilir.
+
+### Durum ve loglar
+
+```powershell
+docker compose ps
+docker compose logs --tail 50 api worker
+```
+
+Migration servisi işini tamamladığı için kapanır;
+API ve worker gibi sürekli çalışması beklenmez.
+
+Şema uyumunu kontrol etmek için:
+
+```powershell
+docker compose exec api python -m alembic check
+```
+
+### Veri kalıcılığı ve durdurma
+
+Docker, ayrı `terazi_docker` veritabanını kullanır.
+Yerel PostgreSQL kayıtları otomatik aktarılmaz.
+İlk kurulumda Docker veritabanı boştur.
+
+Veriler `postgres_data` adlı Docker volume’ünde saklanır.
+
+```powershell
+docker compose down
+```
+
+Bu komut konteynerleri kaldırır, veri volume’ünü korur.
+`docker compose down -v` ise volume’ü ve içindeki verileri de kaldırır.
+
+### Bağımlılıklar
+
+Docker imajı `requirements-runtime.txt` dosyasını kullanır.
+Geliştirme, test ve deney bağımlılıkları `requirements.txt`
+dosyasında tutulur.

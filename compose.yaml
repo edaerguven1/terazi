@@ -1,0 +1,81 @@
+services:
+  db:
+    image: postgres:18.6
+    environment:
+      POSTGRES_DB: terazi_docker
+      POSTGRES_USER: terazi
+      POSTGRES_PASSWORD: "${DOCKER_DB_PASSWORD:?DOCKER_DB_PASSWORD tanimlanmali}"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - terazi
+        - -d
+        - terazi_docker
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+  migrate:
+    build: .
+    image: terazi:dev
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: terazi_docker
+      DB_USER: terazi
+      DB_PASSWORD: "${DOCKER_DB_PASSWORD:?DOCKER_DB_PASSWORD tanimlanmali}"
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build: .
+    image: terazi:dev
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: terazi_docker
+      DB_USER: terazi
+      DB_PASSWORD: "${DOCKER_DB_PASSWORD:?DOCKER_DB_PASSWORD tanimlanmali}"
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  worker:
+    build: .
+    image: terazi:dev
+    command: ["python", "worker.py", "--watch"]
+    init: true
+    stop_signal: SIGINT
+    stop_grace_period: 20s
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: terazi_docker
+      DB_USER: terazi
+      DB_PASSWORD: "${DOCKER_DB_PASSWORD:?DOCKER_DB_PASSWORD tanimlanmali}"
+      AIGENCY_BASE_URL: "${AIGENCY_BASE_URL:?AIGENCY_BASE_URL tanimlanmali}"
+      AIGENCY_API_TOKEN: "${AIGENCY_API_TOKEN:?AIGENCY_API_TOKEN tanimlanmali}"
+      AIGENCY_ASSISTANT_ID: "${AIGENCY_ASSISTANT_ID:?AIGENCY_ASSISTANT_ID tanimlanmali}"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  postgres_data:
