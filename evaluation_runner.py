@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from evaluation_service import ask_and_save_answer
+from local_model_client import LocalModelClient
 from model_client import AigencyClient
 from models import Answer, Model, Run
 from run_validation import (
@@ -20,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 def evaluate_question(
     session_factory: sessionmaker[Session],
-    client: AigencyClient,
+    client: AigencyClient | LocalModelClient,
     run_id: int,
     question_id: int,
 ) -> int:
@@ -39,14 +40,23 @@ def evaluate_question(
 
 def evaluate_run(
     session_factory: sessionmaker[Session],
-    client: AigencyClient,
+    client: AigencyClient | LocalModelClient,
     run_id: int | None = None,
 ) -> list[int]:
     validation_error: ValueError | None = None
 
     with session_factory.begin() as db:
         if run_id is None:
-            run = select_queued_run(db, client.assistant_id)
+            if isinstance(client, LocalModelClient):
+                run = select_queued_run(
+                    db,
+                    model_identifier=client.model_identifier,
+                )
+            else:
+                run = select_queued_run(
+                    db,
+                    assistant_id=client.assistant_id,
+                )
 
             if run is None:
                 return []
@@ -62,11 +72,18 @@ def evaluate_run(
         run_id = run.id
 
         try:
-            question_ids = validate_run_configuration(
-                db,
-                run,
-                assistant_id=client.assistant_id,
-            )
+            if isinstance(client, LocalModelClient):
+                question_ids = validate_run_configuration(
+                    db,
+                    run,
+                    model_identifier=client.model_identifier,
+                )
+            else:
+                question_ids = validate_run_configuration(
+                    db,
+                    run,
+                    assistant_id=client.assistant_id,
+                )
 
             if run.settings is None:
                 existing_answer_id = db.scalar(
@@ -147,19 +164,29 @@ def evaluate_run(
 
 def select_queued_run(
     db: Session,
-    assistant_id: int,
+    assistant_id: int | None = None,
+    model_identifier: str | None = None,
 ) -> Run | None:
+    if (assistant_id is None) == (model_identifier is None):
+        raise ValueError("Kuyruk seçimi için tek bir model kimliği gerekli.")
+
     statement = (
-        select(Run)
-        .join(Model, Run.model_id == Model.id)
-        .where(
-            Run.status == "queued",
+        select(Run).join(Model, Run.model_id == Model.id).where(Run.status == "queued")
+    )
+
+    if model_identifier is not None:
+        statement = statement.where(
+            Model.provider == "llama_cpp",
+            Model.model_identifier == model_identifier,
+        )
+    else:
+        statement = statement.where(
             Model.provider == "aigency",
             Model.assistant_id == assistant_id,
         )
-        .order_by(Run.id)
-        .limit(1)
-        .with_for_update(of=Run, skip_locked=True)
+
+    statement = (
+        statement.order_by(Run.id).limit(1).with_for_update(of=Run, skip_locked=True)
     )
 
     return db.scalar(statement)

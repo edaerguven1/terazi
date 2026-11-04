@@ -397,7 +397,7 @@ def test_retry_reuses_saved_answer(client, db_session):
     ("provider", "assistant_id", "expected_detail"),
     [
         ("aigency", 16, "Kıyaslama setinde soru yok."),
-        (None, None, "Modelin AIGENCY bağlantı bilgileri geçersiz."),
+        (None, None, "Modelin sağlayıcısı desteklenmiyor."),
         ("aigency", None, "Modelin AIGENCY bağlantı bilgileri geçersiz."),
     ],
 )

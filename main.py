@@ -47,6 +47,17 @@ class ModelCreate(BaseModel):
         | None
     ) = None
     assistant_id: int | None = Field(default=None, strict=True, gt=0)
+    model_identifier: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=200,
+            ),
+        ]
+        | None
+    ) = None
 
 
 class ModelUpdate(BaseModel):
@@ -64,6 +75,17 @@ class ModelUpdate(BaseModel):
         | None
     ) = None
     assistant_id: int | None = Field(default=None, strict=True, gt=0)
+    model_identifier: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=200,
+            ),
+        ]
+        | None
+    ) = None
 
     @field_validator("name")
     @classmethod
@@ -100,6 +122,7 @@ class ModelResponse(BaseModel):
     description: str | None = None
     provider: str | None = None
     assistant_id: int | None = None
+    model_identifier: str | None = None
 
 
 class BenchmarkResponse(BaseModel):
@@ -190,6 +213,7 @@ def create_model(
         description=model.description,
         provider=model.provider,
         assistant_id=model.assistant_id,
+        model_identifier=model.model_identifier,
     )
 
     db.add(new_model)

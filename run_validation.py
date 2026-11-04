@@ -1,6 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from local_model_client import LOCAL_GENERATION_SETTINGS
 from models import Model, Question, Run
 from question_prompts import build_question_prompt
 
@@ -40,34 +41,74 @@ def get_default_run_settings(
         raise RunConfigurationError("Kıyaslama setinde soru yok.")
 
     if question_types == {"reading"}:
-        return dict(DEFAULT_RUN_SETTINGS)
+        settings = dict(DEFAULT_RUN_SETTINGS)
+    elif question_types == {"morphology"}:
+        settings = dict(MORPHOLOGY_RUN_SETTINGS)
+    else:
+        raise RunConfigurationError(
+            "Koşuda desteklenmeyen veya karışık soru türleri var."
+        )
 
-    if question_types == {"morphology"}:
-        return dict(MORPHOLOGY_RUN_SETTINGS)
+    model = db.get(Model, run.model_id)
 
-    raise RunConfigurationError("Koşuda desteklenmeyen veya karışık soru türleri var.")
+    if model is not None and model.provider == "llama_cpp":
+        settings.update(LOCAL_GENERATION_SETTINGS)
+
+    return settings
+
+
+def validate_model_connection(
+    model: Model | None,
+    assistant_id: int | None = None,
+    model_identifier: str | None = None,
+) -> None:
+    if model is None:
+        raise RunConfigurationError("Koşunun model kaydı bulunamadı.")
+
+    if model.provider == "aigency":
+        if model.assistant_id is None or model.assistant_id <= 0:
+            raise RunConfigurationError("Modelin AIGENCY bağlantı bilgileri geçersiz.")
+
+        if assistant_id is not None and model.assistant_id != assistant_id:
+            raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
+
+        if model_identifier is not None:
+            raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
+
+    elif model.provider == "llama_cpp":
+        if (
+            not isinstance(model.model_identifier, str)
+            or not model.model_identifier.strip()
+            or model.assistant_id is not None
+        ):
+            raise RunConfigurationError("Yerel modelin bağlantı bilgileri geçersiz.")
+
+        if assistant_id is not None:
+            raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
+
+        if model_identifier is not None and model.model_identifier != model_identifier:
+            raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
+
+    else:
+        raise RunConfigurationError("Modelin sağlayıcısı desteklenmiyor.")
 
 
 def validate_run_configuration(
     db: Session,
     run: Run,
     assistant_id: int | None = None,
+    model_identifier: str | None = None,
 ) -> list[int]:
     if run.settings is not None and not isinstance(run.settings, dict):
         raise RunConfigurationError("Koşunun yöntem ayarları geçersiz.")
 
     model = db.get(Model, run.model_id)
 
-    if (
-        model is None
-        or model.provider != "aigency"
-        or model.assistant_id is None
-        or model.assistant_id <= 0
-    ):
-        raise RunConfigurationError("Modelin AIGENCY bağlantı bilgileri geçersiz.")
-
-    if assistant_id is not None and model.assistant_id != assistant_id:
-        raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
+    validate_model_connection(
+        model,
+        assistant_id=assistant_id,
+        model_identifier=model_identifier,
+    )
 
     questions = db.scalars(
         select(Question)

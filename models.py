@@ -29,6 +29,10 @@ class Model(Base):
     assistant_id: Mapped[int | None] = mapped_column(
         nullable=True,
     )
+    model_identifier: Mapped[str | None] = mapped_column(
+        String(200),
+        nullable=True,
+    )
 
 
 class Benchmark(Base):

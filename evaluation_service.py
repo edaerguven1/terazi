@@ -7,9 +7,11 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from local_model_client import LocalModelClient
 from model_client import AigencyClient
 from models import Answer, Model, Question, QuestionExecution, Run
 from question_prompts import build_question_prompt
+from run_validation import validate_model_connection
 
 logger = logging.getLogger(__name__)
 
@@ -81,18 +83,25 @@ def claim_question_execution(
 
 def ask_and_save_answer(
     session_factory: sessionmaker[Session],
-    client: AigencyClient,
+    client: AigencyClient | LocalModelClient,
     run_id: int,
     question_id: int,
 ) -> int:
     """Soruyu bir kez sahiplenir; HTTP çağrısı boyunca DB oturumu tutmaz."""
-    prepared = prepare_question_execution(
-        session_factory,
-        run_id,
-        question_id,
-        client.assistant_id,
-    )
-
+    if isinstance(client, LocalModelClient):
+        prepared = prepare_question_execution(
+            session_factory=session_factory,
+            run_id=run_id,
+            question_id=question_id,
+            model_identifier=client.model_identifier,
+        )
+    else:
+        prepared = prepare_question_execution(
+            session_factory=session_factory,
+            run_id=run_id,
+            question_id=question_id,
+            assistant_id=client.assistant_id,
+        )
     try:
         result = client.ask(prepared.question_text)
         return save_execution_answer(
@@ -135,20 +144,18 @@ def prepare_question_execution(
     session_factory: sessionmaker[Session],
     run_id: int,
     question_id: int,
-    assistant_id: int,
+    assistant_id: int | None = None,
+    model_identifier: str | None = None,
 ) -> PreparedQuestion:
     with session_factory.begin() as db:
         run, question = validate_run_question(db, run_id, question_id)
         model = db.get(Model, run.model_id)
 
-        if model is None:
-            raise ValueError("Koşunun model kaydı bulunamadı.")
-
-        if model.provider != "aigency":
-            raise ValueError("Modelin sağlayıcısı AIGENCY değil.")
-
-        if model.assistant_id != assistant_id:
-            raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
+        validate_model_connection(
+            model,
+            assistant_id=assistant_id,
+            model_identifier=model_identifier,
+        )
 
         prompt = build_question_prompt(question)
 
