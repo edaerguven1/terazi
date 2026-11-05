@@ -1,6 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from evren_client import EVREN_GENERATION_SETTINGS
 from local_model_client import LOCAL_GENERATION_SETTINGS
 from models import Model, Question, Run
 from question_prompts import build_question_prompt
@@ -53,6 +54,9 @@ def get_default_run_settings(
 
     if model is not None and model.provider == "llama_cpp":
         settings.update(LOCAL_GENERATION_SETTINGS)
+    elif model is not None and model.provider == "evren":
+        settings.update(EVREN_GENERATION_SETTINGS)
+        settings.update(provider="evren", model_identifier=model.model_identifier)
 
     return settings
 
@@ -61,9 +65,19 @@ def validate_model_connection(
     model: Model | None,
     assistant_id: int | None = None,
     model_identifier: str | None = None,
+    provider: str | None = None,
 ) -> None:
     if model is None:
         raise RunConfigurationError("Koşunun model kaydı bulunamadı.")
+
+    expected_provider = provider
+    if expected_provider is None and model_identifier is not None:
+        expected_provider = "llama_cpp"
+    elif expected_provider is None and assistant_id is not None:
+        expected_provider = "aigency"
+
+    if expected_provider is not None and model.provider != expected_provider:
+        raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
 
     if model.provider == "aigency":
         if model.assistant_id is None or model.assistant_id <= 0:
@@ -75,13 +89,23 @@ def validate_model_connection(
         if model_identifier is not None:
             raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
 
-    elif model.provider == "llama_cpp":
+    elif model.provider in ("llama_cpp", "evren"):
         if (
             not isinstance(model.model_identifier, str)
             or not model.model_identifier.strip()
             or model.assistant_id is not None
         ):
+            if model.provider == "evren":
+                raise RunConfigurationError(
+                    "Modelin EVREN bağlantı bilgileri geçersiz."
+                )
             raise RunConfigurationError("Yerel modelin bağlantı bilgileri geçersiz.")
+
+        if (
+            model.provider == "evren"
+            and model.model_identifier.strip().lower() == "auto"
+        ):
+            raise RunConfigurationError("EVREN için sabit bir model kimliği gerekli.")
 
         if assistant_id is not None:
             raise RunConfigurationError("Koşunun modeli istemciyle eşleşmiyor.")
@@ -98,6 +122,7 @@ def validate_run_configuration(
     run: Run,
     assistant_id: int | None = None,
     model_identifier: str | None = None,
+    provider: str | None = None,
 ) -> list[int]:
     if run.settings is not None and not isinstance(run.settings, dict):
         raise RunConfigurationError("Koşunun yöntem ayarları geçersiz.")
@@ -108,6 +133,7 @@ def validate_run_configuration(
         model,
         assistant_id=assistant_id,
         model_identifier=model_identifier,
+        provider=provider,
     )
 
     method = run.generation_method

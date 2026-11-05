@@ -95,4 +95,7 @@ class LocalModelClient:
         if choice.get("finish_reason") != "stop":
             raise ModelClientError("Yerel model cevabı normal şekilde tamamlanmadı.")
 
-        return {"message": content}
+        result = {"message": content}
+        if isinstance(data.get("usage"), dict):
+            result["usage"] = data["usage"]
+        return result

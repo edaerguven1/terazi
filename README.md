@@ -251,6 +251,7 @@ Arka plan çalıştırma ve kurtarma sınırları:
 [Arka plan koşuları](docs/arka-plan-kosulari.md).
 
 - [Yerel model bağlantı denemesi](docs/yerel-model.md)
+- [EVREN model bağlantısı ve süre/token ölçümü](docs/evren-model.md)
 
 ## Docker ile çalıştırma
 

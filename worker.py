@@ -5,6 +5,7 @@ from pathlib import Path
 
 from database import SessionLocal
 from evaluation_runner import evaluate_run
+from evren_client import EvrenClient
 from local_model_client import LocalModelClient
 from local_model_config import load_local_model_config
 from logging_config import configure_logging
@@ -33,6 +34,12 @@ def main(
             base_url=os.environ["LOCAL_MODEL_BASE_URL"],
             model_identifier=model_identifier,
             runtime_settings=runtime_settings,
+        )
+    elif provider == "evren":
+        client = EvrenClient(
+            base_url=os.environ["EVREN_BASE_URL"],
+            api_key=os.environ["EVREN_API_KEY"],
+            model_identifier=os.environ["EVREN_MODEL_IDENTIFIER"],
         )
     elif provider == "aigency":
         client = AigencyClient(
@@ -77,7 +84,7 @@ if __name__ == "__main__":
     parser.add_argument("--watch", action="store_true")
     parser.add_argument(
         "--provider",
-        choices=["aigency", "llama_cpp"],
+        choices=["aigency", "llama_cpp", "evren"],
         default="aigency",
     )
     args = parser.parse_args()

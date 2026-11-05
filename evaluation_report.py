@@ -1,8 +1,53 @@
+import math
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from models import Answer, Question, Run, Score
 from scoring import bootstrap_grouped_accuracy_interval, summarize_results
+
+
+def get_run_resource_usage(db: Session, run_id: int) -> dict:
+    run = db.get(Run, run_id)
+    if run is None:
+        raise ValueError("Koşu bulunamadı.")
+
+    answers = db.scalars(select(Answer).where(Answer.run_id == run_id)).all()
+    latencies = [
+        answer.latency_seconds
+        for answer in answers
+        if answer.latency_seconds is not None
+        and math.isfinite(answer.latency_seconds)
+        and answer.latency_seconds >= 0
+    ]
+    token_fields = ("prompt_tokens", "completion_tokens", "total_tokens")
+    usages = [
+        answer.usage
+        for answer in answers
+        if isinstance(answer.usage, dict)
+        and all(
+            type(answer.usage.get(name)) is int and answer.usage[name] >= 0
+            for name in token_fields
+        )
+    ]
+    duration = None
+    if run.started_at is not None and run.finished_at is not None:
+        duration = max(0.0, (run.finished_at - run.started_at).total_seconds())
+
+    return {
+        "run_id": run_id,
+        "recorded_answers": len(answers),
+        "latency_measured_answers": len(latencies),
+        "token_reported_answers": len(usages),
+        "run_duration_seconds": duration,
+        "mean_latency_seconds": sum(latencies) / len(latencies) if latencies else None,
+        **{
+            name: sum(usage[name] for usage in usages)
+            if usages and len(usages) == len(answers)
+            else None
+            for name in token_fields
+        },
+    }
 
 
 def get_run_results(

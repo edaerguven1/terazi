@@ -52,12 +52,15 @@ async function postJson(url, body) {
 }
 
 function canUseModel(model) {
-    return model?.provider === "aigency"
-        ? Number.isInteger(model.assistant_id) && model.assistant_id > 0
-        : model?.provider === "llama_cpp"
-            && typeof model.model_identifier === "string"
-            && model.model_identifier.trim().length > 0
-            && model.assistant_id == null;
+    if (model?.provider === "aigency") {
+        return Number.isInteger(model.assistant_id) && model.assistant_id > 0;
+    }
+    if (!["llama_cpp", "evren"].includes(model?.provider)) return false;
+    return typeof model.model_identifier === "string"
+        && model.model_identifier.trim().length > 0
+        && model.assistant_id == null
+        && (model.provider !== "evren"
+            || model.model_identifier.trim().toLowerCase() !== "auto");
 }
 
 function updateOverview() {
@@ -89,7 +92,7 @@ function updateCreateMethod() {
         || !document.getElementById("new-run-benchmark").value;
     document.getElementById("new-run-method-note").textContent = !model
         ? "Önce bir model seç."
-        : model.provider === "aigency"
+        : ["aigency", "evren"].includes(model.provider)
             ? "Bu bağlantıda serbest üretim destekleniyor."
             : method.value === "grammar-choice-v1"
                 ? "Yanıt seçenek harfleriyle sınırlandırılır; serbest biçimde talimata uyumu ölçmez."
@@ -629,6 +632,13 @@ async function loadRunResults(runId) {
             intervalText = `${percent(lower)} – ${percent(upper)}`;
         }
 
+        const resources = await readJson(`/runs/${runId}/resources`).catch(() => null);
+        if (section.dataset.runId !== String(runId)) return;
+        const seconds = (value) => Number.isFinite(value)
+            ? value.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " sn"
+            : "Kayıt yok";
+        const tokens = (value) => Number.isInteger(value)
+            ? value.toLocaleString("tr-TR") : "Tam veri yok";
         const fields = [
             ["Doğruluk", percent(data.accuracy)],
             ["Toplam soru", data.total],
@@ -637,7 +647,20 @@ async function loadRunResults(runId) {
             ["Geçersiz yanıt", data.invalid],
             ["Geçersiz yanıt oranı", percent(data.invalid_rate)],
             ["%95 güven aralığı", intervalText],
+            ["Koşu süresi (başlangıç–bitiş)", seconds(resources?.run_duration_seconds)],
+            ["Ortalama yanıt süresi", seconds(resources?.mean_latency_seconds)],
+            ["Girdi token", tokens(resources?.prompt_tokens)],
+            ["Çıktı token", tokens(resources?.completion_tokens)],
+            ["Toplam token", tokens(resources?.total_tokens)],
         ];
+
+        if (resources) {
+            fields.push([
+                "Ölçüm kapsamı",
+                `Süre: ${resources.latency_measured_answers}/${resources.recorded_answers} · `
+                + `Token: ${resources.token_reported_answers}/${resources.recorded_answers} cevap`,
+            ]);
+        }
 
         for (const [label, value] of fields) {
             const card = document.createElement("div");
@@ -669,6 +692,11 @@ async function loadRunResults(runId) {
         message.textContent =
             data.confidence_interval_note ?? "Sonuçlar yüklendi.";
         message.dataset.tone = data.confidence_interval_note ? "warning" : "neutral";
+        if (data.confidence_interval?.[0] === data.confidence_interval?.[1]
+            && data.confidence_interval != null) {
+            message.textContent += " Bootstrap aralığı bu örneklemde tek değere daralmıştır; genel model başarımı hakkında kesinlik göstermez.";
+            message.dataset.tone = "warning";
+        }
     } catch {
         if (section.dataset.runId === String(runId)) {
             message.dataset.tone = "error";

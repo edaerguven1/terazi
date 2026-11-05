@@ -1,4 +1,5 @@
 import logging
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -7,6 +8,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from evren_client import EvrenClient
 from local_model_client import LocalModelClient
 from model_client import AigencyClient
 from models import Answer, Model, Question, QuestionExecution, Run
@@ -84,17 +86,18 @@ def claim_question_execution(
 
 def ask_and_save_answer(
     session_factory: sessionmaker[Session],
-    client: AigencyClient | LocalModelClient,
+    client: AigencyClient | LocalModelClient | EvrenClient,
     run_id: int,
     question_id: int,
 ) -> int:
     """Soruyu bir kez sahiplenir; HTTP çağrısı boyunca DB oturumu tutmaz."""
-    if isinstance(client, LocalModelClient):
+    if isinstance(client, (LocalModelClient, EvrenClient)):
         prepared = prepare_question_execution(
             session_factory=session_factory,
             run_id=run_id,
             question_id=question_id,
             model_identifier=client.model_identifier,
+            provider="evren" if isinstance(client, EvrenClient) else "llama_cpp",
         )
     else:
         prepared = prepare_question_execution(
@@ -104,6 +107,7 @@ def ask_and_save_answer(
             assistant_id=client.assistant_id,
         )
     try:
+        started_at = time.perf_counter()
         if isinstance(client, LocalModelClient) and prepared.choice_labels is not None:
             result = client.ask(
                 prepared.question_text,
@@ -111,10 +115,15 @@ def ask_and_save_answer(
             )
         else:
             result = client.ask(prepared.question_text)
+        latency_seconds = time.perf_counter() - started_at
         return save_execution_answer(
             session_factory,
             prepared,
             result["message"],
+            latency_seconds=latency_seconds,
+            usage=result.get("usage")
+            if isinstance(result.get("usage"), dict)
+            else None,
         )
     except (Exception, KeyboardInterrupt):
         # Çağrı yapılmış olabilir; otomatik tekrar göndermiyoruz.
@@ -153,6 +162,7 @@ def prepare_question_execution(
     question_id: int,
     assistant_id: int | None = None,
     model_identifier: str | None = None,
+    provider: str | None = None,
 ) -> PreparedQuestion:
     with session_factory.begin() as db:
         run, question = validate_run_question(db, run_id, question_id)
@@ -162,6 +172,7 @@ def prepare_question_execution(
             model,
             assistant_id=assistant_id,
             model_identifier=model_identifier,
+            provider=provider,
         )
 
         method = (run.settings or {}).get("generation_method", "free-text-v1")
@@ -202,6 +213,9 @@ def save_execution_answer(
     session_factory: sessionmaker[Session],
     prepared: PreparedQuestion,
     response_text: str,
+    *,
+    latency_seconds: float | None = None,
+    usage: dict | None = None,
 ) -> int:
     if not response_text.strip():
         raise ValueError("Model cevabı boş olamaz.")
@@ -229,6 +243,8 @@ def save_execution_answer(
             run_id=prepared.run_id,
             question_id=prepared.question_id,
             response_text=response_text,
+            latency_seconds=latency_seconds,
+            usage=usage,
         )
         db.add(answer)
         db.flush()

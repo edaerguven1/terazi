@@ -8,6 +8,52 @@ from models import Answer, Benchmark, Model, Question, QuestionExecution, Run, S
 from run_validation import DEFAULT_RUN_SETTINGS
 
 
+@pytest.mark.parametrize(
+    ("identifier", "method", "expected_status"),
+    [
+        ("gemma-4-31b", "free-text-v1", 201),
+        ("gemma-4-31b", "grammar-choice-v1", 422),
+        ("auto", "free-text-v1", 409),
+    ],
+)
+def test_create_evren_run(client, db_session, identifier, method, expected_status):
+    model = Model(name="EVREN API testi", provider="evren", model_identifier=identifier)
+    benchmark = Benchmark(name="EVREN bağlantı testi")
+    db_session.add_all([model, benchmark])
+    db_session.flush()
+    question = Question(
+        benchmark_id=benchmark.id,
+        question_text="Başkent neresidir?",
+        expected_answer="B",
+        passage="Ankara, Türkiye'nin başkentidir.",
+        choices=["İstanbul", "Ankara", "İzmir", "Bursa"],
+    )
+    db_session.add(question)
+    db_session.flush()
+
+    response = client.post(
+        "/runs",
+        json={
+            "model_id": model.id,
+            "benchmark_id": benchmark.id,
+            "generation_method": method,
+        },
+    )
+
+    assert response.status_code == expected_status, response.json()
+    if expected_status == 201:
+        data = response.json()
+        assert data["status"] == "pending"
+        assert data["generation_method"] == "free-text-v1"
+        run = db_session.get(Run, data["id"])
+        assert run.settings["provider"] == "evren"
+        assert run.settings["model_identifier"] == identifier
+        assert run.settings["thinking"] is False
+        enqueued = client.post(f"/runs/{run.id}/enqueue")
+        assert enqueued.status_code == 202, enqueued.json()
+        assert enqueued.json()["status"] == "queued"
+
+
 def test_create_run(client, db_session):
     model = Model(
         name="Koşu testi modeli",

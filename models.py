@@ -157,6 +157,8 @@ class Answer(Base):
         index=True,
     )
     response_text: Mapped[str] = mapped_column(Text, nullable=False)
+    latency_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    usage: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class Score(Base):

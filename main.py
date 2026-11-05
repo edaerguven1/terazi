@@ -13,7 +13,11 @@ from sqlalchemy.orm import Session
 
 from comparison_service import compare_runs
 from database import get_db
-from evaluation_report import get_run_confidence_interval, summarize_run
+from evaluation_report import (
+    get_run_confidence_interval,
+    get_run_resource_usage,
+    summarize_run,
+)
 from logging_config import configure_logging
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
 from run_validation import get_default_run_settings, validate_run_configuration
@@ -168,6 +172,18 @@ class RunResultsResponse(BaseModel):
 
 class ComparedRunResponse(RunResultsResponse):
     model_id: int
+
+
+class RunResourceResponse(BaseModel):
+    run_id: int
+    recorded_answers: int
+    latency_measured_answers: int
+    token_reported_answers: int
+    run_duration_seconds: float | None
+    mean_latency_seconds: float | None
+    prompt_tokens: int | None
+    completion_tokens: int | None
+    total_tokens: int | None
 
 
 class RunComparisonResponse(BaseModel):
@@ -646,6 +662,17 @@ def get_run_results_endpoint(
         "confidence_interval": interval,
         "confidence_interval_note": note,
     }
+
+
+@app.get("/runs/{run_id}/resources", response_model=RunResourceResponse)
+def get_run_resources_endpoint(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    try:
+        return get_run_resource_usage(db, run_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.get(

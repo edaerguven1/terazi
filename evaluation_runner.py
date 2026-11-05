@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from evaluation_service import ask_and_save_answer
+from evren_client import EvrenClient
 from local_model_client import LocalModelClient
 from model_client import AigencyClient
 from models import Answer, Model, Run
@@ -21,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 def evaluate_question(
     session_factory: sessionmaker[Session],
-    client: AigencyClient | LocalModelClient,
+    client: AigencyClient | LocalModelClient | EvrenClient,
     run_id: int,
     question_id: int,
 ) -> int:
@@ -40,17 +41,20 @@ def evaluate_question(
 
 def evaluate_run(
     session_factory: sessionmaker[Session],
-    client: AigencyClient | LocalModelClient,
+    client: AigencyClient | LocalModelClient | EvrenClient,
     run_id: int | None = None,
 ) -> list[int]:
     validation_error: ValueError | None = None
 
     with session_factory.begin() as db:
         if run_id is None:
-            if isinstance(client, LocalModelClient):
+            if isinstance(client, (LocalModelClient, EvrenClient)):
                 run = select_queued_run(
                     db,
                     model_identifier=client.model_identifier,
+                    provider="evren"
+                    if isinstance(client, EvrenClient)
+                    else "llama_cpp",
                 )
             else:
                 run = select_queued_run(
@@ -72,11 +76,14 @@ def evaluate_run(
         run_id = run.id
 
         try:
-            if isinstance(client, LocalModelClient):
+            if isinstance(client, (LocalModelClient, EvrenClient)):
                 question_ids = validate_run_configuration(
                     db,
                     run,
                     model_identifier=client.model_identifier,
+                    provider="evren"
+                    if isinstance(client, EvrenClient)
+                    else "llama_cpp",
                 )
             else:
                 question_ids = validate_run_configuration(
@@ -209,9 +216,18 @@ def select_queued_run(
     db: Session,
     assistant_id: int | None = None,
     model_identifier: str | None = None,
+    provider: str | None = None,
 ) -> Run | None:
     if (assistant_id is None) == (model_identifier is None):
         raise ValueError("Kuyruk seçimi için tek bir model kimliği gerekli.")
+
+    expected_provider = provider or (
+        "llama_cpp" if model_identifier is not None else "aigency"
+    )
+    if expected_provider not in ("aigency", "llama_cpp", "evren") or (
+        expected_provider == "aigency"
+    ) != (assistant_id is not None):
+        raise ValueError("Kuyruk sağlayıcısı ile model kimliği uyumsuz.")
 
     statement = (
         select(Run).join(Model, Run.model_id == Model.id).where(Run.status == "queued")
@@ -219,7 +235,7 @@ def select_queued_run(
 
     if model_identifier is not None:
         statement = statement.where(
-            Model.provider == "llama_cpp",
+            Model.provider == expected_provider,
             Model.model_identifier == model_identifier,
         )
     else:
