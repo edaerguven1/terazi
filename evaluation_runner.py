@@ -95,7 +95,50 @@ def evaluate_run(
                         "Kayıtlı cevapların yöntem bilgisi eksik."
                     )
 
-                run.settings = get_default_run_settings(db, run)
+                settings = get_default_run_settings(db, run)
+
+                if isinstance(client, LocalModelClient):
+                    if not client.runtime_settings:
+                        raise RunConfigurationError(
+                            "Yerel modelin çalışma bilgileri eksik."
+                        )
+
+                    for name, value in client.runtime_settings.items():
+                        if name in settings and settings[name] != value:
+                            raise RunConfigurationError(
+                                f"Yerel çalışma bilgisi yöntem ayarıyla çelişiyor: {name}."
+                            )
+
+                    settings.update(client.runtime_settings)
+
+                run.settings = settings
+
+            elif isinstance(client, LocalModelClient):
+                if not client.runtime_settings:
+                    raise RunConfigurationError(
+                        "Yerel modelin çalışma bilgileri eksik."
+                    )
+
+                can_initialize_runtime = run.started_at is None and all(
+                    name not in run.settings for name in client.runtime_settings
+                )
+
+                if can_initialize_runtime:
+                    existing_answer_id = db.scalar(
+                        select(Answer.id).where(Answer.run_id == run.id).limit(1)
+                    )
+                    if existing_answer_id is not None:
+                        raise RunConfigurationError(
+                            "Kayıtlı cevapların yerel çalışma bilgileri eksik."
+                        )
+
+                    run.settings = dict(run.settings) | client.runtime_settings
+                else:
+                    for name, value in client.runtime_settings.items():
+                        if run.settings.get(name) != value:
+                            raise RunConfigurationError(
+                                f"Kayıtlı yerel çalışma ayarı değişmiş: {name}."
+                            )
 
         except RunConfigurationError as exc:
             run.status = "failed"

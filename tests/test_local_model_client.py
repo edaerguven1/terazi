@@ -16,6 +16,7 @@ def test_local_client_returns_raw_answer(monkeypatch):
         ]
         assert kwargs["json"]["temperature"] == 0
         assert kwargs["json"]["stream"] is False
+        assert "grammar" not in kwargs["json"]
 
         return httpx.Response(
             200,
@@ -92,3 +93,50 @@ def test_local_client_rejects_different_model(monkeypatch):
 
     with pytest.raises(ModelClientError, match="model kimliği eşleşmiyor"):
         client.ask("Türkiye'nin başkenti?")
+
+
+@pytest.mark.parametrize("labels", ["ABC", "ABCD", "ABCDE"])
+def test_local_client_constrains_output_to_question_labels(monkeypatch, labels):
+    def fake_post(url, **kwargs):
+        assert kwargs["json"]["grammar"] == f"root ::= [{labels}]"
+        assert kwargs["json"]["messages"] == [
+            {"role": "user", "content": "Deneme sorusu"}
+        ]
+        assert kwargs["json"]["temperature"] == 0
+        assert kwargs["json"]["max_tokens"] == 128
+
+        return httpx.Response(
+            200,
+            json={
+                "model": "test-model",
+                "choices": [
+                    {
+                        "message": {"content": labels[-1]},
+                        "finish_reason": "stop",
+                    }
+                ],
+            },
+        )
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    client = LocalModelClient(
+        base_url="http://127.0.0.1:8081",
+        model_identifier="test-model",
+    )
+
+    assert client.ask("Deneme sorusu", labels=labels) == {"message": labels[-1]}
+
+
+@pytest.mark.parametrize("labels", ["", "AB", "ABCDEF", "AABC", "ABCD]\nroot ::= ."])
+def test_local_client_rejects_invalid_labels_before_request(monkeypatch, labels):
+    def unexpected_post(*args, **kwargs):
+        pytest.fail("Geçersiz seçenek harfleriyle HTTP isteği yapılmamalı.")
+
+    monkeypatch.setattr(httpx, "post", unexpected_post)
+    client = LocalModelClient(
+        base_url="http://127.0.0.1:8081",
+        model_identifier="test-model",
+    )
+
+    with pytest.raises(ModelClientError, match="Seçenek harfleri"):
+        client.ask("Deneme sorusu", labels=labels)

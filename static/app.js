@@ -1,10 +1,17 @@
-// Bu sayfa yalnızca kayıtları okur; değerlendirme veya model çağrısı başlatmaz.
+// Koşu oluşturmak ve kuyruğa almak ayrı kullanıcı işlemleridir.
 const state = {
     runs: [],
     models: new Map(),
+    modelRecords: new Map(),
     benchmarks: new Map(),
     progress: new Map(),
     summaries: new Map(),
+    creatingRun: false,
+    enqueuingRunIds: new Set(),
+};
+const generationLabels = {
+    "free-text-v1": "Serbest üretim",
+    "grammar-choice-v1": "Seçenek harfiyle sınırlı üretim",
 };
 const statusLabels = {
     pending: "Bekliyor", queued: "Kuyrukta", running: "Çalışıyor",
@@ -20,6 +27,184 @@ async function readJson(url) {
     return response.json();
 }
 
+async function postJson(url, body) {
+    let response;
+    try {
+        response = await fetch(url, {
+            method: "POST",
+            ...(body === undefined ? {} : {
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            }),
+        });
+    } catch {
+        throw new Error("İstek sonucu alınamadı. Yeniden göndermeden önce listeyi yenileyip durumu kontrol et.");
+    }
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+        const detail = data?.detail;
+        const message = typeof detail === "string" ? detail
+            : Array.isArray(detail) ? detail.map((item) => item.msg).join(" · ")
+            : `İşlem tamamlanamadı (HTTP ${response.status}).`;
+        throw new Error(message);
+    }
+    return data;
+}
+
+function canUseModel(model) {
+    return model?.provider === "aigency"
+        ? Number.isInteger(model.assistant_id) && model.assistant_id > 0
+        : model?.provider === "llama_cpp"
+            && typeof model.model_identifier === "string"
+            && model.model_identifier.trim().length > 0
+            && model.assistant_id == null;
+}
+
+function updateOverview() {
+    for (const [id, count] of [
+        ["total-runs", state.runs.length],
+        ["completed-runs", state.runs.filter((run) => run.status === "completed").length],
+        ["active-runs", state.runs.filter((run) => ["running", "queued"].includes(run.status)).length],
+        ["failed-runs", state.runs.filter((run) => run.status === "failed").length],
+    ]) document.getElementById(id).textContent = count;
+    document.getElementById("run-count").textContent = state.runs.length;
+}
+
+function rememberRun(run) {
+    const index = state.runs.findIndex((item) => item.id === run.id);
+    if (index < 0) state.runs.unshift(run);
+    else state.runs[index] = run;
+    updateOverview();
+}
+
+function updateCreateMethod() {
+    const model = state.modelRecords.get(Number(document.getElementById("new-run-model").value));
+    const method = document.getElementById("new-run-method");
+    const grammar = method.querySelector('[value="grammar-choice-v1"]');
+    grammar.disabled = model?.provider !== "llama_cpp";
+    if (grammar.disabled && method.value === "grammar-choice-v1") method.value = "free-text-v1";
+    method.disabled = !canUseModel(model);
+    document.getElementById("create-run").disabled = state.creatingRun
+        || !canUseModel(model)
+        || !document.getElementById("new-run-benchmark").value;
+    document.getElementById("new-run-method-note").textContent = !model
+        ? "Önce bir model seç."
+        : model.provider === "aigency"
+            ? "Bu bağlantıda serbest üretim destekleniyor."
+            : method.value === "grammar-choice-v1"
+                ? "Yanıt seçenek harfleriyle sınırlandırılır; serbest biçimde talimata uyumu ölçmez."
+                : "Model yanıtı açıklama içerebilir. Seçenek harfiyle sınırlı üretimi de seçebilirsin.";
+}
+
+function populateCreateOptions() {
+    const modelSelect = document.getElementById("new-run-model");
+    fillSelect(modelSelect, [...state.modelRecords.values()].map((model) => [model.id, model.name]), "Bir model seç");
+    for (const option of modelSelect.options) {
+        if (!option.value) continue;
+        option.disabled = !canUseModel(state.modelRecords.get(Number(option.value)));
+        if (option.disabled) option.textContent += " — bağlantı bilgileri uygun değil";
+    }
+    fillSelect(document.getElementById("new-run-benchmark"), [...state.benchmarks], "Bir set seç");
+    document.getElementById("new-run").disabled = false;
+    updateCreateMethod();
+}
+
+function openNewRunDialog() {
+    document.getElementById("new-run-form").reset();
+    document.getElementById("new-run-message").hidden = true;
+    populateCreateOptions();
+    const message = document.getElementById("new-run-message");
+    if (![...state.modelRecords.values()].some(canUseModel) || state.benchmarks.size === 0) {
+        message.textContent = "Koşu oluşturmak için bağlantı bilgileri uygun bir model ve bir kıyaslama seti gerekli. Listeleri Yenile düğmesiyle tekrar yükleyebilirsin.";
+        message.dataset.tone = "error";
+        message.hidden = false;
+    }
+    document.documentElement.classList.add("dialog-open");
+    document.getElementById("new-run-dialog").showModal();
+}
+
+async function createSelectedRun(event) {
+    event.preventDefault();
+    if (state.creatingRun) return;
+    const modelId = Number(document.getElementById("new-run-model").value);
+    const benchmarkId = Number(document.getElementById("new-run-benchmark").value);
+    if (!canUseModel(state.modelRecords.get(modelId)) || !state.benchmarks.has(benchmarkId)) return;
+    const method = document.getElementById("new-run-method").value;
+    const message = document.getElementById("new-run-message");
+    const button = document.getElementById("create-run");
+    state.creatingRun = true;
+    document.getElementById("new-run-fields").disabled = true;
+    document.getElementById("new-run-form").setAttribute("aria-busy", "true");
+    for (const id of ["create-run", "cancel-new-run", "close-new-run"]) document.getElementById(id).disabled = true;
+    button.textContent = "Oluşturuluyor…";
+    message.hidden = true;
+    try {
+        const created = await postJson("/runs", {
+            model_id: modelId,
+            benchmark_id: benchmarkId,
+            generation_method: method,
+        });
+        if (!Number.isInteger(created?.id)) {
+            throw new Error("Koşu yanıtı alınamadı. Yeniden oluşturmadan önce listeyi yenileyerek kontrol et.");
+        }
+        rememberRun(created);
+        if (created.generation_method !== method) {
+            throw new Error(`Koşu ${created.id} oluşturuldu, ancak seçilen yöntem doğrulanamadı. Terazi API'sini güncelle ve bu koşuyu kuyruğa alma.`);
+        }
+        for (const id of ["run-search", "model-filter", "status-filter"]) document.getElementById(id).value = "";
+        document.getElementById("new-run-dialog").close();
+        renderRuns();
+        await loadRuns();
+        await openRun(created.id);
+    } catch (error) {
+        message.textContent = error.message;
+        message.dataset.tone = "error";
+        message.hidden = false;
+    } finally {
+        state.creatingRun = false;
+        document.getElementById("new-run-fields").disabled = false;
+        document.getElementById("new-run-form").setAttribute("aria-busy", "false");
+        for (const id of ["cancel-new-run", "close-new-run"]) document.getElementById(id).disabled = false;
+        button.textContent = "Koşuyu oluştur";
+        updateCreateMethod();
+    }
+}
+
+async function enqueueSelectedRun() {
+    const runId = Number(document.getElementById("run-results").dataset.runId);
+    const run = state.runs.find((item) => item.id === runId);
+    if (!run || run.status !== "pending" || state.enqueuingRunIds.has(runId)) return;
+    state.enqueuingRunIds.add(runId);
+    const button = document.getElementById("enqueue-run");
+    button.disabled = true;
+    button.textContent = "Kuyruğa alınıyor…";
+    const isSelected = () => document.getElementById("run-results").dataset.runId === String(runId);
+    try {
+        const queued = await postJson(`/runs/${runId}/enqueue`);
+        if (queued?.id !== runId) throw new Error("Kuyruk yanıtı doğrulanamadı. Durumu yenileyerek kontrol et.");
+        rememberRun(queued);
+        renderRuns();
+        await loadRuns();
+        if (isSelected()) await loadRunResults(runId);
+    } catch (error) {
+        if (isSelected()) {
+            await loadRunResults(runId);
+            if (isSelected()) {
+                const message = document.getElementById("run-action-message");
+                message.textContent = error.message;
+                message.dataset.tone = "error";
+                message.hidden = false;
+            }
+        }
+    } finally {
+        state.enqueuingRunIds.delete(runId);
+        if (isSelected()) {
+            button.disabled = false;
+            button.textContent = "Kuyruğa al";
+        }
+    }
+}
+
 function makeCell(label) {
     const cell = document.createElement("td");
     cell.dataset.label = label;
@@ -28,7 +213,7 @@ function makeCell(label) {
 
 function openRun(runId) {
     activateTab("runs-tab");
-    loadRunResults(runId);
+    return loadRunResults(runId);
 }
 
 function renderRuns() {
@@ -133,7 +318,9 @@ async function loadRuns() {
         ]);
         state.runs = runs;
         state.models = new Map(models.map((item) => [item.id, item.name]));
+        state.modelRecords = new Map(models.map((item) => [item.id, item]));
         state.benchmarks = new Map(benchmarks.map((item) => [item.id, item.name]));
+        populateCreateOptions();
         state.progress.clear();
         state.summaries.clear();
         fillSelect(document.getElementById("model-filter"),
@@ -141,13 +328,7 @@ async function loadRuns() {
         fillSelect(document.getElementById("comparison-benchmark"),
             [...new Set(runs.filter((run) => run.status === "completed").map((run) => run.benchmark_id))]
                 .map((id) => [id, state.benchmarks.get(id) ?? `Set ${id}`]), "Bir kıyaslama seti seç");
-        for (const [id, count] of [
-            ["total-runs", runs.length],
-            ["completed-runs", runs.filter((run) => run.status === "completed").length],
-            ["active-runs", runs.filter((run) => ["running", "queued"].includes(run.status)).length],
-            ["failed-runs", runs.filter((run) => run.status === "failed").length],
-        ]) document.getElementById(id).textContent = count;
-        document.getElementById("run-count").textContent = runs.length;
+        updateOverview();
         renderRuns();
         renderComparison();
         await Promise.all(runs.map(async (run) => {
@@ -166,6 +347,7 @@ async function loadRuns() {
         document.getElementById("last-updated").textContent = "Güncelleme başarısız";
     } finally {
         refresh.disabled = false;
+        document.getElementById("new-run").disabled = false;
     }
 }
 
@@ -378,6 +560,9 @@ async function loadRunResults(runId) {
     message.textContent = "Sonuçlar yükleniyor...";
     message.dataset.tone = "neutral";
     summary.replaceChildren();
+    document.getElementById("run-actions").hidden = true;
+    document.getElementById("run-action-message").hidden = true;
+    document.getElementById("run-method-label").hidden = true;
     for (const row of document.querySelectorAll("#runs-body tr")) {
         const selected = row.dataset.runId === String(runId);
         row.classList.toggle("is-selected", selected);
@@ -388,6 +573,34 @@ async function loadRunResults(runId) {
     }
 
     try {
+        const run = await readJson(`/runs/${runId}`);
+        if (section.dataset.runId !== String(runId)) return;
+        rememberRun(run);
+        renderRuns();
+        const methodLabel = document.getElementById("run-method-label");
+        methodLabel.textContent = `Yöntem: ${generationLabels[run.generation_method] ?? "Kayıtlı değil"}`;
+        methodLabel.hidden = false;
+
+        if (run.status !== "completed") {
+            const progress = await readJson(`/runs/${runId}/progress`).catch(() => null);
+            if (section.dataset.runId !== String(runId)) return;
+            if (progress) state.progress.set(runId, progress);
+            renderRuns();
+            message.textContent = run.status === "pending"
+                ? "Koşu oluşturuldu. Sorular henüz modele gönderilmedi."
+                : run.status === "queued"
+                    ? "Koşu kuyrukta. Uygun worker çalıştığında işlenecek. İlerlemeyi Yenile düğmesiyle takip edebilirsin."
+                    : run.status === "running"
+                        ? `Koşu çalışıyor.${progress ? ` ${progress.answered_questions}/${progress.total_questions} soru cevaplandı.` : ""} İlerlemeyi Yenile düğmesiyle takip edebilirsin.`
+                        : "Koşu tamamlanamadı. Kayıtları ve hata nedenini incele.";
+            message.dataset.tone = run.status === "failed" ? "error" : "neutral";
+            document.getElementById("run-actions").hidden = run.status !== "pending";
+            document.getElementById("enqueue-run").disabled = state.enqueuingRunIds.has(runId);
+            document.getElementById("enqueue-run").textContent = state.enqueuingRunIds.has(runId)
+                ? "Kuyruğa alınıyor…" : "Kuyruğa al";
+            return;
+        }
+
         const response = await fetch(`/runs/${runId}/results`);
         const data = await response.json();
 
@@ -476,9 +689,34 @@ function closeReport(restoreFocus = true) {
 
 document.getElementById("close-report").addEventListener("click", () => closeReport());
 document.addEventListener("keydown", (event) => {
+    if (document.getElementById("new-run-dialog").open) return;
     if (event.key === "Escape" && window.matchMedia("(max-width: 760px)").matches) closeReport();
 });
-document.getElementById("refresh-runs").addEventListener("click", loadRuns);
+document.getElementById("refresh-runs").addEventListener("click", async () => {
+    await loadRuns();
+    const runId = Number(document.getElementById("run-results").dataset.runId);
+    if (runId && document.querySelector(".report-column").classList.contains("is-open")) {
+        await loadRunResults(runId);
+    }
+});
+
+document.getElementById("new-run").addEventListener("click", openNewRunDialog);
+document.getElementById("new-run-form").addEventListener("submit", createSelectedRun);
+for (const id of ["new-run-model", "new-run-benchmark", "new-run-method"]) {
+    document.getElementById(id).addEventListener("change", updateCreateMethod);
+}
+for (const id of ["cancel-new-run", "close-new-run"]) {
+    document.getElementById(id).addEventListener("click", () => {
+        if (!state.creatingRun) document.getElementById("new-run-dialog").close();
+    });
+}
+document.getElementById("new-run-dialog").addEventListener("cancel", (event) => {
+    if (state.creatingRun) event.preventDefault();
+});
+document.getElementById("new-run-dialog").addEventListener("close", () => {
+    document.documentElement.classList.remove("dialog-open");
+});
+document.getElementById("enqueue-run").addEventListener("click", enqueueSelectedRun);
 document.getElementById("run-search").addEventListener("input", () => {
     activateTab("runs-tab");
     renderRuns();

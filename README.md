@@ -250,6 +250,8 @@ bootstrap hesabı ve ilk sonuçlar:
 Arka plan çalıştırma ve kurtarma sınırları:
 [Arka plan koşuları](docs/arka-plan-kosulari.md).
 
+- [Yerel model bağlantı denemesi](docs/yerel-model.md)
+
 ## Docker ile çalıştırma
 
 Docker Desktop ve Docker Compose gereklidir.

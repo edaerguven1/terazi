@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terazi — Değerlendirme paneli</title>
-    <link rel="stylesheet" href="/static/style.css?v=2">
-    <script src="/static/app.js?v=2" defer></script>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+    <script src="/static/app.js?v=3" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -16,6 +16,7 @@
         <div class="topbar-tools">
             <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Koşu, model veya set ara</span><input id="run-search" type="search" placeholder="Koşu, model veya set ara…" autocomplete="off"></label>
             <a class="docs-link" href="/docs">API dokümanı ↗</a>
+            <button id="new-run" class="primary-button" type="button" disabled>＋ Yeni koşu</button>
         </div>
     </header>
     <main class="page-shell">
@@ -57,7 +58,13 @@
                     <section id="run-results" class="results-panel" aria-labelledby="results-title">
                         <div class="report-heading"><span class="report-mark" aria-hidden="true">↗</span><div><p class="eyebrow">KOŞU AYRINTISI</p><h2 id="results-title">Bir koşu seç</h2></div><button id="close-report" type="button" aria-label="Koşu ayrıntısını kapat">×</button></div>
                         <p id="results-message" role="status">Listeden bir koşunun numarasına tıklayarak sonuçlarını inceleyebilirsin.</p>
+                        <p id="run-method-label" class="run-method-label" hidden></p>
                         <dl id="results-summary"></dl>
+                        <div id="run-actions" class="run-actions" hidden>
+                            <p>Kuyruğa aldığında, uygun worker çalışıyorsa sorular modele gönderilir.</p>
+                            <button id="enqueue-run" class="primary-button" type="button">Kuyruğa al</button>
+                        </div>
+                        <p id="run-action-message" class="form-message" role="status" hidden></p>
                     </section>
                     <div class="method-note"><span aria-hidden="true">ⓘ</span><p><strong>Skoru bağlamıyla oku.</strong> Güven aralığı yalnızca kayıtlı yöntem ayarları varsa hesaplanır. Az sayıda soru, genel model başarımını göstermez.</p></div>
                 </aside>
@@ -97,6 +104,28 @@
             </div>
         </section>
     </main>
+    <dialog id="new-run-dialog" class="new-run-dialog" aria-labelledby="new-run-title" aria-describedby="new-run-description">
+        <div class="dialog-heading">
+            <div><p class="eyebrow">DEĞERLENDİRME</p><h2 id="new-run-title">Yeni koşu oluştur</h2></div>
+            <button id="close-new-run" class="dialog-close" type="button" aria-label="Yeni koşu formunu kapat">×</button>
+        </div>
+        <form id="new-run-form">
+            <div class="dialog-body">
+                <p id="new-run-description">Modelini ve kıyaslama setini seç. Oluşturduğun koşuyu sonraki adımda kuyruğa alabilirsin.</p>
+                <fieldset id="new-run-fields" class="new-run-fields">
+                    <label for="new-run-model">Model<select id="new-run-model" name="model_id" required><option value="">Bir model seç</option></select></label>
+                    <label for="new-run-benchmark">Kıyaslama seti<select id="new-run-benchmark" name="benchmark_id" required><option value="">Bir set seç</option></select></label>
+                    <label for="new-run-method">Üretim yöntemi<select id="new-run-method" name="generation_method" aria-describedby="new-run-method-note" required><option value="free-text-v1">Serbest üretim</option><option value="grammar-choice-v1" disabled>Seçenek harfiyle sınırlı üretim</option></select></label>
+                </fieldset>
+                <p id="new-run-method-note" class="field-note">Önce bir model seç.</p>
+                <p id="new-run-message" class="form-message" role="status" hidden></p>
+            </div>
+            <div class="dialog-footer">
+                <button id="cancel-new-run" class="secondary-button" type="button">İptal</button>
+                <button id="create-run" class="primary-button" type="submit" disabled>Koşuyu oluştur</button>
+            </div>
+        </form>
+    </dialog>
     <footer class="page-footer"><span><strong>Terazi</strong> — Türkçe dil modelleri için değerlendirme</span><a href="/docs">API dokümantasyonu ↗</a></footer>
 </body>
 </html>

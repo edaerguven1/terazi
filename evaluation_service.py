@@ -22,6 +22,7 @@ class PreparedQuestion:
     run_id: int
     question_id: int
     question_text: str
+    choice_labels: str | None = None
 
 
 def validate_run_question(
@@ -103,7 +104,13 @@ def ask_and_save_answer(
             assistant_id=client.assistant_id,
         )
     try:
-        result = client.ask(prepared.question_text)
+        if isinstance(client, LocalModelClient) and prepared.choice_labels is not None:
+            result = client.ask(
+                prepared.question_text,
+                labels=prepared.choice_labels,
+            )
+        else:
+            result = client.ask(prepared.question_text)
         return save_execution_answer(
             session_factory,
             prepared,
@@ -157,6 +164,21 @@ def prepare_question_execution(
             model_identifier=model_identifier,
         )
 
+        method = (run.settings or {}).get("generation_method", "free-text-v1")
+        choice_labels = None
+
+        if method == "grammar-choice-v1":
+            if model.provider != "llama_cpp":
+                raise ValueError("Bu sağlayıcı gramerli üretimi desteklemiyor.")
+
+            if question.choices is None or not 3 <= len(question.choices) <= 5:
+                raise ValueError("Gramerli üretim üç ile beş seçenek gerektiriyor.")
+
+            choice_labels = "ABCDE"[: len(question.choices)]
+
+        elif method != "free-text-v1":
+            raise ValueError("Üretim yöntemi desteklenmiyor.")
+
         prompt = build_question_prompt(question)
 
         execution_id = claim_question_execution(
@@ -170,6 +192,7 @@ def prepare_question_execution(
             run_id=run_id,
             question_id=question_id,
             question_text=prompt,
+            choice_labels=choice_labels,
         )
 
     return prepared

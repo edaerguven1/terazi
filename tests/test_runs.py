@@ -37,6 +37,7 @@ def test_create_run(client, db_session):
     assert data["model_id"] == model_id
     assert data["benchmark_id"] == benchmark_id
     assert data["status"] == "pending"
+    assert data["generation_method"] == "free-text-v1"
 
     saved = db_session.get(Run, data["id"])
 
@@ -178,6 +179,7 @@ def test_get_run_returns_current_status(client, db_session, status):
         "model_id": model.id,
         "benchmark_id": benchmark.id,
         "status": status,
+        "generation_method": "free-text-v1",
     }
 
 
@@ -484,6 +486,7 @@ def test_list_runs_includes_created_run(client, db_session):
         "model_id": model.id,
         "benchmark_id": benchmark.id,
         "status": "pending",
+        "generation_method": "free-text-v1",
     } in response.json()
 
 

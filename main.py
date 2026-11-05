@@ -1,7 +1,7 @@
 import logging
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -16,7 +16,7 @@ from database import get_db
 from evaluation_report import get_run_confidence_interval, summarize_run
 from logging_config import configure_logging
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
-from run_validation import validate_run_configuration
+from run_validation import get_default_run_settings, validate_run_configuration
 
 Name = Annotated[
     str,
@@ -136,6 +136,7 @@ class BenchmarkResponse(BaseModel):
 class RunCreate(BaseModel):
     model_id: int = Field(gt=0, strict=True)
     benchmark_id: int = Field(gt=0, strict=True)
+    generation_method: Literal["free-text-v1", "grammar-choice-v1"] | None = None
 
 
 class RunResponse(BaseModel):
@@ -145,6 +146,7 @@ class RunResponse(BaseModel):
     model_id: int
     benchmark_id: int
     status: str
+    generation_method: str
 
 
 class RunProgressResponse(RunResponse):
@@ -428,6 +430,24 @@ def create_run(
         benchmark_id=benchmark.id,
     )
 
+    if request.generation_method is not None:
+        if (
+            request.generation_method == "grammar-choice-v1"
+            and model.provider != "llama_cpp"
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="Bu sağlayıcı gramerli üretimi desteklemiyor.",
+            )
+
+        try:
+            settings = get_default_run_settings(db, run)
+            settings["generation_method"] = request.generation_method
+            run.settings = settings
+            validate_run_configuration(db, run)
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
     db.add(run)
     db.commit()
     db.refresh(run)
@@ -527,6 +547,7 @@ def get_run_progress(
         model_id=run.model_id,
         benchmark_id=run.benchmark_id,
         status=run.status,
+        generation_method=run.generation_method,
         total_questions=total,
         answered_questions=answered,
     )

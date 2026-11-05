@@ -110,6 +110,13 @@ def validate_run_configuration(
         model_identifier=model_identifier,
     )
 
+    method = run.generation_method
+    if method not in ("free-text-v1", "grammar-choice-v1"):
+        raise RunConfigurationError("Üretim yöntemi desteklenmiyor.")
+
+    if method == "grammar-choice-v1" and model.provider != "llama_cpp":
+        raise RunConfigurationError("Bu sağlayıcı gramerli üretimi desteklemiyor.")
+
     questions = db.scalars(
         select(Question)
         .where(Question.benchmark_id == run.benchmark_id)
@@ -138,6 +145,11 @@ def validate_run_configuration(
             not isinstance(choice, str) for choice in question.choices
         ):
             raise RunConfigurationError("Soru seçenekleri metin listesi olmalı.")
+
+        if method == "grammar-choice-v1" and not 3 <= len(question.choices) <= 5:
+            raise RunConfigurationError(
+                "Gramerli üretim üç ile beş seçenek gerektiriyor."
+            )
 
         try:
             build_question_prompt(question)

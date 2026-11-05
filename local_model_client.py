@@ -15,23 +15,38 @@ class LocalModelClient:
         self,
         base_url: str,
         model_identifier: str,
+        runtime_settings: dict[str, str | int] | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model_identifier = model_identifier
+        self.runtime_settings = dict(runtime_settings or {})
 
-    def ask(self, question: str) -> dict[str, Any]:
+    def ask(
+        self,
+        question: str,
+        *,
+        labels: str | None = None,
+    ) -> dict[str, Any]:
         if not question.strip():
             raise ModelClientError("Soru boş olamaz.")
+
+        payload: dict[str, Any] = {
+            "model": self.model_identifier,
+            "messages": [{"role": "user", "content": question}],
+            **LOCAL_GENERATION_SETTINGS,
+            "stream": False,
+        }
+
+        if labels is not None:
+            if labels not in ("ABC", "ABCD", "ABCDE"):
+                raise ModelClientError("Seçenek harfleri ABC, ABCD veya ABCDE olmalı.")
+
+            payload["grammar"] = f"root ::= [{labels}]"
 
         try:
             response = httpx.post(
                 f"{self.base_url}/v1/chat/completions",
-                json={
-                    "model": self.model_identifier,
-                    "messages": [{"role": "user", "content": question}],
-                    **LOCAL_GENERATION_SETTINGS,
-                    "stream": False,
-                },
+                json=payload,
                 timeout=180.0,
                 follow_redirects=False,
             )

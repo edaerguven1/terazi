@@ -128,6 +128,10 @@ class Run(Base):
         nullable=True,
     )
 
+    @property
+    def generation_method(self) -> str:
+        return (self.settings or {}).get("generation_method", "free-text-v1")
+
 
 class Answer(Base):
     __tablename__ = "answers"
