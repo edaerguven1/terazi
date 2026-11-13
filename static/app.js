@@ -6,6 +6,8 @@ const state = {
     benchmarks: new Map(),
     progress: new Map(),
     summaries: new Map(),
+    finalReport: null,
+    finalRunIds: new Set(),
     creatingRun: false,
     enqueuingRunIds: new Set(),
 };
@@ -20,6 +22,18 @@ const statusLabels = {
 const percent = (value) => (value * 100).toLocaleString("tr-TR", {
     maximumFractionDigits: 1,
 }) + "%";
+const durationText = (value) => {
+    if (!Number.isFinite(value)) return "Kayıt yok";
+    const totalSeconds = Math.max(0, Math.round(value));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return [
+        hours ? `${hours} sa` : "",
+        minutes ? `${minutes} dk` : "",
+        `${seconds} sn`,
+    ].filter(Boolean).join(" ");
+};
 
 async function readJson(url) {
     const response = await fetch(url);
@@ -71,6 +85,7 @@ function updateOverview() {
         ["failed-runs", state.runs.filter((run) => run.status === "failed").length],
     ]) document.getElementById(id).textContent = count;
     document.getElementById("run-count").textContent = state.runs.length;
+    document.getElementById("final-run-count").textContent = state.finalRunIds.size || "—";
 }
 
 function rememberRun(run) {
@@ -214,8 +229,30 @@ function makeCell(label) {
     return cell;
 }
 
+function formatRunTiming(run) {
+    if (!run.started_at) return ["Başlamadı", run.status === "queued" ? "Kuyrukta" : "—"];
+    const started = new Date(run.started_at);
+    if (Number.isNaN(started.getTime())) return ["Kayıt yok", "—"];
+    const date = started.toLocaleString("tr-TR", {
+        day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
+    });
+    const finished = run.finished_at ? new Date(run.finished_at) : null;
+    const end = finished && !Number.isNaN(finished.getTime()) ? finished : new Date();
+    const totalSeconds = Math.max(0, Math.round((end - started) / 1000));
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    const duration = `${minutes.toLocaleString("tr-TR")} dk ${String(seconds).padStart(2, "0")} sn`;
+    return [date, finished ? duration : `${duration} · sürüyor`];
+}
+
 function openRun(runId) {
+    if (state.finalRunIds.has(runId)) {
+        document.getElementById("scope-filter").value = "final";
+    } else {
+        document.getElementById("scope-filter").value = "history";
+    }
     activateTab("runs-tab");
+    renderRuns();
     return loadRunResults(runId);
 }
 
@@ -224,13 +261,16 @@ function renderRuns() {
     const search = document.getElementById("run-search").value.trim().toLocaleLowerCase("tr-TR");
     const modelId = document.getElementById("model-filter").value;
     const status = document.getElementById("status-filter").value;
+    const scope = document.getElementById("scope-filter").value;
     const selectedId = document.getElementById("run-results").dataset.runId;
     const visible = state.runs.filter((run) => {
         const text = [run.id, `koşu ${run.id}`, state.models.get(run.model_id),
             state.benchmarks.get(run.benchmark_id), statusLabels[run.status]]
             .join(" ").toLocaleLowerCase("tr-TR");
         return (!modelId || String(run.model_id) === modelId)
-            && (!status || run.status === status) && (!search || text.includes(search));
+            && (!status || run.status === status)
+            && (!scope || (scope === "final") === state.finalRunIds.has(run.id))
+            && (!search || text.includes(search));
     });
     body.replaceChildren();
     for (const run of visible) {
@@ -269,6 +309,15 @@ function renderRuns() {
         badge.textContent = statusLabels[run.status] ?? run.status;
         statusCell.appendChild(badge);
         row.appendChild(statusCell);
+        const timingCell = makeCell("Tarih & süre");
+        timingCell.className = "timing-cell";
+        const [startedLabel, durationLabel] = formatRunTiming(run);
+        const started = document.createElement("span");
+        started.textContent = startedLabel;
+        const duration = document.createElement("small");
+        duration.textContent = durationLabel;
+        timingCell.append(started, duration);
+        row.appendChild(timingCell);
         const progressCell = makeCell("İlerleme");
         progressCell.className = "progress-cell";
         const progress = state.progress.get(run.id);
@@ -303,6 +352,293 @@ function renderRuns() {
         : `${state.runs.length} koşudan ${visible.length} tanesi gösteriliyor.`;
 }
 
+function intervalText(interval) {
+    return Array.isArray(interval) && interval.length === 2
+        ? `${percent(interval[0])}–${percent(interval[1])}` : "Hesaplanamadı";
+}
+
+function intervalPlot(run) {
+    const plot = document.createElement("span");
+    plot.className = "matrix-interval";
+    if (Array.isArray(run.confidence_interval) && run.confidence_interval.length === 2) {
+        const [lower, upper] = run.confidence_interval;
+        const band = document.createElement("i");
+        band.style.left = `${Math.max(0, lower * 100)}%`;
+        band.style.width = `${Math.max(1, (upper - lower) * 100)}%`;
+        const point = document.createElement("b");
+        point.style.left = `${Math.max(0, Math.min(100, run.accuracy * 100))}%`;
+        plot.append(band, point);
+    }
+    return plot;
+}
+
+function renderWinners(report) {
+    const container = document.getElementById("final-groups");
+    container.replaceChildren();
+    for (const group of report.groups) {
+        const winners = group.runs.filter((run) => group.winner_run_ids.includes(run.run_id));
+        const card = document.createElement("article");
+        card.className = "winner-card";
+        const icon = document.createElement("span");
+        icon.className = "winner-icon";
+        icon.textContent = "↗";
+        const content = document.createElement("div");
+        const eyebrow = document.createElement("p");
+        eyebrow.className = "eyebrow";
+        eyebrow.textContent = `${group.title.toLocaleUpperCase("tr-TR")} LİDERİ`;
+        const title = document.createElement("h2");
+        title.textContent = winners.map((run) => run.display_name).join(" / ") || "Henüz belirlenmedi";
+        const detail = document.createElement("p");
+        detail.textContent = winners.length
+            ? `${percent(winners[0].accuracy)} doğruluk · %95 GA ${intervalText(winners[0].confidence_interval)}`
+            : "Final kapsamı tamamlanmadı.";
+        content.append(eyebrow, title, detail);
+        const score = document.createElement("strong");
+        score.textContent = winners.length ? percent(winners[0].accuracy) : "—";
+        card.append(icon, content, score);
+        container.appendChild(card);
+    }
+}
+
+function renderMatrix(report) {
+    const table = document.getElementById("final-matrix");
+    table.replaceChildren();
+    const providers = [...new Set(report.groups.flatMap(
+        (group) => group.runs.map((run) => run.provider)
+    ))];
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    for (const label of ["Model", ...report.groups.map((group) => group.title)]) {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        headRow.appendChild(cell);
+    }
+    head.appendChild(headRow);
+    table.appendChild(head);
+
+    const body = document.createElement("tbody");
+    for (const provider of providers) {
+        const runs = report.groups.map((group) =>
+            group.runs.find((run) => run.provider === provider) ?? null
+        );
+        const firstRun = runs.find(Boolean);
+        const totals = runs.filter(Boolean).reduce((summary, run) => ({
+            total: summary.total + run.total,
+            extractable: summary.extractable + run.total - run.invalid,
+            strict: summary.strict + run.strict_format_valid,
+        }), { total: 0, extractable: 0, strict: 0 });
+        const row = document.createElement("tr");
+        const modelCell = document.createElement("th");
+        modelCell.scope = "row";
+        const modelName = document.createElement("strong");
+        modelName.textContent = firstRun?.display_name ?? provider;
+        const providerLabel = document.createElement("small");
+        providerLabel.textContent = provider === "llama_cpp" ? "Yerel · Q4_K_M" : provider.toLocaleUpperCase("tr-TR");
+        const coverageLabel = document.createElement("small");
+        coverageLabel.className = "model-coverage";
+        coverageLabel.textContent = totals.total
+            ? `Seçim ${percent(totals.extractable / totals.total)} · katı biçim ${percent(totals.strict / totals.total)}`
+            : "Ölçüm bulunamadı";
+        modelCell.append(modelName, providerLabel, coverageLabel);
+        row.appendChild(modelCell);
+
+        for (const [index, run] of runs.entries()) {
+            const cell = document.createElement("td");
+            if (!run) {
+                cell.textContent = "—";
+                row.appendChild(cell);
+                continue;
+            }
+            if (report.groups[index].winner_run_ids.includes(run.run_id)) cell.classList.add("is-best");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "matrix-score";
+            button.textContent = percent(run.accuracy);
+            button.addEventListener("click", () => openRun(run.run_id));
+            const ci = document.createElement("small");
+            ci.textContent = `%95 GA ${intervalText(run.confidence_interval)} · ${run.correct}/${run.total} doğru`;
+            cell.append(button, ci, intervalPlot(run));
+            row.appendChild(cell);
+        }
+
+        body.appendChild(row);
+    }
+    table.appendChild(body);
+}
+
+function renderFinalAnalysis(report) {
+    const grid = document.getElementById("final-analysis-grid");
+    grid.replaceChildren();
+    for (const group of report.groups) {
+        const section = document.createElement("article");
+        section.className = "analysis-group";
+        const title = document.createElement("h3");
+        title.textContent = group.title;
+        section.appendChild(title);
+        for (const comparison of group.comparisons) {
+            const first = group.runs.find((run) => run.run_id === comparison.first_run_id);
+            const second = group.runs.find((run) => run.run_id === comparison.second_run_id);
+            if (!first || !second) continue;
+            const [lower, upper] = comparison.difference_confidence_interval;
+            const difference = comparison.accuracy_difference * 100;
+            let verdict = "Fark net değil";
+            let tone = "uncertain";
+            if (lower > 0) {
+                verdict = `Bu örneklemde ${second.display_name} önde`;
+                tone = "clear";
+            } else if (upper < 0) {
+                verdict = `Bu örneklemde ${first.display_name} önde`;
+                tone = "clear";
+            }
+            const card = document.createElement("div");
+            card.className = "analysis-pair";
+            card.dataset.tone = tone;
+            const names = document.createElement("strong");
+            names.textContent = `${first.display_name} ↔ ${second.display_name}`;
+            const result = document.createElement("span");
+            result.textContent = verdict;
+            const detail = document.createElement("small");
+            const observedLeader = difference > 0 ? second : difference < 0 ? first : null;
+            const leaderDifference = Math.abs(difference);
+            const leaderInterval = difference < 0
+                ? [-upper * 100, -lower * 100] : [lower * 100, upper * 100];
+            const points = (value) => value.toLocaleString("tr-TR", {
+                maximumFractionDigits: 1, signDisplay: "exceptZero",
+            });
+            detail.textContent = observedLeader
+                ? `Gözlenen fark: ${observedLeader.display_name} +${leaderDifference.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} puan · ${observedLeader.display_name} lehine %95 aralık: ${points(leaderInterval[0])} ile ${points(leaderInterval[1])} puan`
+                : `Gözlenen skorlar eşit · %95 fark aralığı: ${points(lower * 100)} ile ${points(upper * 100)} puan`;
+            card.append(names, result, detail);
+            section.appendChild(card);
+        }
+        grid.appendChild(section);
+    }
+}
+
+function renderQuality(report) {
+    const quality = report.data_quality;
+    const grid = document.getElementById("final-quality-grid");
+    grid.replaceChildren();
+    const entries = [
+        ["Tamamlanma", quality.recorded_answers, quality.expected_answers, "Kayıtlı / planlanan yanıt"],
+        ["Seçim çıkarma", quality.selection_extractable_answers, quality.recorded_answers, "Açık seçim bulunabilen"],
+        ["Tek-harf biçimi", quality.strict_format_valid_answers, quality.recorded_answers, "Yanıt biçimi göstergesi"],
+        ["Sağlayıcı telemetrisi", quality.finish_reason_recorded_answers, quality.recorded_answers, `Token ve bitiş nedeni kapsamı · ${quality.truncated_answers} kesilmiş yanıt`],
+    ];
+    for (const [label, value, total, note] of entries) {
+        const card = document.createElement("div");
+        const heading = document.createElement("span");
+        heading.textContent = label;
+        const number = document.createElement("strong");
+        number.textContent = `${value.toLocaleString("tr-TR")}/${total.toLocaleString("tr-TR")}`;
+        const track = document.createElement("span");
+        track.className = "quality-track";
+        const fill = document.createElement("i");
+        fill.style.width = `${total ? Math.min(100, value / total * 100) : 0}%`;
+        track.appendChild(fill);
+        const detail = document.createElement("small");
+        detail.textContent = note;
+        card.append(heading, number, track, detail);
+        grid.appendChild(card);
+    }
+    const complete = report.complete && quality.recorded_answers === quality.expected_answers;
+    const status = document.getElementById("quality-status");
+    status.textContent = complete ? "Planlanan kapsam tamamlandı" : "Eksik kapsam";
+    status.dataset.tone = complete ? "success" : "warning";
+}
+
+function renderMethodology(report) {
+    const method = report.methodology;
+    const list = document.getElementById("final-methodology-list");
+    list.replaceChildren();
+    for (const [term, value] of [
+        ["Ana metrik", method.primary_metric],
+        ["Yanıt üretimi", "Serbest üretim"],
+        ["Seçim kuralı", "Yanıtın başındaki seçenek harfi"],
+        ["Kesilmiş yanıt", "Boş değilse aynı kuralla puanlanır"],
+        ["Bootstrap", `${method.bootstrap_repetitions.toLocaleString("tr-TR")} tekrar · tohum ${method.bootstrap_seed}`],
+        ["Gruplama", `Belebele: ${method.reading_group} · TurkMorf: ${method.morphology_group}`],
+    ]) {
+        const wrapper = document.createElement("div");
+        const dt = document.createElement("dt");
+        const dd = document.createElement("dd");
+        dt.textContent = term;
+        dd.textContent = value;
+        wrapper.append(dt, dd);
+        list.appendChild(wrapper);
+    }
+}
+
+function renderFinalReport() {
+    const report = state.finalReport;
+    const groups = document.getElementById("final-groups");
+    groups.replaceChildren();
+    if (!report) {
+        const message = document.createElement("p");
+        message.className = "final-empty";
+        message.textContent = "Final sonuç özeti yüklenemedi. Koşu geçmişi sekmesinden kayıtlara erişebilirsin.";
+        groups.appendChild(message);
+        document.getElementById("final-status").textContent = "Yüklenemedi";
+        document.getElementById("final-status").dataset.tone = "error";
+        return;
+    }
+
+    document.getElementById("final-benchmark-total").textContent = report.totals.benchmarks;
+    document.getElementById("final-run-total").textContent = report.totals.runs;
+    document.getElementById("final-answer-total").textContent = report.totals.answers.toLocaleString("tr-TR");
+    document.getElementById("final-status").textContent = report.complete ? "6/6 tamamlandı" : "Eksik ölçüm";
+    document.getElementById("final-status").dataset.tone = report.complete ? "success" : "warning";
+    document.getElementById("export-final-csv").disabled = !report.complete;
+    renderWinners(report);
+    renderMatrix(report);
+    renderFinalAnalysis(report);
+    renderQuality(report);
+    renderMethodology(report);
+
+    const credit = report.credit;
+    document.getElementById("final-credit-used").textContent = credit
+        ? credit.observed_used.toLocaleString("tr-TR") : "Bildirilmedi";
+    document.getElementById("final-credit-remaining").textContent = credit
+        ? credit.remaining_after_final.toLocaleString("tr-TR") : "Bildirilmedi";
+    document.getElementById("final-credit-note").textContent = credit?.note
+        ?? "Kredi kayıtları bulunamadı.";
+    const notes = document.getElementById("final-notes-list");
+    notes.replaceChildren();
+    for (const value of report.notes ?? []) {
+        const item = document.createElement("li");
+        item.textContent = value;
+        notes.appendChild(item);
+    }
+}
+
+function exportFinalCsv() {
+    const report = state.finalReport;
+    if (!report?.complete) return;
+    const rows = [[
+        "benchmark", "model", "provider", "run_id", "accuracy", "ci_lower", "ci_upper",
+        "correct", "wrong", "selection_unresolved", "strict_format_valid", "mean_latency_seconds",
+    ]];
+    for (const group of report.groups) {
+        for (const run of group.runs) {
+            rows.push([
+                group.title, run.display_name, run.provider, run.run_id, run.accuracy,
+                run.confidence_interval?.[0] ?? "", run.confidence_interval?.[1] ?? "",
+                run.correct, run.wrong, run.invalid, run.strict_format_valid,
+                run.resources.mean_latency_seconds ?? "",
+            ]);
+        }
+    }
+    const quote = (value) => `"${String(value).replaceAll('"', '""')}"`;
+    const csv = rows.map((row) => row.map(quote).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "terazi-final-sonuclari.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
 function fillSelect(select, pairs, placeholder) {
     const previous = select.value;
     select.replaceChildren(new Option(placeholder, ""));
@@ -315,14 +651,17 @@ async function loadRuns() {
     refresh.disabled = true;
     document.getElementById("status-message").textContent = "Koşular yükleniyor…";
     try {
-        const [runs, models, benchmarks] = await Promise.all([
+        const [runs, models, benchmarks, finalReport] = await Promise.all([
             readJson("/runs"), readJson("/models").catch(() => []),
             readJson("/benchmarks").catch(() => []),
+            readJson("/final-report").catch(() => null),
         ]);
         state.runs = runs;
         state.models = new Map(models.map((item) => [item.id, item.name]));
         state.modelRecords = new Map(models.map((item) => [item.id, item]));
         state.benchmarks = new Map(benchmarks.map((item) => [item.id, item.name]));
+        state.finalReport = finalReport;
+        state.finalRunIds = new Set(finalReport?.final_run_ids ?? []);
         populateCreateOptions();
         state.progress.clear();
         state.summaries.clear();
@@ -332,6 +671,7 @@ async function loadRuns() {
             [...new Set(runs.filter((run) => run.status === "completed").map((run) => run.benchmark_id))]
                 .map((id) => [id, state.benchmarks.get(id) ?? `Set ${id}`]), "Bir kıyaslama seti seç");
         updateOverview();
+        renderFinalReport();
         renderRuns();
         renderComparison();
         await Promise.all(runs.map(async (run) => {
@@ -360,10 +700,15 @@ function renderComparison() {
         document.getElementById("comparison-benchmark").value;
     const message = document.getElementById("comparison-message");
 
+    const finalGroup = state.finalReport?.groups.find(
+        (group) => String(group.benchmark_id) === benchmarkId
+    );
+    const allowedFinalIds = new Set(finalGroup?.runs.map((run) => run.run_id) ?? []);
     const runs = state.runs.filter(
         (run) =>
             run.status === "completed" &&
-            String(run.benchmark_id) === benchmarkId
+            String(run.benchmark_id) === benchmarkId &&
+            (!finalGroup || allowedFinalIds.has(run.id))
     );
 
     const options = runs.map((run) => [
@@ -480,12 +825,16 @@ function renderComparisonTable(data) {
         ["Toplam soru", first.total, second.total],
         ["Doğru", first.correct, second.correct],
         ["Yanlış", first.wrong, second.wrong],
-        ["Geçersiz yanıt", first.invalid, second.invalid],
+        [
+            "Seçimi çıkarılamayan",
+            `${first.invalid}/${first.total} (${percent(first.invalid_rate)})`,
+            `${second.invalid}/${second.total} (${percent(second.invalid_rate)})`,
+        ],
         ["Doğruluk", percent(first.accuracy), percent(second.accuracy)],
         [
-            "Geçersiz yanıt oranı",
-            percent(first.invalid_rate),
-            percent(second.invalid_rate),
+            "Tek-harf biçimi",
+            percent(first.strict_format_valid_rate),
+            percent(second.strict_format_valid_rate),
         ],
         ["%95 güven aralığı", intervalText(first), intervalText(second)],
     ];
@@ -538,6 +887,58 @@ function renderComparisonTable(data) {
 
     table.appendChild(body);
     results.replaceChildren(table);
+    const pairedDifference = renderPairedDifference(data);
+    if (pairedDifference) results.appendChild(pairedDifference);
+    for (const note of data.comparison_notes ?? []) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "comparison-footnote";
+        paragraph.textContent = note;
+        results.appendChild(paragraph);
+    }
+}
+
+function renderPairedDifference(data) {
+    const interval = data.difference_confidence_interval;
+    if (data.difference_direction !== "second_minus_first"
+        || !Number.isFinite(data.accuracy_difference)
+        || !Array.isArray(interval) || interval.length !== 2
+        || !interval.every(Number.isFinite)
+        || interval[0] > interval[1]
+        || !Number.isInteger(data.paired_group_count) || data.paired_group_count < 2) {
+        return null;
+    }
+
+    const points = (value) => (value * 100).toLocaleString("tr-TR", {
+        maximumFractionDigits: 1,
+        signDisplay: "exceptZero",
+    });
+    const block = document.createElement("div");
+    block.className = "comparison-message";
+    const heading = document.createElement("strong");
+    heading.textContent = "Eşli doğruluk farkı";
+    const summary = document.createElement("p");
+    const firstName = state.models.get(data.first.model_id) ?? `Koşu ${data.first.run_id}`;
+    const secondName = state.models.get(data.second.model_id) ?? `Koşu ${data.second.run_id}`;
+    const difference = data.accuracy_difference;
+    const observedLeader = difference > 0 ? secondName : difference < 0 ? firstName : null;
+    const leaderInterval = difference < 0 ? [-interval[1], -interval[0]] : interval;
+    summary.textContent = observedLeader
+        ? `Gözlenen fark: ${observedLeader} +${Math.abs(difference * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} puan. `
+        + `${observedLeader} lehine %95 aralık: ${points(leaderInterval[0])} ile ${points(leaderInterval[1])} puan. `
+        : `Gözlenen skorlar eşit. %95 fark aralığı: ${points(interval[0])} ile ${points(interval[1])} puan. `;
+    summary.textContent += `${data.paired_group_count} ${data.settings?.bootstrap_grouping === "stem" ? "gövde" : "metin"} grubu.`;
+    block.append(heading, summary);
+
+    if (interval[0] === interval[1]) {
+        const note = document.createElement("p");
+        note.textContent = "Fark aralığı bu örneklemde tek değere daralmıştır; genel model farkı hakkında kesinlik göstermez.";
+        block.appendChild(note);
+    } else if (interval[0] <= 0 && interval[1] >= 0) {
+        const note = document.createElement("p");
+        note.textContent = "Aralık sıfırı içeriyor; fark bu örneklemde net değil. Bu, modellerin eşit olduğunu kanıtlamaz.";
+        block.appendChild(note);
+    }
+    return block;
 }
 
 function activateTab(id) {
@@ -555,6 +956,8 @@ async function loadRunResults(runId) {
     const title = document.getElementById("results-title");
     const message = document.getElementById("results-message");
     const summary = document.getElementById("results-summary");
+    const technicalDetails = document.getElementById("technical-details");
+    const technicalSummary = document.getElementById("technical-summary");
 
     section.hidden = false;
     document.querySelector(".report-column").classList.add("is-open");
@@ -563,6 +966,9 @@ async function loadRunResults(runId) {
     message.textContent = "Sonuçlar yükleniyor...";
     message.dataset.tone = "neutral";
     summary.replaceChildren();
+    technicalSummary.replaceChildren();
+    technicalDetails.hidden = true;
+    technicalDetails.open = false;
     document.getElementById("run-actions").hidden = true;
     document.getElementById("run-action-message").hidden = true;
     document.getElementById("run-method-label").hidden = true;
@@ -634,31 +1040,62 @@ async function loadRunResults(runId) {
 
         const resources = await readJson(`/runs/${runId}/resources`).catch(() => null);
         if (section.dataset.runId !== String(runId)) return;
-        const seconds = (value) => Number.isFinite(value)
-            ? value.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " sn"
-            : "Kayıt yok";
-        const tokens = (value) => Number.isInteger(value)
-            ? value.toLocaleString("tr-TR") : "Tam veri yok";
+        const seconds = (value) =>
+            value.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " sn";
+        const tokens = (value) => value.toLocaleString("tr-TR");
         const fields = [
             ["Doğruluk", percent(data.accuracy)],
             ["Toplam soru", data.total],
             ["Doğru", data.correct],
             ["Yanlış", data.wrong],
-            ["Geçersiz yanıt", data.invalid],
-            ["Geçersiz yanıt oranı", percent(data.invalid_rate)],
+            ["Seçimi çıkarılamayan", `${data.invalid}/${data.total} (${percent(data.invalid_rate)})`],
             ["%95 güven aralığı", intervalText],
-            ["Koşu süresi (başlangıç–bitiş)", seconds(resources?.run_duration_seconds)],
-            ["Ortalama yanıt süresi", seconds(resources?.mean_latency_seconds)],
-            ["Girdi token", tokens(resources?.prompt_tokens)],
-            ["Çıktı token", tokens(resources?.completion_tokens)],
-            ["Toplam token", tokens(resources?.total_tokens)],
         ];
 
-        if (resources) {
-            fields.push([
-                "Ölçüm kapsamı",
-                `Süre: ${resources.latency_measured_answers}/${resources.recorded_answers} · `
-                + `Token: ${resources.token_reported_answers}/${resources.recorded_answers} cevap`,
+        const technicalFields = [
+            ["Yanıt biçimi", `${data.strict_format_valid}/${data.total} katı tek-harf (${percent(data.strict_format_valid_rate)})`],
+        ];
+
+        if (Number.isFinite(resources?.run_duration_seconds)) {
+            fields.push(["Koşu süresi", durationText(resources.run_duration_seconds)]);
+        }
+        if (Number.isFinite(resources?.mean_latency_seconds)) {
+            fields.push(["Ortalama yanıt süresi", seconds(resources.mean_latency_seconds)]);
+        }
+        for (const [label, value] of [
+            ["Girdi token", resources?.prompt_tokens],
+            ["Çıktı token", resources?.completion_tokens],
+            ["Toplam token", resources?.total_tokens],
+        ]) {
+            if (Number.isInteger(value)) technicalFields.push([label, tokens(value)]);
+        }
+        if (resources?.finish_reason_recorded_answers > 0) {
+            technicalFields.push([
+                "Token sınırında kesilen",
+                `${resources.truncated_answers}/${resources.finish_reason_recorded_answers} bildirilen yanıt`,
+            ]);
+        }
+
+        const coverage = [];
+        if (resources?.latency_measured_answers < resources?.recorded_answers) {
+            coverage.push(resources.latency_measured_answers === 0
+                ? "Yanıt süresi bildirilmedi"
+                : `Yanıt süresi ${resources.latency_measured_answers}/${resources.recorded_answers} cevapta var`);
+        }
+        if (resources?.token_reported_answers < resources?.recorded_answers) {
+            coverage.push(resources.token_reported_answers === 0
+                ? "Token kullanımı sağlayıcı tarafından bildirilmedi"
+                : `Token kullanımı ${resources.token_reported_answers}/${resources.recorded_answers} cevapta var`);
+        }
+        if (resources?.finish_reason_recorded_answers < resources?.recorded_answers) {
+            coverage.push(resources.finish_reason_recorded_answers === 0
+                ? "Bitiş nedeni sağlayıcı tarafından bildirilmedi"
+                : `Bitiş nedeni ${resources.finish_reason_recorded_answers}/${resources.recorded_answers} cevapta var`);
+        }
+        if (coverage.length) {
+            technicalFields.push([
+                "Sağlayıcı telemetrisi",
+                coverage.join(" · "),
             ]);
         }
 
@@ -668,7 +1105,7 @@ async function loadRunResults(runId) {
             if (label === "Doğruluk") card.classList.add("metric--accuracy");
             if (label === "Doğru") card.classList.add("metric--correct");
             if (label === "Yanlış") card.classList.add("metric--wrong");
-            if (label === "Geçersiz yanıt") card.classList.add("metric--invalid");
+            if (label === "Seçimi çıkarılamayan") card.classList.add("metric--invalid");
             if (label === "%95 güven aralığı") card.classList.add("metric--interval");
             const term = document.createElement("dt");
             const description = document.createElement("dd");
@@ -688,6 +1125,17 @@ async function loadRunResults(runId) {
             }
             summary.appendChild(card);
         }
+
+        for (const [label, value] of technicalFields) {
+            const wrapper = document.createElement("div");
+            const term = document.createElement("dt");
+            const description = document.createElement("dd");
+            term.textContent = label;
+            description.textContent = value;
+            wrapper.append(term, description);
+            technicalSummary.appendChild(wrapper);
+        }
+        technicalDetails.hidden = technicalFields.length === 0;
 
         message.textContent =
             data.confidence_interval_note ?? "Sonuçlar yüklendi.";
@@ -716,6 +1164,13 @@ function closeReport(restoreFocus = true) {
 }
 
 document.getElementById("close-report").addEventListener("click", () => closeReport());
+document.getElementById("export-final-csv").addEventListener("click", exportFinalCsv);
+document.getElementById("open-pairwise-analysis").addEventListener("click", () => {
+    const benchmark = document.getElementById("comparison-benchmark");
+    if (!benchmark.value && benchmark.options.length > 1) benchmark.selectedIndex = 1;
+    activateTab("comparison-tab");
+    renderComparison();
+});
 document.addEventListener("keydown", (event) => {
     if (document.getElementById("new-run-dialog").open) return;
     if (event.key === "Escape" && window.matchMedia("(max-width: 760px)").matches) closeReport();
@@ -749,7 +1204,7 @@ document.getElementById("run-search").addEventListener("input", () => {
     activateTab("runs-tab");
     renderRuns();
 });
-for (const id of ["model-filter", "status-filter"]) {
+for (const id of ["scope-filter", "model-filter", "status-filter"]) {
     document.getElementById(id).addEventListener("change", renderRuns);
 }
 document.getElementById("comparison-benchmark").addEventListener("change", renderComparison);

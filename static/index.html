@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terazi — Değerlendirme paneli</title>
-    <link rel="stylesheet" href="/static/style.css?v=3">
-    <script src="/static/app.js?v=5" defer></script>
+    <link rel="stylesheet" href="/static/style.css?v=8">
+    <script src="/static/app.js?v=14" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -29,26 +29,70 @@
         </section>
         <div class="tabbar">
             <div role="tablist" aria-label="Panel bölümleri">
-                <button id="runs-tab" role="tab" aria-selected="true" aria-controls="runs-view" tabindex="0">Koşular <span id="run-count">—</span></button>
-                <button id="comparison-tab" role="tab" aria-selected="false" aria-controls="comparison-view" tabindex="-1">Model karşılaştırma</button>
+                <button id="final-tab" role="tab" aria-selected="true" aria-controls="final-view" tabindex="0">Final özet <span id="final-run-count">—</span></button>
+                <button id="runs-tab" role="tab" aria-selected="false" aria-controls="runs-view" tabindex="-1">Koşu geçmişi <span id="run-count">—</span></button>
+                <button id="comparison-tab" role="tab" aria-selected="false" aria-controls="comparison-view" tabindex="-1">İkili istatistiksel analiz</button>
             </div>
             <p id="last-updated" role="status">Liste yükleniyor</p>
         </div>
-        <section id="runs-view" role="tabpanel" aria-labelledby="runs-tab">
+        <section id="final-view" role="tabpanel" aria-labelledby="final-tab">
+            <section class="final-summary" aria-labelledby="final-title">
+                <div class="final-summary-heading">
+                    <div><p class="eyebrow">FİNAL ÖLÇÜM</p><h2 id="final-title">İki set, üç model, tek protokol</h2><p>Önceden sabitlenmiş bütçeli kapsamın tamamlanmış sonuçları.</p></div>
+                    <div class="final-heading-actions"><span id="final-status" class="final-status">Yükleniyor</span><button id="export-final-csv" class="secondary-button compact-button" type="button" disabled>↓ CSV indir</button></div>
+                </div>
+                <div class="final-overview" aria-label="Final ölçüm kapsamı">
+                    <div><strong id="final-benchmark-total">—</strong><span>Kıyaslama seti</span></div>
+                    <div><strong id="final-run-total">—</strong><span>Final koşu</span></div>
+                    <div><strong id="final-answer-total">—</strong><span>Model yanıtı</span></div>
+                    <div><strong>final-choice-v3</strong><span>Ortak protokol</span></div>
+                </div>
+            </section>
+            <div id="final-groups" class="final-winners" aria-live="polite"></div>
+            <section class="final-matrix-card" aria-labelledby="final-matrix-title">
+                <div class="section-heading"><div><p class="eyebrow">SONUÇ MATRİSİ</p><h2 id="final-matrix-title">Üç modelin iki görevde görünümü</h2><p>Benchmarklar birleştirilmeden, her biri kendi güven aralığıyla gösterilir.</p></div><span class="method-chip">Nokta tahmini + %95 GA</span></div>
+                <div class="table-scroll"><table id="final-matrix" class="matrix-table"></table></div>
+            </section>
+            <section class="final-analysis-card" aria-labelledby="final-analysis-title">
+                <div class="section-heading"><div><p class="eyebrow">EŞLİ FARK ANALİZİ</p><h2 id="final-analysis-title">Model farkları ne kadar net?</h2><p>Aynı soru grupları üzerinden hesaplanan doğruluk farkı ve %95 güven aralığı.</p></div><button id="open-pairwise-analysis" class="secondary-button compact-button" type="button">Ayrıntılı analiz ↗</button></div>
+                <div id="final-analysis-grid" class="final-analysis-grid"></div>
+            </section>
+            <section class="final-quality" aria-labelledby="final-quality-title">
+                <div class="section-heading"><div><p class="eyebrow">VERİ KALİTESİ</p><h2 id="final-quality-title">Ölçüm kapsamı</h2></div><span id="quality-status" class="final-status">Yükleniyor</span></div>
+                <div id="final-quality-grid" class="final-quality-grid"></div>
+            </section>
+            <div class="final-meta-grid">
+                <section class="final-credit" aria-labelledby="final-credit-title">
+                    <p class="eyebrow">KAYNAK KULLANIMI</p><h2 id="final-credit-title">AIGENCY kredisi</h2>
+                    <div class="credit-values"><div><strong id="final-credit-used">—</strong><span>Gözlenen kullanım</span></div><div><strong id="final-credit-remaining">—</strong><span>Final sonrası bakiye</span></div></div>
+                    <p id="final-credit-note">Kredi kaydı yükleniyor.</p>
+                </section>
+                <section class="final-methodology" aria-labelledby="final-methodology-title">
+                    <p class="eyebrow">YÖNTEM</p><h2 id="final-methodology-title">Değerlendirme protokolü</h2>
+                    <dl id="final-methodology-list"></dl>
+                </section>
+                <section class="final-notes" aria-labelledby="final-notes-title">
+                    <p class="eyebrow">YORUMLAMA SINIRLARI</p><h2 id="final-notes-title">Sonuçları bağlamıyla oku</h2>
+                    <ul id="final-notes-list"></ul>
+                </section>
+            </div>
+        </section>
+        <section id="runs-view" role="tabpanel" aria-labelledby="runs-tab" hidden>
             <div class="workspace-grid">
                 <section class="runs-panel" aria-labelledby="runs-title">
                     <div class="panel-heading">
-                        <div><h2 id="runs-title">Koşu listesi</h2><p>Ayrıntıları görmek için koşu numarasına tıkla.</p></div>
+                        <div><h2 id="runs-title">Koşu geçmişi</h2><p>Final dışı geliştirme, yarım ve başarısız koşular burada korunur.</p></div>
                         <div class="filters">
+                            <label><span class="sr-only">Koşu kapsamına göre filtrele</span><select id="scope-filter"><option value="history">Tarihsel / deneme</option><option value="final">Final koşular</option><option value="">Tüm koşular</option></select></label>
                             <label><span class="sr-only">Modele göre filtrele</span><select id="model-filter"><option value="">Tüm modeller</option></select></label>
                             <label><span class="sr-only">Duruma göre filtrele</span><select id="status-filter"><option value="">Tüm durumlar</option><option value="completed">Tamamlandı</option><option value="running">Çalışıyor</option><option value="queued">Kuyrukta</option><option value="pending">Bekliyor</option><option value="failed">Başarısız</option></select></label>
                             <button id="refresh-runs" class="refresh-button" type="button" aria-label="Koşu listesini yenile" title="Listeyi yenile">↻</button>
                         </div>
                     </div>
                     <div class="table-scroll">
-                    <table>
+                    <table class="runs-table">
                         <caption class="sr-only">En yeni kayıt önce, değerlendirme koşuları</caption>
-                        <thead><tr><th scope="col">Koşu</th><th scope="col">Model</th><th scope="col">Kıyaslama seti</th><th scope="col">Durum</th><th scope="col">İlerleme</th><th scope="col">Doğruluk</th></tr></thead>
+                        <thead><tr><th scope="col">Koşu</th><th scope="col">Model</th><th scope="col">Kıyaslama seti</th><th scope="col">Durum</th><th scope="col">Tarih &amp; süre</th><th scope="col">İlerleme</th><th scope="col">Doğruluk</th></tr></thead>
                         <tbody id="runs-body"></tbody>
                     </table>
                     </div>
@@ -60,6 +104,10 @@
                         <p id="results-message" role="status">Listeden bir koşunun numarasına tıklayarak sonuçlarını inceleyebilirsin.</p>
                         <p id="run-method-label" class="run-method-label" hidden></p>
                         <dl id="results-summary"></dl>
+                        <details id="technical-details" class="technical-details" hidden>
+                            <summary>Teknik ayrıntılar</summary>
+                            <dl id="technical-summary"></dl>
+                        </details>
                         <div id="run-actions" class="run-actions" hidden>
                             <p>Kuyruğa aldığında, uygun worker çalışıyorsa sorular modele gönderilir.</p>
                             <button id="enqueue-run" class="primary-button" type="button">Kuyruğa al</button>
@@ -72,7 +120,7 @@
         </section>
         <section id="comparison-view" role="tabpanel" aria-labelledby="comparison-tab" hidden>
             <div class="comparison-panel">
-                <div class="panel-heading"><div><h2>Model karşılaştırma</h2><p>Aynı kıyaslama setindeki tamamlanmış koşuları incele.</p></div></div>
+                <div class="panel-heading"><div><p class="eyebrow">EŞLİ KARŞILAŞTIRMA</p><h2>İkili istatistiksel analiz</h2><p>Aynı soruları yanıtlayan iki final koşusunun farkını ve belirsizliğini incele.</p></div></div>
                 <div class="comparison-body">
                     <label class="field-label" for="comparison-benchmark">Kıyaslama seti</label>
                     <select id="comparison-benchmark"><option value="">Bir kıyaslama seti seç</option></select>
@@ -99,7 +147,7 @@
 <div id="comparison-results"></div>
                     <div id="comparison-message" class="comparison-message" role="status">Karşılaştırma adaylarını görmek için bir set seç.</div>
                     <div id="comparison-candidates"></div>
-                    <p class="comparison-footnote">Adil bir karşılaştırma için soru kapsamı ve kayıtlı yöntem ayarları eşleşmelidir. Bu bölümde henüz istatistiksel üstünlük testi yapılmaz.</p>
+                    <p class="comparison-footnote">Adil bir karşılaştırma için soru kapsamı ve kayıtlı yöntem ayarları eşleşmelidir. Eşli fark ve güven aralığı aynı soru grupları üzerinden hesaplanır.</p>
                 </div>
             </div>
         </section>
