@@ -8,8 +8,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from evren_client import EvrenClient
-from local_model_client import LocalModelClient
+from evren_client import EVREN_GENERATION_SETTINGS, EvrenClient
+from local_model_client import LOCAL_GENERATION_SETTINGS, LocalModelClient
 from model_client import AigencyClient
 from models import Answer, Model, Question, QuestionExecution, Run
 from question_prompts import build_question_prompt
@@ -25,6 +25,7 @@ class PreparedQuestion:
     question_id: int
     question_text: str
     choice_labels: str | None = None
+    max_tokens: int | None = None
 
 
 def validate_run_question(
@@ -108,13 +109,21 @@ def ask_and_save_answer(
         )
     try:
         started_at = time.perf_counter()
-        if isinstance(client, LocalModelClient) and prepared.choice_labels is not None:
-            result = client.ask(
-                prepared.question_text,
-                labels=prepared.choice_labels,
+        request_options = {}
+        if isinstance(client, (LocalModelClient, EvrenClient)):
+            defaults = (
+                EVREN_GENERATION_SETTINGS
+                if isinstance(client, EvrenClient)
+                else LOCAL_GENERATION_SETTINGS
             )
-        else:
-            result = client.ask(prepared.question_text)
+            if (
+                prepared.max_tokens is not None
+                and prepared.max_tokens != defaults["max_tokens"]
+            ):
+                request_options["max_tokens"] = prepared.max_tokens
+        if isinstance(client, LocalModelClient) and prepared.choice_labels is not None:
+            request_options["labels"] = prepared.choice_labels
+        result = client.ask(prepared.question_text, **request_options)
         latency_seconds = time.perf_counter() - started_at
         return save_execution_answer(
             session_factory,
@@ -123,6 +132,9 @@ def ask_and_save_answer(
             latency_seconds=latency_seconds,
             usage=result.get("usage")
             if isinstance(result.get("usage"), dict)
+            else None,
+            finish_reason=result.get("finish_reason")
+            if isinstance(result.get("finish_reason"), str)
             else None,
         )
     except (Exception, KeyboardInterrupt):
@@ -190,6 +202,14 @@ def prepare_question_execution(
         elif method != "free-text-v1":
             raise ValueError("Üretim yöntemi desteklenmiyor.")
 
+        max_tokens = (
+            (run.settings or {}).get("max_tokens")
+            if model.provider in ("llama_cpp", "evren")
+            else None
+        )
+        if max_tokens is not None and (type(max_tokens) is not int or max_tokens <= 0):
+            raise ValueError("Çıktı token sınırı pozitif bir tamsayı olmalı.")
+
         prompt = build_question_prompt(question)
 
         execution_id = claim_question_execution(
@@ -204,6 +224,7 @@ def prepare_question_execution(
             question_id=question_id,
             question_text=prompt,
             choice_labels=choice_labels,
+            max_tokens=max_tokens,
         )
 
     return prepared
@@ -216,9 +237,12 @@ def save_execution_answer(
     *,
     latency_seconds: float | None = None,
     usage: dict | None = None,
+    finish_reason: str | None = None,
 ) -> int:
     if not response_text.strip():
         raise ValueError("Model cevabı boş olamaz.")
+    if finish_reason not in (None, "stop", "length"):
+        raise ValueError("Cevap bitiş nedeni desteklenmiyor.")
 
     with session_factory.begin() as db:
         execution = db.get(
@@ -245,6 +269,7 @@ def save_execution_answer(
             response_text=response_text,
             latency_seconds=latency_seconds,
             usage=usage,
+            finish_reason=finish_reason,
         )
         db.add(answer)
         db.flush()

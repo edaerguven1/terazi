@@ -1,4 +1,5 @@
 import random
+import re
 from statistics import quantiles
 
 
@@ -15,6 +16,38 @@ def parse_choice(response: str, labels: str = "ABCDE") -> str | None:
     return None
 
 
+def parse_leading_choice(response: str, labels: str = "ABCDE") -> str | None:
+    """Cevabın başındaki tek ve açık seçenek işaretini çıkarır."""
+    if labels not in ("ABC", "ABCD", "ABCDE"):
+        raise ValueError("Üç ile beş seçenek harfi gerekli.")
+
+    single = parse_choice(response, labels)
+    if single is not None:
+        return single
+
+    text = response.strip()
+    match = re.match(r"^([A-E])[).](?:\s+|$)", text, re.IGNORECASE)
+    if match is None:
+        return None
+
+    predicted = match[1].upper()
+    if predicted not in labels:
+        return None
+
+    marked = re.findall(r"(?<!\w)([A-E])[).](?=\s|$)", text, re.IGNORECASE)
+    alternatives = re.findall(
+        r"(?=(?<!\w)([A-E])\s*(?:[,/;]|veya|ya da|ve)\s*([A-E])(?!\w))",
+        text,
+        re.IGNORECASE,
+    )
+    mentioned = {label.upper() for label in marked}
+    mentioned.update(label.upper() for pair in alternatives for label in pair)
+    if mentioned != {predicted}:
+        return None
+
+    return predicted
+
+
 def evaluate_choice(
     response: str,
     expected: str,
@@ -29,6 +62,22 @@ def evaluate_choice(
         return 0, False
 
     return score_choice(predicted, expected), True
+
+
+def evaluate_leading_choice(
+    response: str,
+    expected: str,
+    labels: str = "ABCDE",
+) -> tuple[int, bool, bool]:
+    """Seçim doğruluğu, çıkarılabilirlik ve katı tek-harf uyumunu döndürür."""
+    if len(expected) != 1 or expected not in labels:
+        raise ValueError("Doğru seçenek, izin verilen harflerden biri olmalı.")
+
+    predicted = parse_leading_choice(response, labels)
+    extractable = predicted is not None
+    strict_format_valid = parse_choice(response, labels) is not None
+    score = score_choice(predicted, expected) if predicted is not None else 0
+    return score, extractable, strict_format_valid
 
 
 def summarize_results(
@@ -127,4 +176,41 @@ def bootstrap_grouped_accuracy_interval(
 
     boundaries = quantiles(accuracies, n=40, method="inclusive")
 
+    return boundaries[0], boundaries[-1]
+
+
+def bootstrap_grouped_accuracy_difference_interval(
+    groups: list[list[tuple[int, int]]],
+    repetitions: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float]:
+    """Aynı grupları seçerek ikinci eksi birinci doğruluk farkının %95 aralığını bulur."""
+    if len(groups) < 2:
+        raise ValueError("En az iki bağımsız grup gerekli.")
+    if any(not group for group in groups):
+        raise ValueError("Soru grupları boş olamaz.")
+    for group in groups:
+        for pair in group:
+            if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+                raise ValueError("Her soru için iki eşli puan gerekli.")
+            if any(type(score) is not int or score not in (0, 1) for score in pair):
+                raise ValueError("Puanlar yalnızca 0 veya 1 tamsayısı olabilir.")
+    if type(repetitions) is not int or repetitions < 100:
+        raise ValueError("En az 100 tamsayı tekrar gerekli.")
+    if type(seed) is not int:
+        raise ValueError("Seed tamsayı olmalı.")
+
+    # Birlikte seçilen iki modelin puan farkları grup içinde korunur.
+    group_totals = [
+        (sum(second - first for first, second in group), len(group)) for group in groups
+    ]
+    rng = random.Random(seed)
+    differences = []
+    for _ in range(repetitions):
+        sample = rng.choices(group_totals, k=len(group_totals))
+        difference = sum(total for total, _ in sample)
+        question_count = sum(count for _, count in sample)
+        differences.append(difference / question_count)
+
+    boundaries = quantiles(differences, n=40, method="inclusive")
     return boundaries[0], boundaries[-1]

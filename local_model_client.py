@@ -26,9 +26,13 @@ class LocalModelClient:
         question: str,
         *,
         labels: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         if not question.strip():
             raise ModelClientError("Soru boş olamaz.")
+
+        if max_tokens is not None and (type(max_tokens) is not int or max_tokens <= 0):
+            raise ModelClientError("Çıktı token sınırı pozitif bir tamsayı olmalı.")
 
         payload: dict[str, Any] = {
             "model": self.model_identifier,
@@ -36,6 +40,9 @@ class LocalModelClient:
             **LOCAL_GENERATION_SETTINGS,
             "stream": False,
         }
+
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
 
         if labels is not None:
             if labels not in ("ABC", "ABCD", "ABCDE"):
@@ -91,11 +98,26 @@ class LocalModelClient:
 
         if not isinstance(content, str):
             raise ModelClientError("Yerel model yanıtında cevap metni bulunamadı.")
+        if not content.strip():
+            raise ModelClientError("Yerel model boş cevap döndürdü.")
 
-        if choice.get("finish_reason") != "stop":
-            raise ModelClientError("Yerel model cevabı normal şekilde tamamlanmadı.")
+        finish_reason = choice.get("finish_reason")
+        if finish_reason not in ("stop", "length"):
+            if finish_reason is None:
+                detail = "finish_reason bildirilmedi."
+            elif isinstance(finish_reason, str) and finish_reason in (
+                "content_filter",
+                "tool_calls",
+                "function_call",
+            ):
+                detail = f"finish_reason={finish_reason}."
+            else:
+                detail = "finish_reason tanınmıyor."
+            raise ModelClientError(
+                f"Yerel model cevabı normal şekilde tamamlanmadı. {detail}"
+            )
 
-        result = {"message": content}
+        result = {"message": content, "finish_reason": finish_reason}
         if isinstance(data.get("usage"), dict):
             result["usage"] = data["usage"]
         return result

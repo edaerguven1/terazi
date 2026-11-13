@@ -48,3 +48,54 @@ def test_prompt_rejects_source_mismatch(morphology_question, field, value):
 
     with pytest.raises(ValueError, match="kaynak verisiyle eşleşmiyor"):
         build_question_prompt(morphology_question)
+
+
+@pytest.mark.parametrize(
+    ("category", "task", "stem", "pronunciation", "choices", "instruction"),
+    [
+        (
+            "istisna_kisaltma",
+            "tamlayan",
+            "A2",
+            "aiki",
+            ["A2'ın", "A2'nin", "A2'nın"],
+            "Verilen kısaltmaya tamlayan hâli eki getir.",
+        ),
+        (
+            "istisna_sayi",
+            "yonelme",
+            "592",
+            "beş yüz doksan iki",
+            ["592'a", "592'ye", "592'ya"],
+            "Verilen sayıya yönelme hâli eki getir.",
+        ),
+    ],
+)
+def test_prompt_preserves_source_pronunciation(
+    category, task, stem, pronunciation, choices, instruction
+):
+    record = {
+        "kova": category,
+        "gorev": task,
+        "govde": stem,
+        "altin": choices[1],
+        "secenek": choices,
+        "altin_sira": 1,
+        "gercek": True,
+        "okunus": pronunciation,
+    }
+    question = Question(
+        task_type="morphology",
+        question_text=instruction,
+        expected_answer="B",
+        choices=choices,
+        source_id="test:pronunciation",
+        source_data=record,
+    )
+
+    prompt = build_question_prompt(question)
+
+    assert f"Görev: {instruction}\n" in prompt
+    assert f"Gövde: {stem}\n" in prompt
+    assert f"Okunuş: {pronunciation}\n" in prompt
+    assert f"B) {choices[1]}" in prompt

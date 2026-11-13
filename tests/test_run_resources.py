@@ -41,6 +41,7 @@ def test_resource_summary_returns_latency_and_token_totals(
     for answer, seconds in zip(answers, [2.0, 4.0], strict=True):
         answer.latency_seconds = seconds
         answer.usage = {"prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 12}
+        answer.finish_reason = "stop"
     db_session.flush()
 
     response = client.get(f"/runs/{run.id}/resources")
@@ -51,6 +52,9 @@ def test_resource_summary_returns_latency_and_token_totals(
         "recorded_answers": 2,
         "latency_measured_answers": 2,
         "token_reported_answers": 2,
+        "finish_reason_recorded_answers": 2,
+        "truncated_answers": 0,
+        "truncated_rate": 0.0,
         "run_duration_seconds": 12.0,
         "mean_latency_seconds": 3.0,
         "prompt_tokens": 20,
@@ -67,6 +71,24 @@ def test_legacy_answers_do_not_show_zero_usage(client, resource_run):
     assert data["total_tokens"] is None
     assert data["token_reported_answers"] == 0
     assert data["latency_measured_answers"] == 0
+    assert data["finish_reason_recorded_answers"] == 0
+    assert data["truncated_answers"] == 0
+    assert data["truncated_rate"] == 0.0
+
+
+def test_resource_summary_reports_length_limited_answers(
+    client, db_session, resource_run
+):
+    run, answers = resource_run
+    answers[0].finish_reason = "stop"
+    answers[1].finish_reason = "length"
+    db_session.flush()
+
+    data = client.get(f"/runs/{run.id}/resources").json()
+
+    assert data["finish_reason_recorded_answers"] == 2
+    assert data["truncated_answers"] == 1
+    assert data["truncated_rate"] == 0.5
 
 
 @pytest.mark.parametrize(

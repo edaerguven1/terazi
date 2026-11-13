@@ -8,10 +8,11 @@ from sqlalchemy.orm import Session, sessionmaker
 from evaluation_service import ask_and_save_answer
 from evren_client import EvrenClient
 from local_model_client import LocalModelClient
-from model_client import AigencyClient
+from model_client import AigencyClient, ModelClientError
 from models import Answer, Model, Run
 from run_validation import (
     RunConfigurationError,
+    bind_run_snapshot,
     get_default_run_settings,
     validate_run_configuration,
 )
@@ -147,6 +148,8 @@ def evaluate_run(
                                 f"Kayıtlı yerel çalışma ayarı değişmiş: {name}."
                             )
 
+            bind_run_snapshot(db, run)
+
         except RunConfigurationError as exc:
             run.status = "failed"
             run.finished_at = datetime.now(UTC)
@@ -196,12 +199,15 @@ def evaluate_run(
             run.status = "completed"
             run.finished_at = datetime.now(UTC)
 
-    except (Exception, KeyboardInterrupt):
+    except (Exception, KeyboardInterrupt) as exc:
         try:
             with session_factory.begin() as db:
                 run = db.get(Run, run_id)
                 run.status = "failed"
                 run.finished_at = datetime.now(UTC)
+                run.error_message = (
+                    str(exc) if isinstance(exc, ModelClientError) else None
+                )
         except SQLAlchemyError:
             logger.error(
                 "Koşunun hata durumu kaydedilemedi: run_id=%s",

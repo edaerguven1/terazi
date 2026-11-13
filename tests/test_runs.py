@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker
 
 from evaluation_runner import evaluate_run
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run, Score
-from run_validation import DEFAULT_RUN_SETTINGS
+from run_validation import DEFAULT_RUN_SETTINGS, bind_run_snapshot
 
 
 @pytest.mark.parametrize(
@@ -49,6 +49,9 @@ def test_create_evren_run(client, db_session, identifier, method, expected_statu
         assert run.settings["provider"] == "evren"
         assert run.settings["model_identifier"] == identifier
         assert run.settings["thinking"] is False
+        assert len(run.settings["source_sha256"]) == 64
+        assert len(run.settings["prompts_sha256"]) == 64
+        assert run.settings["question_count"] == 1
         enqueued = client.post(f"/runs/{run.id}/enqueue")
         assert enqueued.status_code == 202, enqueued.json()
         assert enqueued.json()["status"] == "queued"
@@ -226,6 +229,8 @@ def test_get_run_returns_current_status(client, db_session, status):
         "benchmark_id": benchmark.id,
         "status": status,
         "generation_method": "free-text-v1",
+        "started_at": None,
+        "finished_at": None,
     }
 
 
@@ -403,6 +408,7 @@ def test_retry_reuses_saved_answer(client, db_session):
         question.passage = "Ankara, Türkiye'nin başkentidir."
         question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
         question.expected_answer = "B"
+        bind_run_snapshot(db, run)
 
         answer = Answer(
             run_id=run_id,
@@ -438,6 +444,7 @@ def test_retry_reuses_saved_answer(client, db_session):
         assert {score.metric_name: score.value for score in scores} == {
             "accuracy": 1.0,
             "format_valid": 1.0,
+            "selection_extractable": 1.0,
         }
 
 
@@ -533,6 +540,8 @@ def test_list_runs_includes_created_run(client, db_session):
         "benchmark_id": benchmark.id,
         "status": "pending",
         "generation_method": "free-text-v1",
+        "started_at": None,
+        "finished_at": None,
     } in response.json()
 
 
@@ -613,6 +622,11 @@ def test_run_results_returns_summary(client, db_session):
                 metric_name="format_valid",
                 value=1.0,
             ),
+            Score(
+                answer_id=answer.id,
+                metric_name="selection_extractable",
+                value=1.0,
+            ),
         ]
     )
     db_session.flush()
@@ -646,6 +660,11 @@ def test_run_results_returns_summary(client, db_session):
                 metric_name="format_valid",
                 value=1.0,
             ),
+            Score(
+                answer_id=second_answer.id,
+                metric_name="selection_extractable",
+                value=1.0,
+            ),
         ]
     )
     db_session.flush()
@@ -661,6 +680,8 @@ def test_run_results_returns_summary(client, db_session):
         "invalid": 0,
         "accuracy": 1.0,
         "invalid_rate": 0.0,
+        "strict_format_valid": 2,
+        "strict_format_valid_rate": 1.0,
         "confidence_interval": [1.0, 1.0],
         "confidence_interval_note": None,
     }
@@ -712,6 +733,8 @@ def test_run_results_without_settings_returns_summary(client, db_session):
         "invalid": 0,
         "accuracy": 1.0,
         "invalid_rate": 0.0,
+        "strict_format_valid": 1,
+        "strict_format_valid_rate": 1.0,
         "confidence_interval": None,
         "confidence_interval_note": (
             "Koşunun yöntem ayarları kayıtlı olmadığı için güven aralığı hesaplanmadı."

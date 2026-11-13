@@ -81,6 +81,7 @@ def test_local_run_completes_and_scores(
         assert {score.metric_name: score.value for score in scores} == {
             "accuracy": 1.0,
             "format_valid": 1.0,
+            "selection_extractable": 1.0,
         }
 
 

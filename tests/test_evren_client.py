@@ -39,7 +39,9 @@ def test_evren_client_preserves_answer_and_sends_settings(
             "max_tokens": 128,
             "stream": False,
         }
-        assert kwargs["timeout"] == 60.0
+        timeout = kwargs["timeout"]
+        assert timeout.read == 180.0
+        assert timeout.connect == timeout.write == timeout.pool == 60.0
         assert kwargs["follow_redirects"] is False
         return httpx.Response(
             200, json=valid_response(model=model, content=" Ankara\n")
@@ -47,7 +49,10 @@ def test_evren_client_preserves_answer_and_sends_settings(
 
     monkeypatch.setattr(httpx, "post", fake_post)
 
-    assert evren_client.ask("Başkent?") == {"message": " Ankara\n"}
+    assert evren_client.ask("Başkent?") == {
+        "message": " Ankara\n",
+        "finish_reason": "stop",
+    }
     assert len(calls) == 1
 
 
@@ -63,9 +68,15 @@ def test_evren_client_rejects_different_model(monkeypatch, evren_client, model):
         evren_client.ask("Başkent?")
 
 
-@pytest.mark.parametrize("finish_reason", ["length", "content_filter", None])
+@pytest.mark.parametrize(
+    ("finish_reason", "message"),
+    [
+        ("content_filter", "finish_reason=content_filter"),
+        (None, "finish_reason bildirilmedi"),
+    ],
+)
 def test_evren_client_rejects_unfinished_answer(
-    monkeypatch, evren_client, finish_reason
+    monkeypatch, evren_client, finish_reason, message
 ):
     monkeypatch.setattr(
         httpx,
@@ -75,8 +86,41 @@ def test_evren_client_rejects_unfinished_answer(
         ),
     )
 
-    with pytest.raises(ModelClientError, match="normal şekilde tamamlanmadı"):
+    with pytest.raises(ModelClientError, match=message):
         evren_client.ask("Başkent?")
+
+
+def test_evren_client_preserves_length_limited_answer(monkeypatch, evren_client):
+    monkeypatch.setattr(
+        httpx,
+        "post",
+        lambda *args, **kwargs: httpx.Response(
+            200,
+            json=valid_response(content="B) Ankara ve devamı", finish_reason="length"),
+        ),
+    )
+
+    assert evren_client.ask("Başkent?") == {
+        "message": "B) Ankara ve devamı",
+        "finish_reason": "length",
+    }
+
+
+def test_evren_client_does_not_echo_unsafe_finish_reason(monkeypatch, evren_client):
+    unsafe_reason = "length\nEVREN_API_KEY=test-secret"
+    monkeypatch.setattr(
+        httpx,
+        "post",
+        lambda *args, **kwargs: httpx.Response(
+            200, json=valid_response(finish_reason=unsafe_reason)
+        ),
+    )
+
+    with pytest.raises(ModelClientError, match="tanınmayan finish_reason") as error:
+        evren_client.ask("Başkent?")
+
+    assert unsafe_reason not in str(error.value)
+    assert "test-secret" not in str(error.value)
 
 
 @pytest.mark.parametrize(

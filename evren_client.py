@@ -1,4 +1,5 @@
 import logging
+import re
 import time
 from typing import Any
 
@@ -18,6 +19,16 @@ MODEL_ALIASES = {
     "gemma-4-31b": "google/gemma-4-31b",
 }
 
+SAFE_FINISH_REASON = re.compile(r"[a-z][a-z0-9_-]{0,31}")
+
+
+def describe_finish_reason(value: object) -> str:
+    if value is None:
+        return "finish_reason bildirilmedi"
+    if isinstance(value, str) and SAFE_FINISH_REASON.fullmatch(value):
+        return f"finish_reason={value}"
+    return "tanınmayan finish_reason"
+
 
 class EvrenClient:
     def __init__(
@@ -33,9 +44,12 @@ class EvrenClient:
         self.api_key = api_key
         self.model_identifier = model_identifier.strip()
 
-    def ask(self, question: str) -> dict[str, Any]:
+    def ask(self, question: str, *, max_tokens: int | None = None) -> dict[str, Any]:
         if not question.strip():
             raise ModelClientError("Soru boş olamaz.")
+
+        if max_tokens is not None and (type(max_tokens) is not int or max_tokens <= 0):
+            raise ModelClientError("Çıktı token sınırı pozitif bir tamsayı olmalı.")
 
         started_at = time.perf_counter()
         logger.info("EVREN çağrısı başladı: model=%s", self.model_identifier)
@@ -51,9 +65,12 @@ class EvrenClient:
                     "model": self.model_identifier,
                     "messages": [{"role": "user", "content": question}],
                     **EVREN_GENERATION_SETTINGS,
+                    "max_tokens": EVREN_GENERATION_SETTINGS["max_tokens"]
+                    if max_tokens is None
+                    else max_tokens,
                     "stream": False,
                 },
-                timeout=60.0,
+                timeout=httpx.Timeout(60.0, read=180.0),
                 follow_redirects=False,
             )
         except httpx.TimeoutException:
@@ -99,15 +116,25 @@ class EvrenClient:
         if not content.strip():
             raise ModelClientError("EVREN boş cevap döndürdü.")
 
-        if choice.get("finish_reason") != "stop":
-            raise ModelClientError("EVREN cevabı normal şekilde tamamlanmadı.")
+        finish_reason = choice.get("finish_reason")
+        if finish_reason not in ("stop", "length"):
+            raise ModelClientError(
+                "EVREN cevabı normal şekilde tamamlanmadı: "
+                f"{describe_finish_reason(finish_reason)}."
+            )
+        if finish_reason == "length":
+            logger.warning(
+                "EVREN cevabı token sınırında kesildi; ham cevap kaydedilecek: "
+                "model=%s",
+                data["model"],
+            )
 
         logger.info(
             "EVREN çağrısı başarılı: model=%s sure_s=%.3f",
             data["model"],
             time.perf_counter() - started_at,
         )
-        result = {"message": content}
+        result = {"message": content, "finish_reason": finish_reason}
         if isinstance(data.get("usage"), dict):
             result["usage"] = data["usage"]
         return result

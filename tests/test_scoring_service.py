@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from models import Answer, Question, Score
+from models import Answer, Question, Run, Score
 from scoring_service import score_saved_answer
 
 
@@ -129,4 +129,34 @@ def test_morphology_scoring_uses_available_labels(
         assert {item.metric_name: item.value for item in scores} == {
             "accuracy": float(score),
             "format_valid": float(valid),
+        }
+
+
+def test_leading_choice_scoring_separates_accuracy_and_strict_format(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+    with session_factory.begin() as db:
+        run = db.get(Run, run_id)
+        run.settings = {"parser_rule": "leading-choice-v2"}
+        question = db.get(Question, question_id)
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+        answer = Answer(
+            run_id=run_id,
+            question_id=question_id,
+            response_text="B) Ankara",
+        )
+        db.add(answer)
+        db.flush()
+        answer_id = answer.id
+
+    with session_factory.begin() as db:
+        assert score_saved_answer(db, answer_id) == (1, True)
+        scores = db.scalars(select(Score).where(Score.answer_id == answer_id)).all()
+        assert {item.metric_name: item.value for item in scores} == {
+            "accuracy": 1.0,
+            "format_valid": 0.0,
+            "selection_extractable": 1.0,
         }

@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Sequence
+from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -18,9 +19,14 @@ from evaluation_report import (
     get_run_resource_usage,
     summarize_run,
 )
+from final_report import build_final_report
 from logging_config import configure_logging
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
-from run_validation import get_default_run_settings, validate_run_configuration
+from run_validation import (
+    bind_run_snapshot,
+    get_default_run_settings,
+    validate_run_configuration,
+)
 
 Name = Annotated[
     str,
@@ -151,6 +157,8 @@ class RunResponse(BaseModel):
     benchmark_id: int
     status: str
     generation_method: str
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
 
 
 class RunProgressResponse(RunResponse):
@@ -166,12 +174,15 @@ class RunResultsResponse(BaseModel):
     invalid: int
     accuracy: float
     invalid_rate: float
+    strict_format_valid: int
+    strict_format_valid_rate: float
     confidence_interval: tuple[float, float] | None
     confidence_interval_note: str | None = None
 
 
 class ComparedRunResponse(RunResultsResponse):
     model_id: int
+    model_settings: dict[str, str | int | float | bool] = Field(default_factory=dict)
 
 
 class RunResourceResponse(BaseModel):
@@ -179,6 +190,9 @@ class RunResourceResponse(BaseModel):
     recorded_answers: int
     latency_measured_answers: int
     token_reported_answers: int
+    finish_reason_recorded_answers: int
+    truncated_answers: int
+    truncated_rate: float
     run_duration_seconds: float | None
     mean_latency_seconds: float | None
     prompt_tokens: int | None
@@ -189,7 +203,13 @@ class RunResourceResponse(BaseModel):
 class RunComparisonResponse(BaseModel):
     first: ComparedRunResponse
     second: ComparedRunResponse
-    settings: dict[str, str | int]
+    settings: dict[str, str | int | float | bool]
+    comparison_notes: list[str] = Field(default_factory=list)
+    accuracy_difference: float
+    difference_confidence_interval: tuple[float, float]
+    paired_group_count: int
+    difference_direction: Literal["second_minus_first"]
+    difference_method: Literal["paired-grouped-bootstrap-v1"]
 
 
 app = FastAPI(title="Terazi API")
@@ -211,6 +231,13 @@ def show_panel():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+@app.get("/final-report")
+def get_final_report(
+    db: Annotated[Session, Depends(get_db)],
+):
+    return build_final_report(db, BASE_DIR)
 
 
 @app.get("/models", response_model=list[ModelResponse])
@@ -461,6 +488,7 @@ def create_run(
             settings["generation_method"] = request.generation_method
             run.settings = settings
             validate_run_configuration(db, run)
+            bind_run_snapshot(db, run)
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
 

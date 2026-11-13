@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
 import evaluation_runner
+from benchmark_snapshot import snapshot_questions
 from evaluation_runner import evaluate_question, evaluate_run
 from model_client import ModelClientError
 from models import Answer, Question, QuestionExecution, Run, Score
@@ -184,6 +185,7 @@ def test_evaluate_run_completes_all_questions(
             assert {score.metric_name: score.value for score in scores} == {
                 "accuracy": 1.0,
                 "format_valid": 1.0,
+                "selection_extractable": 1.0,
             }
 
 
@@ -248,6 +250,7 @@ def test_failed_run_reuses_saved_answer(
         assert {score.metric_name: score.value for score in scores} == {
             "accuracy": 1.0,
             "format_valid": 1.0,
+            "selection_extractable": 1.0,
         }
 
 
@@ -469,18 +472,14 @@ def test_invalid_expected_answer_marks_run_failed(
 def test_run_records_method_and_times(session_factory, question_ids):
     _, _, run_id, question_id = question_ids
 
-    expected_settings = {
-        "prompt_version": "reading-v1",
-        "parser_rule": "single-letter-v1",
-        "bootstrap_repetitions": 2000,
-        "bootstrap_seed": 42,
-    }
+    expected_settings = dict(DEFAULT_RUN_SETTINGS)
 
     with session_factory.begin() as db:
         question = db.get(Question, question_id)
         question.passage = "Ankara, Türkiye'nin başkentidir."
         question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
         question.expected_answer = "B"
+        expected_settings.update(snapshot_questions([question]))
 
     class FakeClient:
         assistant_id = 16
@@ -562,6 +561,7 @@ def test_evaluate_morphology_run(session_factory, question_ids):
         question.passage = None
         question.source_id = "turkmorfbench:3.8.0:cekirdek:test-proper-noun"
         question.source_data = record
+        expected_settings = MORPHOLOGY_RUN_SETTINGS | snapshot_questions([question])
 
     class FakeClient:
         assistant_id = 16
@@ -584,7 +584,7 @@ def test_evaluate_morphology_run(session_factory, question_ids):
         answer = db.get(Answer, answer_ids[0])
 
         assert run.status == "completed"
-        assert run.settings == MORPHOLOGY_RUN_SETTINGS
+        assert run.settings == expected_settings
         assert answer.response_text == "B"
 
         scores = db.scalars(select(Score).where(Score.answer_id == answer.id)).all()
@@ -592,4 +592,5 @@ def test_evaluate_morphology_run(session_factory, question_ids):
         assert {item.metric_name: item.value for item in scores} == {
             "accuracy": 1.0,
             "format_valid": 1.0,
+            "selection_extractable": 1.0,
         }

@@ -69,6 +69,7 @@ def test_evren_run_saves_answer_scores_and_settings(
         assert {score.metric_name: score.value for score in scores} == {
             "accuracy": 1.0,
             "format_valid": 1.0,
+            "selection_extractable": 1.0,
         }
         execution = db.scalar(
             select(QuestionExecution).where(QuestionExecution.run_id == run_id)
@@ -156,7 +157,9 @@ def test_evren_run_marks_failed_and_uncertain_on_call_error(
 
     assert len(calls) == 1
     with session_factory() as db:
-        assert db.get(Run, run_id).status == "failed"
+        run = db.get(Run, run_id)
+        assert run.status == "failed"
+        assert run.error_message == "Zaman aşımı."
         assert db.scalar(select(Answer.id).where(Answer.run_id == run_id)) is None
         execution = db.scalar(
             select(QuestionExecution).where(QuestionExecution.run_id == run_id)
@@ -209,7 +212,13 @@ def test_answer_saves_usage_and_request_latency(
     clock = iter([100.0, 102.5])
     monkeypatch.setattr(evaluation_service.time, "perf_counter", lambda: next(clock))
     monkeypatch.setattr(
-        evren_client, "ask", lambda prompt: {"message": "B", "usage": usage}
+        evren_client,
+        "ask",
+        lambda prompt: {
+            "message": "B",
+            "usage": usage,
+            "finish_reason": "length",
+        },
     )
 
     answer_id = ask_and_save_answer(session_factory, evren_client, run_id, question_id)
@@ -218,3 +227,4 @@ def test_answer_saves_usage_and_request_latency(
         answer = db.get(Answer, answer_id)
         assert answer.latency_seconds == 2.5
         assert answer.usage == usage
+        assert answer.finish_reason == "length"

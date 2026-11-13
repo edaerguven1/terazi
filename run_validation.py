@@ -1,29 +1,70 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from benchmark_snapshot import SNAPSHOT_FIELDS, snapshot_questions
 from evren_client import EVREN_GENERATION_SETTINGS
 from local_model_client import LOCAL_GENERATION_SETTINGS
-from models import Model, Question, Run
+from models import Answer, Model, Question, Run
 from question_prompts import build_question_prompt
+
+RESPONSE_COMPLETION_RULE = "accept-nonempty-length-v1"
 
 DEFAULT_RUN_SETTINGS = {
     "prompt_version": "reading-v1",
-    "parser_rule": "single-letter-v1",
+    "parser_rule": "leading-choice-v2",
+    "response_completion_rule": RESPONSE_COMPLETION_RULE,
     "bootstrap_repetitions": 2000,
     "bootstrap_seed": 42,
 }
 
 MORPHOLOGY_RUN_SETTINGS = {
     "prompt_version": "morphology-choice-v1",
-    "parser_rule": "single-letter-v1",
+    "parser_rule": "leading-choice-v2",
+    "response_completion_rule": RESPONSE_COMPLETION_RULE,
     "bootstrap_repetitions": 2000,
     "bootstrap_seed": 42,
     "bootstrap_grouping": "stem",
 }
 
+MORPHOLOGY_MAX_TOKENS = 256
+SUPPORTED_PARSER_RULES = frozenset({"single-letter-v1", "leading-choice-v2"})
+
 
 class RunConfigurationError(ValueError):
     """Koşunun çalıştırma bilgileri geçersiz."""
+
+
+def bind_run_snapshot(db: Session, run: Run) -> None:
+    questions = db.scalars(
+        select(Question)
+        .where(Question.benchmark_id == run.benchmark_id)
+        .order_by(Question.id)
+    ).all()
+    try:
+        snapshot = snapshot_questions(questions)
+    except ValueError as exc:
+        raise RunConfigurationError(str(exc)) from exc
+
+    settings = dict(run.settings or {})
+    if any(name in settings for name in SNAPSHOT_FIELDS):
+        for name, value in snapshot.items():
+            if settings.get(name) != value:
+                raise RunConfigurationError(
+                    f"Koşunun veri veya istem özeti değişmiş: {name}."
+                )
+        return
+
+    has_answer = (
+        run.id is not None
+        and db.scalar(select(Answer.id).where(Answer.run_id == run.id).limit(1))
+        is not None
+    )
+    if run.started_at is not None or has_answer:
+        raise RunConfigurationError(
+            "Başlamış koşunun kaynak ve istem hash bilgileri eksik."
+        )
+
+    run.settings = settings | snapshot
 
 
 def get_default_run_settings(
@@ -57,6 +98,13 @@ def get_default_run_settings(
     elif model is not None and model.provider == "evren":
         settings.update(EVREN_GENERATION_SETTINGS)
         settings.update(provider="evren", model_identifier=model.model_identifier)
+
+    if (
+        question_types == {"morphology"}
+        and model is not None
+        and model.provider in ("llama_cpp", "evren")
+    ):
+        settings["max_tokens"] = MORPHOLOGY_MAX_TOKENS
 
     return settings
 
@@ -152,6 +200,12 @@ def validate_run_configuration(
     expected_settings = get_default_run_settings(db, run)
 
     if run.settings is not None:
+        parser_rule = run.settings.get("parser_rule")
+        if parser_rule not in SUPPORTED_PARSER_RULES:
+            raise RunConfigurationError("Desteklenmeyen yöntem ayarı: parser_rule.")
+        # Eski koşular kendi kayıtlı ayrıştırıcısıyla güvenle devam eder;
+        # yeni koşular leading-choice-v2 varsayılanını alır.
+        expected_settings["parser_rule"] = parser_rule
         for name, value in expected_settings.items():
             if name in ("bootstrap_repetitions", "bootstrap_seed"):
                 continue
@@ -186,5 +240,15 @@ def validate_run_configuration(
 
         if question.expected_answer not in tuple(labels):
             raise RunConfigurationError("Koşudaki sorunun doğru seçeneği geçersiz.")
+
+    if run.settings is not None and any(
+        name in run.settings for name in SNAPSHOT_FIELDS
+    ):
+        snapshot = snapshot_questions(questions)
+        for name, value in snapshot.items():
+            if run.settings.get(name) != value:
+                raise RunConfigurationError(
+                    f"Koşunun veri veya istem özeti değişmiş: {name}."
+                )
 
     return [question.id for question in questions]
