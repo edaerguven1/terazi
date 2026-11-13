@@ -66,19 +66,102 @@ Mevcut Docker Compose yapılandırması EVREN worker'ını otomatik başlatmaz.
 ## Üretim ve kimlik kontrolü
 
 - İstek: `/v1/chat/completions`, `temperature=0`, `thinking=false`,
-  `max_tokens=128`, `stream=false`.
+  `stream=false`. Okuma koşularında `max_tokens=128`, yeni morfoloji
+  koşularında `max_tokens=256` kullanılır; istemciye koşuda kayıtlı
+  bütçe aktarılır. Doğrudan `ask` çağrısının varsayılanı 128'dir.
 - Bu üretim ayarları, sağlayıcı ve istenen model kimliği `Run.settings`
   içinde tutulur. Anahtar saklanmaz.
 - `auto` yönlendirmesi reddedilir; aynı koşuda farklı modellere yönlendirme
   değerlendirme modeli gibi sunulmaz.
 - Doğrulanmış eşleme: `gemma-4-31b` isteği, `google/gemma-4-31b` yanıtıdır.
   İstemci bu iki kimliği kabul eder. Farklı model kimliği hata verir.
-- Ham metin korunur. `finish_reason` yalnızca `stop` ise cevap kabul edilir;
-  boş, eksik veya kesilmiş cevaplar hata verir. Dört soruluk bağlantı denemesi,
-  128 token sınırının tüm set için yeterli olduğunu kanıtlamaz.
+- Ham metin korunur. `finish_reason=stop` normal tamamlanmadır. Boş olmayan
+  `finish_reason=length` yanıtı `final-choice-v3` ile ham hâliyle kaydedilir,
+  aynı seçim ayrıştırıcısıyla puanlanır ve kesilme metriğine eklenir. Boş,
+  eksik, içerik filtresine takılmış veya tanınmayan bitişler hata verir.
+  Dört soruluk bağlantı denemesi, 128 token sınırının tüm set için yeterli
+  olduğunu kanıtlamaz.
 - HTTP 429, `RateLimitError` ile ve varsa `Retry-After` bilgisiyle bildirilir.
   Model çağrıları otomatik tekrarlanmaz. İstek sonrası hata durumunda mevcut
   sahiplenme mekanizması kaydı `uncertain` yapmaya çalışır.
+- Normal bitmeyen yanıtlarda güvenli biçimli `finish_reason` değeri hata
+  mesajına ve koşunun `error_message` alanına kaydedilir. Satır sonu veya
+  beklenmeyen karakter içeren sağlayıcı değerleri aynen günlüğe yazılmaz.
+  Bu değişiklik, daha önce kaydedilmemiş bir bitiş nedenini geriye dönük
+  olarak geri getiremez.
+- EVREN istemcisinin yanıt verisi bekleme sınırı (`read`) 180 saniyedir;
+  bağlantı, gönderim ve havuz bekleme sınırları 60 saniye olarak kalır.
+  Bu, isteğin toplam süresine konulmuş kesin bir üst sınır değildir.
+  Bekleme sınırını artırmak, önceden belirsiz kalmış bir isteği çözmez
+  veya otomatik tekrar göndermeye izin vermez.
+
+2026-11-06 tarihinde Koşu 12'nin ilk cevabı yaklaşık 52 saniyede
+kaydedildi; ikinci çağrı eski 60 saniyelik okuma sınırında zaman aşımına
+uğradı. Koşu `failed`, ikinci işlem `uncertain` olarak kaldı. İlk cevap
+korundu. Bu olay üzerine yanıt bekleme sınırı 180 saniyeye çıkarıldı;
+değişiklik sırasında model çağrısı veya belirsiz kayıt silme yapılmadı.
+
+Kullanıcı inceleme sonrasında yalnızca işlem 90'ın yeniden gönderimini
+onayladı. Bakım betiği işlem öncesi yedek aldı; Koşu 12 yeniden kuyruğa
+alındı. İlk kayıtlı cevap tekrar sorulmadı. Yeniden gönderilen ikinci
+soru 4,25 saniyede cevaplandı ve kaydedildi.
+
+Aynı koşunun devamında 31 cevap kaydedildikten sonra 32. sorunun
+isteği 180 saniyelik okuma sınırında zaman aşımına uğradı. Koşu yine
+`failed`; işlem 121 (`question_id=3734`) `uncertain` kaldı. Bu işlem
+silinmedi veya tekrar gönderilmedi. Kısmi kayıtlar
+`results/run_12_partial.json` dosyasına aktarıldı; bunlar 100 soruluk
+tamamlanmış ölçümün sonucu değildir.
+
+Kayıtlı 31 başarılı çağrının ortalama gecikmesi 41,03 saniye,
+ortancası 19,01 saniye, en uzunu 133,69 saniyedir. Bu sayılar başarısız
+60/180 saniyelik çağrıları ve iki çalıştırma arasındaki kullanıcı
+beklemesini içermez. Başarılı cevapların bildirilen toplam kullanımı
+7891 tokendır; başarısız/belirsiz çağrıların tüketimi bu toplama dahil
+değildir. İstemci gecikmesi ağ ve sağlayıcı beklemesini birlikte
+içerdiğinden yalnızca modelin üretim hızı olarak yorumlanamaz.
+
+Olaydan sonraki 2026-11-06 13:16 durum incelemesinde
+[EVREN sistem durumu](https://evren.ssyz.org.tr/llm/status) genel
+sağlığı iyi, kuyruk/beklemeyi uzun ve `gemma-4-31b` yükünü yoğun
+olarak gösterdi. Bu gözlem uzun HTTP beklemeleriyle uyumludur;
+geçmiş tekil çağrının gecikmesini ağ/kuyruk/üretim olarak kesin
+ayıran bir ölçüm değildir. Ekrandaki yaklaşık 16 token/s değeri,
+ilk token sonrasındaki filo istatistiğidir; Terazi'nin uçtan uca
+gecikmesiyle aynı ölçü değildir.
+
+Resmî [OpenAPI tanımı](https://evren-llmapi.ssyz.org.tr/openapi.json)
+`GET /v1/requests/{request_id}` için istek UUID'si gerektirir ve
+yalnızca durum/ücretlendirme metaverisi döndürdüğünü, cevap gövdesini
+tekrar sunmadığını belirtir. Zaman aşımına uğrayan çağrının sağlayıcı
+UUID'si mevcut kayıtlarda bulunmadığından bu uçla sorgulama yapılamadı.
+Toplu kullanım sayacı tekil isteğin başarı durumunun kanıtı sayılmadı.
+İşlem 121 serbest bırakılmadı; otomatik tekrar yapılmadı.
+
+### Tamamlanmış Belebele ölçümü: Koşu 18
+
+12 Kasım 2026 tarihinde temiz Koşu 16 ve 17 aynı 46. soruda durdu. Koşu
+17'nin güvenli hata kaydı nedeninin `finish_reason=length` olduğunu doğruladı.
+İki başarısız koşunun 45 cevabı ve belirsiz işlemleri değiştirilmedi.
+
+Doğru cevap veya kesilmiş metnin içeriği kullanılmadan `final-choice-v3`
+protokolü sabitlendi. Boş olmayan `length` yanıtı ham metni ve bitiş nedeniyle
+saklanır, diğer cevaplarla aynı `leading-choice-v2` kuralıyla puanlanır ve
+kesilme oranında ayrıca gösterilir. Temiz Koşu 18 bu kuralla tamamlandı:
+
+- 100/100 cevap ve 100 tamamlanmış işleme kaydı.
+- 93 doğru, 5 yanlış, 2 seçimi çıkarılamayan cevap; doğruluk %93.
+- %95 metin gruplu bootstrap aralığı %87-%98.
+- Katı tek-harf uyumu %98.
+- Bir `length` cevabı (%1); açık başlangıç seçimi bulunmadığı için sıfır puan.
+- Süre yaklaşık 67,98 saniye; cevap başına ortalama yaklaşık 0,66 saniye.
+- 25.076 giriş, 347 çıkış ve toplam 25.423 bildirilen token.
+
+Ham sonuçlar `results/run_18.csv`, yöntem ve kaynak özeti
+`results/run_18_summary.json` dosyasındadır. Koşu 18'in ayarlarında
+`response_completion_rule=accept-nonempty-length-v1` kayıtlıdır. Eski Koşu
+13 bu alanı taşımadığından sıkı final karşılaştırması için yerel modelin aynı
+v3 protokolüyle temiz bir koşusu gerekir.
 
 2026-11-05 bağlantı kontrolünde model kartı hassasiyet bilgisi bildirmedi.
 FP16/FP8 veya ağırlık revision'ı doğrulanmış gibi gösterilmez. Uzak sağlayıcının
@@ -86,7 +169,8 @@ ağırlıklarını değiştirmediği garanti edilemez.
 
 ## Süre ve token kaydı
 
-`answers` tablosuna nullable `latency_seconds` ve `usage` alanları eklenmiştir.
+`answers` tablosunda nullable `latency_seconds`, `usage` ve `finish_reason`
+alanları bulunur.
 Migration:
 `9d62a1b7c430_cevap_sure_ve_token_bilgileri.py`.
 
@@ -117,8 +201,9 @@ Migration:
 sunulmaz. `credits_remaining_cr` bakiye bilgisidir, tek çağrının maliyeti değildir.
 Token sayısı da farklı modeller arasında doğrudan parasal maliyet değildir.
 
-Süre ve token alanları henüz CSV dışa aktarımına veya model karşılaştırma
-tablosuna eklenmemiştir; cevap kayıtları ve kaynak bilgileri ucundan okunabilir.
+CSV dışa aktarımı cevap metni ve puanlara ek olarak `finish_reason`, süre ve
+token alanlarını içerir. Bu alanlar henüz model karşılaştırma tablosuna
+eklenmemiştir; cevap kayıtları ve kaynak bilgileri ucundan da okunabilir.
 
 ## Bağlantı denemesi ve yorum sınırı
 

@@ -1,0 +1,53 @@
+{
+  "run_id": 21,
+  "model_id": 6,
+  "benchmark_id": 13,
+  "status": "completed",
+  "settings": {
+    "prompt_version": "morphology-choice-v1",
+    "parser_rule": "leading-choice-v2",
+    "response_completion_rule": "accept-nonempty-length-v1",
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 42,
+    "bootstrap_grouping": "stem",
+    "temperature": 0,
+    "thinking": false,
+    "max_tokens": 256,
+    "provider": "evren",
+    "model_identifier": "gemma-4-31b",
+    "generation_method": "free-text-v1",
+    "source_sha256": "dfcce5bfc84d53b45fddf573cdaec173c85421968a98ebaddf23791256b2113a",
+    "prompts_sha256": "bbb002b802c8841f3d25f59bdc3bac65acdfec90d1bcebec730088aa9edf5921",
+    "question_count": 100
+  },
+  "started_at": "2026-11-12T22:53:27.357610+00:00",
+  "finished_at": "2026-11-12T22:55:24.656072+00:00",
+  "results": {
+    "total": 100,
+    "correct": 87,
+    "invalid": 0,
+    "accuracy": 0.87,
+    "invalid_rate": 0.0,
+    "wrong": 13,
+    "strict_format_valid": 100,
+    "strict_format_valid_rate": 1.0,
+    "confidence_interval": [
+      0.8,
+      0.93
+    ]
+  },
+  "resources": {
+    "run_id": 21,
+    "recorded_answers": 100,
+    "latency_measured_answers": 100,
+    "token_reported_answers": 100,
+    "finish_reason_recorded_answers": 100,
+    "truncated_answers": 0,
+    "truncated_rate": 0.0,
+    "run_duration_seconds": 117.298462,
+    "mean_latency_seconds": 1.1101104619998658,
+    "prompt_tokens": 10826,
+    "completion_tokens": 200,
+    "total_tokens": 11026
+  }
+}
