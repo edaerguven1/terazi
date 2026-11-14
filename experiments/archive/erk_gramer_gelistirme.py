@@ -74,7 +74,7 @@ QUESTIONS = [
 
 
 def main() -> None:
-    project_root = Path(__file__).resolve().parents[1]
+    project_root = Path(__file__).resolve().parents[2]
     load_dotenv(project_root / ".env")
     base_url = os.environ["LOCAL_MODEL_BASE_URL"].rstrip("/")
     model_identifier = os.environ["LOCAL_MODEL_IDENTIFIER"]

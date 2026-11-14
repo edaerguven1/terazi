@@ -23,6 +23,9 @@ ruff ve Docker.
 
 ## Yerel kurulum
 
+Güncel araçlar ve tarihsel denemelerin ayrımı için
+[betik rehberine](experiments/README.md) bakın.
+
 Python 3.12 gereklidir.
 
 ```powershell
