@@ -10,6 +10,9 @@ yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 
 ## Planlanan özellikler
 
+Üç model × iki bütçeli set için ölçüm sonuçları:
+[Final sonuç raporu](docs/final-sonuc-raporu.md).
+
 - Model ve kıyaslama seti kaydı
 - Arka planda değerlendirme çalıştırma
 - Cevapların puanlanması ve sonuçların saklanması

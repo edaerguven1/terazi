@@ -4,6 +4,9 @@ Bu klasörün kökünde güncel ölçüm, doğrulama ve yeniden üretilebilirlik
 çıktıları tutulur. Geliştirme denemeleri, yarım koşular ve eski protokol
 çıktıları `archive/` altındadır.
 
+Altı final koşusunun birlikte yorumu, eşli farkları ve sınırlamaları:
+[Final sonuç raporu](../docs/final-sonuc-raporu.md).
+
 ## Güncel çıktılar
 
 - `run_13.csv`: tamamlanmış Belebele Koşu 13 ham cevapları.
