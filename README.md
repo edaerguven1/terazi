@@ -13,6 +13,9 @@ yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 Üç model × iki bütçeli set için ölçüm sonuçları:
 [Final sonuç raporu](docs/final-sonuc-raporu.md).
 
+Projeyi kuracak veya devralacak kişi için:
+[Kurulum, işletim ve devir rehberi](docs/devir-rehberi.md).
+
 - Model ve kıyaslama seti kaydı
 - Arka planda değerlendirme çalıştırma
 - Cevapların puanlanması ve sonuçların saklanması
