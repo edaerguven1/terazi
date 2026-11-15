@@ -13,6 +13,13 @@ from model_client import AigencyClient
 from run_validation import RunConfigurationError
 
 
+def required_env(name: str) -> str:
+    value = os.environ.get(name, "").strip()
+    if not value or value == "CHANGE_ME":
+        raise ValueError(f"Worker için {name} tanımlanmalı.")
+    return value
+
+
 def main(
     watch: bool = False,
     provider: str = "aigency",
@@ -25,27 +32,27 @@ def main(
             project_root / "config" / "yerel_erk.json",
             project_root=project_root,
         )
-        model_identifier = os.environ["LOCAL_MODEL_IDENTIFIER"]
+        model_identifier = required_env("LOCAL_MODEL_IDENTIFIER")
 
         if runtime_settings["model_identifier"] != model_identifier:
             raise ValueError("Yerel model kimliği yapılandırmayla eşleşmiyor.")
 
         client = LocalModelClient(
-            base_url=os.environ["LOCAL_MODEL_BASE_URL"],
+            base_url=required_env("LOCAL_MODEL_BASE_URL"),
             model_identifier=model_identifier,
             runtime_settings=runtime_settings,
         )
     elif provider == "evren":
         client = EvrenClient(
-            base_url=os.environ["EVREN_BASE_URL"],
-            api_key=os.environ["EVREN_API_KEY"],
-            model_identifier=os.environ["EVREN_MODEL_IDENTIFIER"],
+            base_url=required_env("EVREN_BASE_URL"),
+            api_key=required_env("EVREN_API_KEY"),
+            model_identifier=required_env("EVREN_MODEL_IDENTIFIER"),
         )
     elif provider == "aigency":
         client = AigencyClient(
-            base_url=os.environ["AIGENCY_BASE_URL"],
-            token=os.environ["AIGENCY_API_TOKEN"],
-            assistant_id=int(os.environ["AIGENCY_ASSISTANT_ID"]),
+            base_url=required_env("AIGENCY_BASE_URL"),
+            token=required_env("AIGENCY_API_TOKEN"),
+            assistant_id=int(required_env("AIGENCY_ASSISTANT_ID")),
         )
     else:
         raise ValueError("Desteklenmeyen model sağlayıcısı.")

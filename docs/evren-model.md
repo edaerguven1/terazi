@@ -61,7 +61,10 @@ aynı uygulama veritabanına bağlanmalıdır. Kod değiştiğinde `--reload` ol
 
 Worker, hem `provider="evren"` hem `model_identifier` eşleşmesini kontrol eder.
 Yerel veya AIGENCY koşuları alınmaz. API anahtarı worker ortamından okunur.
-Mevcut Docker Compose yapılandırması EVREN worker'ını otomatik başlatmaz.
+Docker'da `docker compose --profile evren up -d --build` EVREN worker'ını
+`worker-evren` servisi olarak başlatır. `.env` içindeki `EVREN_*` ayarları
+konteynere iletilir; AIGENCY anahtarı gerekmez. Profilsiz başlatma yalnızca
+ortak API/veritabanı hizmetlerini açar.
 
 ## Üretim ve kimlik kontrolü
 

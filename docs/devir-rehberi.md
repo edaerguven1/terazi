@@ -1,6 +1,6 @@
 # Terazi — kurulum, işletim ve devir rehberi
 
-Son güncelleme: 15 Kasım 2026.
+Son güncelleme: 16 Kasım 2026.
 
 Terazi; kayıtlı bir modeli ve soru setini seçerek koşu oluşturur,
 kuyrukta çalıştırır, ham cevapları ve yöntem bilgilerini saklar,
@@ -192,28 +192,43 @@ Gerekirse `--mark-failed`; yalnızca yeniden gönderim kararı açıkça verildi
 
 ## Docker yolu ve kalıcılık
 
-`.env` içindeki Docker ve AIGENCY ayarlarıyla:
+`.env` içinde Docker parolasıyla önce ortak hizmetler başlatılır:
 
 ```powershell
 docker compose up -d --build
 docker compose ps
-docker compose logs --tail 50 api worker
+docker compose logs --tail 50 api
 ```
 
-Compose; PostgreSQL, migration, API ve AIGENCY worker'ını başlatır.
-Worker kuyruk bulursa kredi harcayabilir. Panel `http://127.0.0.1:8001/`
+Compose; PostgreSQL, migration ve API'yi başlatır. Worker için aşağıdaki
+profillerden biri seçilir; yalnız o sağlayıcının erişim ayarları gerekir:
+
+```powershell
+docker compose --profile aigency up -d --build
+docker compose --profile evren up -d --build
+docker compose --profile local up -d --build
+```
+
+Servis adları sırasıyla `worker`, `worker-evren` ve `worker-local` olur.
+Birden fazla profil birlikte seçilebilir. Önceden başlatılmış worker başka
+profil seçilince kapanmaz; `docker compose stop worker worker-evren worker-local`
+ile durdurulabilir. Eksik veya örnek anahtar değeriyle worker koşu sahiplenmez.
+Worker kuyruk bulursa kullanım hakkı tüketebilir. Panel `http://127.0.0.1:8001/`
 adresindedir. Veritabanı `terazi_docker`, volume `postgres_data` olur;
 yerel `terazi` verileri kendiliğinden aktarılmaz. Final ölçümleri bu boş
 veritabanında kendiliğinden görünmez. `migrate` işini bitirince kapanır.
 
 ```powershell
-docker compose down
+docker compose --profile "*" down
 ```
 
 Bu durdurma volume'ü korur. `down -v` verileri de kaldıracağından normal
-durdurma için kullanılmaz. Mevcut Compose EVREN/yerel worker ayarlarını
-iletmez; yalnızca sağlayıcı adını değiştirerek bunların hazır olduğu varsayılmaz.
-Yerel modelin `127.0.0.1` adresi konteyner içinden Windows sunucusunu göstermez.
+durdurma için kullanılmaz. Yerel modelin `127.0.0.1` adresi konteyner içinden
+Windows sunucusunu göstermez. `worker-local`, varsayılan olarak
+`http://host.docker.internal:8081` kullanır; `.env` içindeki
+`DOCKER_LOCAL_MODEL_BASE_URL` ile değiştirilebilir. GGUF ve llama-server
+Windows'ta ayrıca hazırlanır/başlatılır; kimlik ve şablon profili eşleşmelidir.
+Sağlık kontrolü ve Linux ağ arayüzü notları [README'dedir](../README.md#docker-ile-çalıştırma).
 
 Gerçek PostgreSQL verileri Git'te değildir. Devirde mevcut sonuçların DB'den
 görüntülenmesi isteniyorsa yetkili kişiye ayrı, güvenli DB yedeği gerekir.

@@ -271,9 +271,9 @@ Docker Desktop’ın Linux motoru çalışıyor olmalıdır.
 Aşağıdaki ayarları doldurun:
 
 - `DOCKER_DB_PASSWORD`
-- `AIGENCY_BASE_URL`
-- `AIGENCY_API_TOKEN`
-- `AIGENCY_ASSISTANT_ID`
+- Seçilecek sağlayıcının bağlantı bilgileri: AIGENCY için `AIGENCY_*`,
+  EVREN için `EVREN_*`, yerel model için `LOCAL_MODEL_IDENTIFIER` ve
+  `config/yerel_erk.json`.
 
 Gerçek parolaları ve API anahtarını Git’e eklemeyin.
 
@@ -287,7 +287,7 @@ Başlatma sırası:
 
 1. PostgreSQL bağlantı kabul etmeye hazır olur.
 2. `migrate`, Alembic migration’larını uygular ve başarıyla kapanır.
-3. API ve worker başlar.
+3. API başlar. Worker'lar aşağıdaki profillerle ayrıca seçilir.
 
 Adresler:
 
@@ -295,14 +295,53 @@ Adresler:
 - API dokümantasyonu: http://127.0.0.1:8001/docs
 - Sağlık kontrolü: http://127.0.0.1:8001/health
 
-Worker kuyruğu izler. Kuyrukta uygun bir koşu bulunduğunda
-model çağrıları yapabilir ve AIGENCY kredisi kullanabilir.
+Bu komut model worker'ı başlatmaz. İstenen sağlayıcı için şu üç
+alternatiften biri kullanılır:
+
+```powershell
+docker compose --profile aigency up -d --build
+docker compose --profile evren up -d --build
+docker compose --profile local up -d --build
+```
+
+| Profil | Worker servisi | Bağlantı |
+| --- | --- | --- |
+| `aigency` | `worker` | `AIGENCY_BASE_URL`, `AIGENCY_API_TOKEN`, `AIGENCY_ASSISTANT_ID` |
+| `evren` | `worker-evren` | `EVREN_BASE_URL`, `EVREN_API_KEY`, `EVREN_MODEL_IDENTIFIER` |
+| `local` | `worker-local` | `DOCKER_LOCAL_MODEL_BASE_URL`, `LOCAL_MODEL_IDENTIFIER`, yerel JSON profili |
+
+Yalnızca seçilen sağlayıcının anahtarı gerekir. Eksik, boş veya
+`CHANGE_ME` anahtarla worker koşu almadan durur. Birden fazla sağlayıcı
+için profiller aynı komutta tekrarlanabilir; örneğin `--profile aigency
+--profile evren`. Başlatılmış başka bir worker, yeni profil seçildiğinde
+kendiliğinden durmaz; gerekirse `docker compose stop worker worker-evren
+worker-local` kullanılır. Kuyrukta uygun koşu varsa worker gerçek model
+çağrısı yapar ve sağlayıcının kullanım hakkını tüketebilir.
+
+Yerel profil llama.cpp veya GGUF indirmez/başlatmaz. Windows'ta yerel
+model sunucusu ayrıca çalışmalıdır. Konteyner adresi varsayılan olarak
+`http://host.docker.internal:8081`'dir; Windows Python istemcisi ise
+`LOCAL_MODEL_BASE_URL=http://127.0.0.1:8081` kullanabilir. Docker adresini
+değiştirmek için `.env` içinde `DOCKER_LOCAL_MODEL_BASE_URL` ayarlanır.
+Model alias'ı ve `config/yerel_erk.json` kimliği eşleşmelidir.
+
+Sunucu erişimini model üretmeden kontrol etmek için:
+
+```powershell
+docker compose run --rm --no-deps --entrypoint python worker-local -c "import os, urllib.request; r = urllib.request.urlopen(os.environ['LOCAL_MODEL_BASE_URL'].rstrip('/') + '/health', timeout=5); print(r.status)"
+```
+
+Bağlantı reddedilirse sunucunun açık ve portun doğru olduğunu kontrol edin.
+Docker Desktop dışındaki Linux kurulumlarında `host-gateway` eşlemesi
+vardır; sunucunun yalnız loopback yerine konteynerden erişilebilen bir
+arayüzde dinlemesi gerekebilir. `--host 0.0.0.0` kullanılırsa sunucunun
+diğer ağlardan erişimi güvenlik duvarıyla sınırlandırılmalıdır.
 
 ### Durum ve loglar
 
 ```powershell
 docker compose ps
-docker compose logs --tail 50 api worker
+docker compose logs --tail 50 api worker worker-evren worker-local
 ```
 
 Migration servisi işini tamamladığı için kapanır;
@@ -323,11 +362,22 @@ Yerel PostgreSQL kayıtları otomatik aktarılmaz.
 Veriler `postgres_data` adlı Docker volume’ünde saklanır.
 
 ```powershell
-docker compose down
+docker compose --profile "*" down
 ```
 
 Bu komut konteynerleri kaldırır, veri volume’ünü korur.
 `docker compose down -v` ise volume’ü ve içindeki verileri de kaldırır.
+
+### Bu değişiklikte doğrulananlar
+
+16 Kasım 2026: üç profilin birbirinden bağımsız ayarları ve Docker imajı
+doğrulandı. Üç istemci konteyner içinde başlatıldı; salt-okunur DB
+bağlantısı sınandı, kuyruk işleme devre dışı tutuldu. Konteynerden
+Windows loopback'ine erişim geçici bir HTTP sağlık sunucusuyla doğrulandı.
+Bu kontroller gerçek model üretimi veya ücretli uçtan uca koşu değildir;
+çalışan llama-server ve sağlayıcı erişimi kullanım ortamında ayrıca sınanır.
+Profil seçimi [Docker Compose profilleri](https://docs.docker.com/compose/how-tos/profiles/)
+mekanizmasını kullanır.
 
 ### Bağımlılıklar
 
