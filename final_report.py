@@ -5,13 +5,14 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from benchmark_snapshot import SNAPSHOT_FIELDS, content_hash, snapshot_questions
 from comparison_service import compare_runs
 from evaluation_report import (
     get_run_confidence_interval,
     get_run_resource_usage,
     summarize_run,
 )
-from models import Model, Run
+from models import Model, Question, Run
 
 FINAL_PROTOCOL = {
     "parser_rule": "leading-choice-v2",
@@ -22,13 +23,13 @@ FINAL_PROTOCOL = {
 FINAL_BENCHMARKS = (
     {
         "key": "belebele",
-        "benchmark_id": 12,
+        "task_type": "reading",
         "title": "Belebele Türkçe",
         "subtitle": "Okuduğunu anlama · 100 soru",
     },
     {
         "key": "turkmorfbench",
-        "benchmark_id": 13,
+        "task_type": "morphology",
         "title": "TurkMorfBench",
         "subtitle": "Türkçe biçim bilgisi · 100 soru",
     },
@@ -65,29 +66,88 @@ def _is_final_model(model: Model) -> bool:
 
 def _latest_runs_by_provider(
     db: Session,
-    benchmark_id: int,
+    snapshot: dict,
 ) -> dict[str, tuple[Run, Model]]:
     rows = db.execute(
         select(Run, Model)
         .join(Model, Model.id == Run.model_id)
         .where(
-            Run.benchmark_id == benchmark_id,
             Run.status == "completed",
             Model.provider.in_(FINAL_PROVIDERS),
         )
         .order_by(Run.id.desc())
     ).all()
 
-    selected = {}
+    by_benchmark: dict[int, dict[str, tuple[Run, Model]]] = {}
     for run, model in rows:
+        selected = by_benchmark.setdefault(run.benchmark_id, {})
         if (
             model.provider not in selected
             and _is_final_model(model)
             and is_final_candidate(run)
+            and all(
+                run.settings.get(name) == snapshot[name] for name in SNAPSHOT_FIELDS
+            )
         ):
             selected[model.provider] = (run, model)
 
-    return selected
+    candidates = []
+    for benchmark_id, selected in by_benchmark.items():
+        if not selected:
+            continue
+        questions = db.scalars(
+            select(Question)
+            .where(Question.benchmark_id == benchmark_id)
+            .order_by(Question.id)
+        ).all()
+        try:
+            if snapshot_questions(questions) != snapshot:
+                continue
+        except (TypeError, ValueError):
+            continue
+        candidates.append(selected)
+
+    # Ayrı set kayıtlarının koşuları karıştırılmaz. En çok sağlayıcısı olan
+    # içerik eşleşmesi; eşitlikte en yeni uygun koşunun bulunduğu kayıt seçilir.
+    return max(
+        candidates,
+        key=lambda group: (len(group), max(run.id for run, _ in group.values())),
+        default={},
+    )
+
+
+def _load_final_snapshots(project_root: Path) -> dict[str, dict]:
+    path = project_root / "config" / "butceli-olcum-kapsami.json"
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        fields = {
+            key: value for key, value in manifest.items() if key != "manifest_sha256"
+        }
+        if manifest.get("manifest_sha256") != content_hash(fields):
+            return {}
+        snapshots = {}
+        for entry in manifest["benchmarks"]:
+            snapshot = entry["sample_snapshot"]
+            task_type = entry["task_type"]
+            if task_type in snapshots or set(snapshot) != set(SNAPSHOT_FIELDS):
+                return {}
+            if (
+                type(snapshot["question_count"]) is not int
+                or snapshot["question_count"] != 100
+            ):
+                return {}
+            for name in ("source_sha256", "prompts_sha256"):
+                value = snapshot[name]
+                if (
+                    not isinstance(value, str)
+                    or len(value) != 64
+                    or any(character not in "0123456789abcdef" for character in value)
+                ):
+                    return {}
+            snapshots[task_type] = snapshot
+        return snapshots if set(snapshots) == {"reading", "morphology"} else {}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
 
 
 def _run_report(db: Session, run: Run, model: Model) -> dict[str, object]:
@@ -161,9 +221,14 @@ def build_final_report(db: Session, project_root: Path) -> dict[str, object]:
     groups = []
     final_run_ids = []
     aigency_run_ids = []
+    snapshots = _load_final_snapshots(project_root)
 
     for benchmark in FINAL_BENCHMARKS:
-        selected = _latest_runs_by_provider(db, benchmark["benchmark_id"])
+        snapshot = snapshots.get(benchmark["task_type"])
+        selected = (
+            _latest_runs_by_provider(db, snapshot) if snapshot is not None else {}
+        )
+        benchmark_id = next((run.benchmark_id for run, _ in selected.values()), None)
         ordered = [
             selected[provider] for provider in FINAL_PROVIDERS if provider in selected
         ]
@@ -183,6 +248,7 @@ def build_final_report(db: Session, project_root: Path) -> dict[str, object]:
         groups.append(
             {
                 **benchmark,
+                "benchmark_id": benchmark_id,
                 "complete": set(selected) == set(FINAL_PROVIDERS)
                 and all(
                     report["total"] == FINAL_PROTOCOL["question_count"]
@@ -249,6 +315,11 @@ def build_final_report(db: Session, project_root: Path) -> dict[str, object]:
         "groups": groups,
         "credit": _credit_report(project_root, aigency_run_ids),
         "notes": [
+            *(
+                ["Final örneklem manifesti bulunamadı veya geçersiz; set seçilmedi."]
+                if not snapshots
+                else []
+            ),
             "Sonuçlar önceden sabitlenmiş 100 soruluk bütçeli altkümelere aittir.",
             "AIGENCY sıcaklık, çıktı token sınırı, token kullanımı ve bitiş nedeni bildirmez.",
             "Yerel Erk sonucu Q4_K_M nicemlemesi ve kayıtlı llama.cpp çalışma koşullarına aittir.",

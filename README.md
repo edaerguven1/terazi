@@ -13,6 +13,11 @@ yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 Üç model × iki bütçeli set için ölçüm sonuçları:
 [Final sonuç raporu](docs/final-sonuc-raporu.md).
 
+Final paneli, setleri sabit veritabanı numaraları yerine doğrulanmış
+örneklem manifestinin kaynak/istem hash'leriyle bulur. Numara veya isim
+değişikliği sonuç seçimini etkilemez; içerik değişmişse o set seçilmez.
+Manifest yoksa veya doğrulanamıyorsa final raporu tamamlanmış sayılmaz.
+
 Projeyi kuracak veya devralacak kişi için:
 [Kurulum, işletim ve devir rehberi](docs/devir-rehberi.md).
 

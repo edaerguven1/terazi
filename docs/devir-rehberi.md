@@ -280,15 +280,22 @@ kontrolü, mevcut DB'de geçen testlerden ayrı tutulmalıdır.
 - Final kapsamı bütçe/donanımla sınırlandı. Model alternatifleri ve Q4
   kabulü kullanıcı tarafından aktarıldı; 100+100 kapsamının teslim kabulü
   mentörle ayrıca netleştirilmelidir.
-- `final_report.py` set 12/13 ve üç belirli model kimliğine bağlıdır.
-  Örneklem manifestlerinin kaynak set numaraları da mevcut DB'ye aittir.
-  Yeni boş DB'ye yükleyip aynı numaraları beklemek doğru değildir. Kaynak
-  kimliği eşlemesi için kontrollü uyarlama gerekir; hash korumalarını
-  kaldırarak veya manifesti gelişigüzel düzenleyerek aşılmaz.
+- Final paneli set numarası veya adına bağlı değildir: doğrulanmış
+  `config/butceli-olcum-kapsami.json` dosyasındaki kaynak/istem hash'leri ve
+  soru sayısını koşu ayarlarıyla ve mevcut soruların içeriğiyle eşleştirir.
+  Aynı içerik birden çok set kaydındaysa en çok final sağlayıcısı bulunan
+  kayıt, eşitlikte en yeni uygun koşuya sahip kayıt seçilir; farklı set
+  kayıtlarının koşuları karıştırılmaz. Manifest eksik/geçersizse numara
+  tahmin edilmez ve rapor tamamlanmamış döner. Model hedefleri hâlâ
+  üç belirli sağlayıcı/model kimliğidir.
+- Örneklem yükleyicisinin manifestlerindeki kaynak set numaraları mevcut
+  DB'ye aittir. Panelin taşınabilir olması, boş DB'ye örneklem yükleme
+  adımının da otomatik taşınabilir olduğu anlamına gelmez. Bu yükleyici
+  için kontrollü kimlik eşlemesi hâlâ gerekir; hash korumaları kaldırılmaz.
 - `main.py` büyümüştür; ihtiyaç doğduğunda rotalar ayrılabilir. Devir için
   bütün motoru yeniden düzenlemek veya yeni katmanlar eklemek şart değildir.
 - Öncelik sırası: kapsam kabulü, temiz ortam kurulum/yedekten dönüş provası,
-  final set eşlemesini taşınabilir yapma, canlı sunum provası. Yeni panel
+  örneklem yükleyicisinin kaynak kimliği eşlemesini taşınabilir yapma, canlı sunum provası. Yeni panel
   görselleri, yeni modeller ve yeni ölçümler bunlardan sonra değerlendirilir.
 
 ## Canlı gösterim için en kısa sıra
