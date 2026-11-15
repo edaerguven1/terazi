@@ -17,6 +17,8 @@ Final paneli, setleri sabit veritabanı numaraları yerine doğrulanmış
 örneklem manifestinin kaynak/istem hash'leriyle bulur. Numara veya isim
 değişikliği sonuç seçimini etkilemez; içerik değişmişse o set seçilmez.
 Manifest yoksa veya doğrulanamıyorsa final raporu tamamlanmış sayılmaz.
+Örneklem hazırlama ve yükleme araçları da kaynakları içerikle bulur;
+başka kurulumda set numaralarının aynı olması gerekmez.
 
 Projeyi kuracak veya devralacak kişi için:
 [Kurulum, işletim ve devir rehberi](docs/devir-rehberi.md).
@@ -65,6 +67,28 @@ python -m alembic current
 ```
 
 Gerçek bağlantı bilgilerini içeren `.env` dosyası Git takibine alınmaz.
+
+### Soru setlerini yükleme
+
+Geliştirme bağımlılıkları (`requirements.txt`) kurulmuş ortamda:
+
+```powershell
+python -m experiments.belebele_yukle
+python -m experiments.turkmorfbench_cekirdek_yukle
+python -m experiments.butceli_olcum_yukle
+```
+
+İlk iki komut 900 soruluk Belebele ve 1.836 maddelik TurkMorfBench kaynağını,
+son komut sabitlenmiş 100+100 altkümeyi yükler. Hedef veritabanı `DB_*`
+ayarlarından belirlenir. Docker'ın ayrı veritabanına yüklemek için bağlantı
+bu veritabanına yönlendirilmelidir; yerel `terazi` verileri otomatik taşınmaz.
+Yükleme model çağırmaz. Aynı verilerle tekrar çalıştırmada kayıtlar atlanır;
+bütçeli yükleyici değiştirilmiş kaynağı/altkümeyi üzerine yazmadan reddeder.
+Model kayıtları ve yeni koşular ayrıca oluşturulur; geçmiş ölçüm cevapları
+bu komutlarla üretilmez.
+
+Boş veritabanında migration, kaynak/altküme yükleme ve yedekten dönüş
+provasının kapsamı: [doğrulama kaydı](results/kurulum-provasi.json).
 
 ## Çalıştırma
 

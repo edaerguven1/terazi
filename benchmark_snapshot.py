@@ -2,10 +2,38 @@ import hashlib
 import json
 from collections.abc import Sequence
 
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
 from models import Question
 from question_prompts import build_question_prompt
 
 SNAPSHOT_FIELDS = ("source_sha256", "prompts_sha256", "question_count")
+
+
+def find_source_questions(db: Session, scope: dict) -> list[Question]:
+    """Kaynağı yerel set numarası yerine sabit içerik özetiyle bulur."""
+    candidates = db.scalars(
+        select(Question.benchmark_id)
+        .where(Question.task_type == scope["task_type"])
+        .group_by(Question.benchmark_id)
+        .having(func.count() == scope["snapshot"]["question_count"])
+        .order_by(Question.benchmark_id)
+    ).all()
+    for benchmark_id in candidates:
+        questions = list(
+            db.scalars(
+                select(Question)
+                .where(Question.benchmark_id == benchmark_id)
+                .order_by(Question.id)
+            )
+        )
+        try:
+            if snapshot_questions(questions) == scope["snapshot"]:
+                return questions
+        except (TypeError, ValueError):
+            continue
+    raise ValueError("Kaynak set sabitlenen kapsamla eşleşmiyor veya yüklenmemiş.")
 
 
 def content_hash(value: object) -> str:

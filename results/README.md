@@ -9,6 +9,11 @@ Altı final koşusunun birlikte yorumu, eşli farkları ve sınırlamaları:
 
 ## Güncel çıktılar
 
+- `kurulum-provasi.json`: 16 Kasım boş DB kurulumu, 100+100 altkümenin
+  farklı set kimlikleriyle yüklenmesi, tekrar yüklemede kayıt çoğalmaması ve
+  ayrı DB'ye geri yükleme doğrulaması. Gerçek DB yedeği Git dışındaki
+  `maintenance_backups/` klasöründedir; JSON yalnızca kontrol kanıtıdır.
+
 - `run_13.csv`: tamamlanmış Belebele Koşu 13 ham cevapları.
 - `run_13_summary.json`: Koşu 13 çalışma özeti.
 - `run_13_choice_analysis_v2.json`: Koşu 13 güncel seçim analizi.

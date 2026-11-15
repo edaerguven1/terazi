@@ -188,3 +188,48 @@ def test_budget_import_does_not_overwrite_changed_subset(db_session, budget_mani
     with pytest.raises(ValueError, match="Mevcut altkümenin soruları"):
         import_budget_manifest(db_session, manifest, parent)
     assert question.expected_answer == "D"
+
+
+def test_budget_import_resolves_moved_sources_without_editing_manifests(
+    db_session, budget_manifests
+):
+    manifest, parent = budget_manifests
+    original_manifests = copy.deepcopy((manifest, parent))
+    for entry in parent["benchmarks"]:
+        old = db_session.get(Benchmark, entry["benchmark_id"])
+        replacement = Benchmark(name="Yeni kurulumdaki kaynak")
+        db_session.add(replacement)
+        db_session.flush()
+        questions = db_session.scalars(
+            select(Question).where(Question.benchmark_id == old.id)
+        ).all()
+        for question in questions:
+            question.benchmark_id = replacement.id
+        db_session.flush()
+        # Eski numaralı kayıt artık kaynak değil; yalnızca benzer isim taşıyor.
+        old.name = replacement.name
+    db_session.flush()
+
+    results = import_budget_manifest(db_session, manifest, parent)
+    assert [(added, skipped) for _, _, added, skipped in results] == [(2, 0), (2, 0)]
+    for (_, task_type, _, _), entry in zip(
+        results, manifest["benchmarks"], strict=True
+    ):
+        assert task_type == entry["task_type"]
+    assert (manifest, parent) == original_manifests
+
+
+def test_budget_import_missing_source_does_not_leave_partial_subset(
+    db_session, budget_manifests
+):
+    manifest, parent = budget_manifests
+    second_source = parent["benchmarks"][1]["benchmark_id"]
+    question = db_session.scalar(
+        select(Question).where(Question.benchmark_id == second_source)
+    )
+    question.expected_answer = "gecersiz"
+    db_session.flush()
+    before = db_session.scalar(select(func.count(Benchmark.id)))
+    with pytest.raises(ValueError, match="Kaynak set"):
+        import_budget_manifest(db_session, manifest, parent)
+    assert db_session.scalar(select(func.count(Benchmark.id))) == before

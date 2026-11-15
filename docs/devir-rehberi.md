@@ -10,8 +10,10 @@ bu teslimin kapsamında değildir.
 
 Üç model × iki 100 soruluk altkümenin altı koşusu tamamlanmıştır.
 Sonuç ve sınırlamalar [final raporundadır](final-sonuc-raporu.md).
-Bu rehber kod ve yapılandırmaya göre hazırlanmıştır; yeni bir bilgisayarda
-baştan kurulum provası henüz bu belge kapsamında yapılmamıştır.
+16 Kasım 2026'da mevcut Windows ortamında ayrı boş PostgreSQL veritabanına
+kurulum ve ayrı veritabanına yedekten dönüş doğrulandı. Yeni bir bilgisayarda
+bağımlılıkların sıfırdan kurulması aynı prova kapsamında sınanmış değildir.
+Kanıt: [kurulum ve geri yükleme kaydı](../results/kurulum-provasi.json).
 
 ## Önce hangi dosya okunmalı?
 
@@ -109,6 +111,18 @@ veritabanına soru yükler, model çağırmaz. Çekirdek manifesti yeniden
 `python -m experiments.turkmorfbench_hazirla --scope cekirdek` kullanılır.
 Manifestin yeniden üretilmesi dosyayı değiştirir; sıradan kurulum adımı değildir.
 
+İki kaynak yüklendikten sonra depodaki sabit 100+100 altkümeyi oluşturmak için:
+
+```powershell
+python -m experiments.butceli_olcum_yukle
+```
+
+Bu araç kaynakları numara veya isimle değil kaynak/istem hash'leri ve soru
+sayısıyla bulur. Aynı manifestle tekrar çalıştırma soru çoğaltmaz; kaynak
+veya mevcut altküme değiştirilmişse üzerine yazmadan durur. Koşu oluşturmaz
+ve model çağırmaz. Tarihsel set numaraları manifest dosyalarını birbirine
+bağlayan bilgi olarak korunur; yeni veritabanının aynı numaraları alması gerekmez.
+
 Model kaydı `/docs` içindeki `POST /models` ile oluşturulabilir:
 
 | Sağlayıcı | Kayıtta gerekli bağlantı alanları | Worker ortam ayarları |
@@ -119,8 +133,8 @@ Model kaydı `/docs` içindeki `POST /models` ile oluşturulabilir:
 
 `name` bütün modellerde gereklidir. Bir set kaydının bulunması içinde
 soruların da olduğu anlamına gelmez. Dönen kimlikler yeni kuruluma özeldir;
-eski koşu/set numaraları elle varsayılmaz. Bütçeli final setlerini başka
-veritabanına taşımadaki mevcut sınır aşağıdaki bilinen eksiklerde açıklanır.
+eski koşu/set numaraları elle varsayılmaz. Bu komutlar soru setlerini yükler;
+geçmiş cevapları ve koşuları taşımak için veritabanı yedeği gerekir.
 
 ### Yerel model sunucusu
 
@@ -236,6 +250,33 @@ Yalnız raporlama için `results/` dosyaları model çağırmadan incelenebilir.
 API anahtarları, `.env` ve sağlayıcı hesap erişimleri depoyla devredilmez;
 devralan kişi kendi yetkili erişimini yapılandırır.
 
+### Mevcut ölçümleri yedekleme ve geri yükleme
+
+PostgreSQL istemci araçları gerekir; bu provada PostgreSQL 18 `pg_dump`
+ve `pg_restore` kullanıldı. Windows'ta araçlar PATH'te değilse PostgreSQL
+kurulumunun `bin` klasöründeki tam yollar kullanılır. Aşağıdaki örnek,
+Docker DB'sinden yerel PostgreSQL'deki **yeni ve boş** bir DB'ye taşır:
+
+```powershell
+New-Item -ItemType Directory -Path maintenance_backups -Force
+pg_dump -h 127.0.0.1 -p 5433 -U terazi -d terazi_docker -Fc -f maintenance_backups/terazi-devir.dump
+createdb -h 127.0.0.1 -p 5432 -U postgres terazi_devralinan
+pg_restore -h 127.0.0.1 -p 5432 -U postgres -d terazi_devralinan --no-owner --no-privileges --exit-on-error maintenance_backups/terazi-devir.dump
+```
+
+Parolalar araçların isteminde girilir; komut metnine eklenmez. Kaynak/hedef
+adres ve kullanıcılar kendi kurulumunuza göre ayarlanır. Yedek dosyası
+adı mevcut bir yedeğin üzerine yazmayacak şekilde seçilir. Hedef olarak
+mevcut uygulama DB'si kullanılmaz; örnekteki `createdb` aynı isim zaten
+varsa başarısız olur ve farklı bir boş hedef seçilmelidir.
+
+Sonrasında API'nin `DB_*` bağlantısı yeni DB'ye yönlendirilir. Önce worker
+açmadan kayıtlı sonuçlar ve `/final-report` doğrulanır. Bu projedeki yedeğin
+geri yükleme provasında bütün public tabloların satır sayıları ve içerik
+SHA-256 değerleri kaynakla eşleşti; final özetinde 6 koşu / 600 cevap bulundu.
+Yedekler kullanıcı verisi ve ham cevap içerebilir; Git'e eklenmez ve
+devir gerekiyorsa yetkili kişiye ayrı, güvenli kanaldan aktarılır.
+
 ## Yeni model veya soru seti ekleme
 
 Desteklenen bir sağlayıcıdaki yeni model için yeni `Model` kaydı ve ona
@@ -288,14 +329,15 @@ kontrolü, mevcut DB'de geçen testlerden ayrı tutulmalıdır.
   kayıtlarının koşuları karıştırılmaz. Manifest eksik/geçersizse numara
   tahmin edilmez ve rapor tamamlanmamış döner. Model hedefleri hâlâ
   üç belirli sağlayıcı/model kimliğidir.
-- Örneklem yükleyicisinin manifestlerindeki kaynak set numaraları mevcut
-  DB'ye aittir. Panelin taşınabilir olması, boş DB'ye örneklem yükleme
-  adımının da otomatik taşınabilir olduğu anlamına gelmez. Bu yükleyici
-  için kontrollü kimlik eşlemesi hâlâ gerekir; hash korumaları kaldırılmaz.
+- Örneklem hazırlama ve yükleme araçları da kaynakları içerikle eşleştirir.
+  İmzalı manifestlerdeki eski numaralar değiştirilmez. Boş DB provasında
+  kaynaklar 1/2, altkümeler 3/4 numaralarını aldı; sabit seçim dosyası
+  değiştirilmeden yüklendi ve yeniden üretildi.
 - `main.py` büyümüştür; ihtiyaç doğduğunda rotalar ayrılabilir. Devir için
   bütün motoru yeniden düzenlemek veya yeni katmanlar eklemek şart değildir.
-- Öncelik sırası: kapsam kabulü, temiz ortam kurulum/yedekten dönüş provası,
-  örneklem yükleyicisinin kaynak kimliği eşlemesini taşınabilir yapma, canlı sunum provası. Yeni panel
+- Öncelik sırası: kapsam kabulü, yeni makinede bağımlılık kurulum kontrolü,
+  canlı sunum provası. Mevcut ortamda boş DB kurulumu, örneklem taşınabilirliği
+  ve yedekten dönüş doğrulandı. Yeni panel
   görselleri, yeni modeller ve yeni ölçümler bunlardan sonra değerlendirilir.
 
 ## Canlı gösterim için en kısa sıra

@@ -7,9 +7,7 @@ from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
-from sqlalchemy import select
-
-from benchmark_snapshot import content_hash, snapshot_questions
+from benchmark_snapshot import content_hash, find_source_questions, snapshot_questions
 from database import SessionLocal
 from models import Question
 
@@ -113,13 +111,7 @@ def main() -> None:
     entries = []
     with SessionLocal() as db:
         for entry in scope["benchmarks"]:
-            questions = list(
-                db.scalars(
-                    select(Question)
-                    .where(Question.benchmark_id == entry["benchmark_id"])
-                    .order_by(Question.id)
-                )
-            )
+            questions = find_source_questions(db, entry)
             selected, quotas = select_sample(questions, entry, args.size, args.seed)
             registry = {row["source_id"]: row for row in entry["questions"]}
             items = [
@@ -148,7 +140,7 @@ def main() -> None:
                 }
             )
             print(
-                f"Kaynak set {entry['benchmark_id']}: {len(selected)} soru, "
+                f"Kaynak set {questions[0].benchmark_id}: {len(selected)} soru, "
                 f"{len({row['group_sha256'] for row in items})} farklı grup."
             )
             if quotas:

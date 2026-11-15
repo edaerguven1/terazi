@@ -8,7 +8,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from benchmark_snapshot import content_hash, snapshot_questions
+from benchmark_snapshot import content_hash, find_source_questions, snapshot_questions
 from database import SessionLocal
 from experiments.butceli_olcum_hazirla import select_sample
 from models import Benchmark, Question
@@ -52,6 +52,8 @@ def import_budget_manifest(
         "morphology",
     }:
         raise ValueError("Bir okuma ve bir morfoloji altkümesi gerekli.")
+    # Bu numaralar imzalı dosyaları birbirine bağlayan tarihsel kimliklerdir;
+    # yerel veritabanındaki kaynak aşağıda içerik özetiyle bulunur.
     parent_entries = {entry["benchmark_id"]: entry for entry in parent["benchmarks"]}
     prepared = []
     # İki kaynak da doğrulanmadan yeni set eklenmez.
@@ -60,13 +62,7 @@ def import_budget_manifest(
         scope = parent_entries.get(source_id)
         if scope is None or scope["task_type"] != entry["task_type"]:
             raise ValueError("Kaynak set ana kapsamda bulunamadı.")
-        questions = list(
-            db.scalars(
-                select(Question)
-                .where(Question.benchmark_id == source_id)
-                .order_by(Question.id)
-            )
-        )
+        questions = find_source_questions(db, scope)
         size = entry["sample_snapshot"]["question_count"]
         selected, quotas = select_sample(questions, scope, size, manifest["seed"])
         registry = {item["source_id"]: item for item in scope["questions"]}
