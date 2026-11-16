@@ -1,0 +1,21 @@
+﻿run_id,question_id,answer_id,source_id,response,expected,accuracy,format_valid
+7,1803,70,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:0,"<think>
+
+</think>
+
+A) Daha fazla ses çıkarmak için tuşlara daha güçlü basın",A,0.0,0.0
+7,1804,71,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:2,"<think>
+
+</think>
+
+B) Böylece görüntü tüm ekranı kaplar",B,0.0,0.0
+7,1805,72,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:4,"<think>
+
+</think>
+
+C) Bordentown. Metinde, General John Cadwalder'ın Bordentown'daki İngiliz garnizonuna karşı oyalayıcı bir taarruz başlatacağı belirtiliyor.",C,0.0,0.0
+7,1806,73,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:5,"<think>
+
+</think>
+
+D) Charles Thomson",D,0.0,0.0

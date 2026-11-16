@@ -1,0 +1,15 @@
+{
+  "provider": "AIGENCY",
+  "observations": [
+    {
+      "run_id": 20,
+      "observed_decrease": 21590
+    },
+    {
+      "run_id": 23,
+      "observed_decrease": 11064,
+      "remaining_after_completion": 53154
+    }
+  ],
+  "note": "Başlangıç ve bitiş bakiyelerinin gözlenen farkı; kesin tarife değildir."
+}
