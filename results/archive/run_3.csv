@@ -1,0 +1,17 @@
+﻿run_id,question_id,answer_id,source_id,response,expected,accuracy,format_valid
+3,1807,6,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:0:rotation:0,A,A,1.0,1.0
+3,1808,7,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:0:rotation:1,D,D,1.0,1.0
+3,1809,8,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:0:rotation:2,C,C,1.0,1.0
+3,1810,9,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:0:rotation:3,B,B,1.0,1.0
+3,1811,10,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:2:rotation:0,B,B,1.0,1.0
+3,1812,11,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:2:rotation:1,A,A,1.0,1.0
+3,1813,12,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:2:rotation:2,D,D,1.0,1.0
+3,1814,13,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:2:rotation:3,C,C,1.0,1.0
+3,1815,14,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:4:rotation:0,C,C,1.0,1.0
+3,1816,15,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:4:rotation:1,B,B,1.0,1.0
+3,1817,16,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:4:rotation:2,A,A,1.0,1.0
+3,1818,17,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:4:rotation:3,D,D,1.0,1.0
+3,1819,18,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:5:rotation:0,D,D,1.0,1.0
+3,1820,19,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:5:rotation:1,C,C,1.0,1.0
+3,1821,20,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:5:rotation:2,B,B,1.0,1.0
+3,1822,21,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:5:rotation:3,A,A,1.0,1.0

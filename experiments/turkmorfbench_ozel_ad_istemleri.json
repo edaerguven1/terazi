@@ -1,0 +1,2427 @@
+{
+  "package_version": "3.8.0",
+  "source_layer": "cekirdek",
+  "scope": "istisna_ozel_ad:yonelme",
+  "prompt_version": "morphology-choice-v1",
+  "parser_rule": "single-letter-v1",
+  "items": [
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:06e56260f0cb",
+      "source_record": {
+        "kimlik": "06e56260f0cb",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kırık",
+        "altin": "Kırık'a",
+        "celdirici": {
+          "kesme_yok": "Kırıka",
+          "yumusatildi": "Kırığ'a",
+          "uyum": "Kırık'e"
+        },
+        "secenek": [
+          "Kırık'e",
+          "Kırık'a",
+          "Kırıka",
+          "Kırığ'a"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kırık\n\nA) Kırık'e\nB) Kırık'a\nC) Kırıka\nD) Kırığ'a\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:aac725f417f9",
+      "source_record": {
+        "kimlik": "aac725f417f9",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Bademce",
+        "altin": "Bademce'ye",
+        "celdirici": {
+          "kesme_yok": "Bademceye",
+          "uyum": "Bademce'ya"
+        },
+        "secenek": [
+          "Bademce'ya",
+          "Bademceye",
+          "Bademce'ye"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Bademce\n\nA) Bademce'ya\nB) Bademceye\nC) Bademce'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5ec8ee906300",
+      "source_record": {
+        "kimlik": "5ec8ee906300",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Safalı",
+        "altin": "Safalı'ya",
+        "celdirici": {
+          "kesme_yok": "Safalıya",
+          "uyum": "Safalı'ye"
+        },
+        "secenek": [
+          "Safalıya",
+          "Safalı'ya",
+          "Safalı'ye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Safalı\n\nA) Safalıya\nB) Safalı'ya\nC) Safalı'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:0b42796f478e",
+      "source_record": {
+        "kimlik": "0b42796f478e",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Osanbaşı",
+        "altin": "Osanbaşı'ya",
+        "celdirici": {
+          "kesme_yok": "Osanbaşıya",
+          "uyum": "Osanbaşı'ye"
+        },
+        "secenek": [
+          "Osanbaşı'ye",
+          "Osanbaşı'ya",
+          "Osanbaşıya"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Osanbaşı\n\nA) Osanbaşı'ye\nB) Osanbaşı'ya\nC) Osanbaşıya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:fc2e11b83c9c",
+      "source_record": {
+        "kimlik": "fc2e11b83c9c",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Sultaniçe",
+        "altin": "Sultaniçe'ye",
+        "celdirici": {
+          "kesme_yok": "Sultaniçeye",
+          "uyum": "Sultaniçe'ya"
+        },
+        "secenek": [
+          "Sultaniçe'ye",
+          "Sultaniçe'ya",
+          "Sultaniçeye"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Sultaniçe\n\nA) Sultaniçe'ye\nB) Sultaniçe'ya\nC) Sultaniçeye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:fce4b59796ab",
+      "source_record": {
+        "kimlik": "fce4b59796ab",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Topallaruzun",
+        "altin": "Topallaruzun'a",
+        "celdirici": {
+          "kesme_yok": "Topallaruzuna",
+          "uyum": "Topallaruzun'e"
+        },
+        "secenek": [
+          "Topallaruzun'e",
+          "Topallaruzun'a",
+          "Topallaruzuna"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Topallaruzun\n\nA) Topallaruzun'e\nB) Topallaruzun'a\nC) Topallaruzuna\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:b764aaee3060",
+      "source_record": {
+        "kimlik": "b764aaee3060",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Gökçedere",
+        "altin": "Gökçedere'ye",
+        "celdirici": {
+          "kesme_yok": "Gökçedereye",
+          "uyum": "Gökçedere'ya"
+        },
+        "secenek": [
+          "Gökçedere'ye",
+          "Gökçedereye",
+          "Gökçedere'ya"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Gökçedere\n\nA) Gökçedere'ye\nB) Gökçedereye\nC) Gökçedere'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:e45ec7486078",
+      "source_record": {
+        "kimlik": "e45ec7486078",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Üstünkü",
+        "altin": "Üstünkü'ye",
+        "celdirici": {
+          "kesme_yok": "Üstünküye",
+          "uyum": "Üstünkü'ya"
+        },
+        "secenek": [
+          "Üstünkü'ye",
+          "Üstünkü'ya",
+          "Üstünküye"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Üstünkü\n\nA) Üstünkü'ye\nB) Üstünkü'ya\nC) Üstünküye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:523d7dd1bc30",
+      "source_record": {
+        "kimlik": "523d7dd1bc30",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Ayrancılar",
+        "altin": "Ayrancılar'a",
+        "celdirici": {
+          "kesme_yok": "Ayrancılara",
+          "uyum": "Ayrancılar'e"
+        },
+        "secenek": [
+          "Ayrancılara",
+          "Ayrancılar'e",
+          "Ayrancılar'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Ayrancılar\n\nA) Ayrancılara\nB) Ayrancılar'e\nC) Ayrancılar'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:9cdd9f9b6135",
+      "source_record": {
+        "kimlik": "9cdd9f9b6135",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Mamel",
+        "altin": "Mamel'e",
+        "celdirici": {
+          "kesme_yok": "Mamele",
+          "uyum": "Mamel'a"
+        },
+        "secenek": [
+          "Mamele",
+          "Mamel'a",
+          "Mamel'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Mamel\n\nA) Mamele\nB) Mamel'a\nC) Mamel'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:f3b28eceb115",
+      "source_record": {
+        "kimlik": "f3b28eceb115",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Haziran",
+        "altin": "Haziran'a",
+        "celdirici": {
+          "kesme_yok": "Hazirana",
+          "uyum": "Haziran'e"
+        },
+        "secenek": [
+          "Haziran'e",
+          "Haziran'a",
+          "Hazirana"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Haziran\n\nA) Haziran'e\nB) Haziran'a\nC) Hazirana\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5c03661f99cc",
+      "source_record": {
+        "kimlik": "5c03661f99cc",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Pınarçukuru",
+        "altin": "Pınarçukuru'ya",
+        "celdirici": {
+          "kesme_yok": "Pınarçukuruya",
+          "uyum": "Pınarçukuru'ye"
+        },
+        "secenek": [
+          "Pınarçukuruya",
+          "Pınarçukuru'ye",
+          "Pınarçukuru'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Pınarçukuru\n\nA) Pınarçukuruya\nB) Pınarçukuru'ye\nC) Pınarçukuru'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:72ab955706a3",
+      "source_record": {
+        "kimlik": "72ab955706a3",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Samanlıklar",
+        "altin": "Samanlıklar'a",
+        "celdirici": {
+          "kesme_yok": "Samanlıklara",
+          "uyum": "Samanlıklar'e"
+        },
+        "secenek": [
+          "Samanlıklara",
+          "Samanlıklar'e",
+          "Samanlıklar'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Samanlıklar\n\nA) Samanlıklara\nB) Samanlıklar'e\nC) Samanlıklar'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:08e2d108ce1a",
+      "source_record": {
+        "kimlik": "08e2d108ce1a",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Eşkin",
+        "altin": "Eşkin'e",
+        "celdirici": {
+          "kesme_yok": "Eşkine",
+          "uyum": "Eşkin'a"
+        },
+        "secenek": [
+          "Eşkine",
+          "Eşkin'a",
+          "Eşkin'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Eşkin\n\nA) Eşkine\nB) Eşkin'a\nC) Eşkin'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:8246c6a53598",
+      "source_record": {
+        "kimlik": "8246c6a53598",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Aşağıbayındır",
+        "altin": "Aşağıbayındır'a",
+        "celdirici": {
+          "kesme_yok": "Aşağıbayındıra",
+          "uyum": "Aşağıbayındır'e"
+        },
+        "secenek": [
+          "Aşağıbayındıra",
+          "Aşağıbayındır'e",
+          "Aşağıbayındır'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Aşağıbayındır\n\nA) Aşağıbayındıra\nB) Aşağıbayındır'e\nC) Aşağıbayındır'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:51a0b457e5c3",
+      "source_record": {
+        "kimlik": "51a0b457e5c3",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yoncadüzü",
+        "altin": "Yoncadüzü'ye",
+        "celdirici": {
+          "kesme_yok": "Yoncadüzüye",
+          "uyum": "Yoncadüzü'ya"
+        },
+        "secenek": [
+          "Yoncadüzü'ya",
+          "Yoncadüzü'ye",
+          "Yoncadüzüye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yoncadüzü\n\nA) Yoncadüzü'ya\nB) Yoncadüzü'ye\nC) Yoncadüzüye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:cb9dc981f5c4",
+      "source_record": {
+        "kimlik": "cb9dc981f5c4",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Dibekkaya",
+        "altin": "Dibekkaya'ya",
+        "celdirici": {
+          "kesme_yok": "Dibekkayaya",
+          "uyum": "Dibekkaya'ye"
+        },
+        "secenek": [
+          "Dibekkaya'ye",
+          "Dibekkayaya",
+          "Dibekkaya'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Dibekkaya\n\nA) Dibekkaya'ye\nB) Dibekkayaya\nC) Dibekkaya'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:7966c6e2cb6d",
+      "source_record": {
+        "kimlik": "7966c6e2cb6d",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Güçimen",
+        "altin": "Güçimen'e",
+        "celdirici": {
+          "kesme_yok": "Güçimene",
+          "uyum": "Güçimen'a"
+        },
+        "secenek": [
+          "Güçimen'e",
+          "Güçimen'a",
+          "Güçimene"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Güçimen\n\nA) Güçimen'e\nB) Güçimen'a\nC) Güçimene\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:02e13af84562",
+      "source_record": {
+        "kimlik": "02e13af84562",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Küçükalan",
+        "altin": "Küçükalan'a",
+        "celdirici": {
+          "kesme_yok": "Küçükalana",
+          "uyum": "Küçükalan'e"
+        },
+        "secenek": [
+          "Küçükalan'a",
+          "Küçükalana",
+          "Küçükalan'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Küçükalan\n\nA) Küçükalan'a\nB) Küçükalana\nC) Küçükalan'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:9309ee0ccca4",
+      "source_record": {
+        "kimlik": "9309ee0ccca4",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Sama",
+        "altin": "Sama'ya",
+        "celdirici": {
+          "kesme_yok": "Samaya",
+          "uyum": "Sama'ye"
+        },
+        "secenek": [
+          "Sama'ye",
+          "Samaya",
+          "Sama'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Sama\n\nA) Sama'ye\nB) Samaya\nC) Sama'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a063f0ffb7f1",
+      "source_record": {
+        "kimlik": "a063f0ffb7f1",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Purtuloğlu",
+        "altin": "Purtuloğlu'ya",
+        "celdirici": {
+          "kesme_yok": "Purtuloğluya",
+          "uyum": "Purtuloğlu'ye"
+        },
+        "secenek": [
+          "Purtuloğlu'ya",
+          "Purtuloğlu'ye",
+          "Purtuloğluya"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Purtuloğlu\n\nA) Purtuloğlu'ya\nB) Purtuloğlu'ye\nC) Purtuloğluya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:cf8213dbadfe",
+      "source_record": {
+        "kimlik": "cf8213dbadfe",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kamaradere",
+        "altin": "Kamaradere'ye",
+        "celdirici": {
+          "kesme_yok": "Kamaradereye",
+          "uyum": "Kamaradere'ya"
+        },
+        "secenek": [
+          "Kamaradere'ya",
+          "Kamaradereye",
+          "Kamaradere'ye"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kamaradere\n\nA) Kamaradere'ya\nB) Kamaradereye\nC) Kamaradere'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:98ba70a2ec77",
+      "source_record": {
+        "kimlik": "98ba70a2ec77",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kurtkale",
+        "altin": "Kurtkale'ye",
+        "celdirici": {
+          "kesme_yok": "Kurtkaleye",
+          "uyum": "Kurtkale'ya"
+        },
+        "secenek": [
+          "Kurtkale'ya",
+          "Kurtkale'ye",
+          "Kurtkaleye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kurtkale\n\nA) Kurtkale'ya\nB) Kurtkale'ye\nC) Kurtkaleye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:c1964ecb2d7b",
+      "source_record": {
+        "kimlik": "c1964ecb2d7b",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kiltepe",
+        "altin": "Kiltepe'ye",
+        "celdirici": {
+          "kesme_yok": "Kiltepeye",
+          "uyum": "Kiltepe'ya"
+        },
+        "secenek": [
+          "Kiltepeye",
+          "Kiltepe'ye",
+          "Kiltepe'ya"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kiltepe\n\nA) Kiltepeye\nB) Kiltepe'ye\nC) Kiltepe'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:04024ee1aa9c",
+      "source_record": {
+        "kimlik": "04024ee1aa9c",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Çapalı",
+        "altin": "Çapalı'ya",
+        "celdirici": {
+          "kesme_yok": "Çapalıya",
+          "uyum": "Çapalı'ye"
+        },
+        "secenek": [
+          "Çapalıya",
+          "Çapalı'ye",
+          "Çapalı'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Çapalı\n\nA) Çapalıya\nB) Çapalı'ye\nC) Çapalı'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:27f16ee7b2dc",
+      "source_record": {
+        "kimlik": "27f16ee7b2dc",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Ören",
+        "altin": "Ören'e",
+        "celdirici": {
+          "kesme_yok": "Örene",
+          "uyum": "Ören'a"
+        },
+        "secenek": [
+          "Örene",
+          "Ören'a",
+          "Ören'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Ören\n\nA) Örene\nB) Ören'a\nC) Ören'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a09724ec583f",
+      "source_record": {
+        "kimlik": "a09724ec583f",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Çardakbaşı",
+        "altin": "Çardakbaşı'ya",
+        "celdirici": {
+          "kesme_yok": "Çardakbaşıya",
+          "uyum": "Çardakbaşı'ye"
+        },
+        "secenek": [
+          "Çardakbaşıya",
+          "Çardakbaşı'ye",
+          "Çardakbaşı'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Çardakbaşı\n\nA) Çardakbaşıya\nB) Çardakbaşı'ye\nC) Çardakbaşı'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:3e98db662b1c",
+      "source_record": {
+        "kimlik": "3e98db662b1c",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kölekalığı",
+        "altin": "Kölekalığı'ya",
+        "celdirici": {
+          "kesme_yok": "Kölekalığıya",
+          "uyum": "Kölekalığı'ye"
+        },
+        "secenek": [
+          "Kölekalığı'ya",
+          "Kölekalığıya",
+          "Kölekalığı'ye"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kölekalığı\n\nA) Kölekalığı'ya\nB) Kölekalığıya\nC) Kölekalığı'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:802d8dd2516f",
+      "source_record": {
+        "kimlik": "802d8dd2516f",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kadılı",
+        "altin": "Kadılı'ya",
+        "celdirici": {
+          "kesme_yok": "Kadılıya",
+          "uyum": "Kadılı'ye"
+        },
+        "secenek": [
+          "Kadılıya",
+          "Kadılı'ye",
+          "Kadılı'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kadılı\n\nA) Kadılıya\nB) Kadılı'ye\nC) Kadılı'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4b9602bdd0b5",
+      "source_record": {
+        "kimlik": "4b9602bdd0b5",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kösealili",
+        "altin": "Kösealili'ye",
+        "celdirici": {
+          "kesme_yok": "Kösealiliye",
+          "uyum": "Kösealili'ya"
+        },
+        "secenek": [
+          "Kösealili'ye",
+          "Kösealili'ya",
+          "Kösealiliye"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kösealili\n\nA) Kösealili'ye\nB) Kösealili'ya\nC) Kösealiliye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:f7db9b529d14",
+      "source_record": {
+        "kimlik": "f7db9b529d14",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Dedeoba",
+        "altin": "Dedeoba'ya",
+        "celdirici": {
+          "kesme_yok": "Dedeobaya",
+          "uyum": "Dedeoba'ye"
+        },
+        "secenek": [
+          "Dedeobaya",
+          "Dedeoba'ye",
+          "Dedeoba'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Dedeoba\n\nA) Dedeobaya\nB) Dedeoba'ye\nC) Dedeoba'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:2024726438a0",
+      "source_record": {
+        "kimlik": "2024726438a0",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Gerdelli",
+        "altin": "Gerdelli'ye",
+        "celdirici": {
+          "kesme_yok": "Gerdelliye",
+          "uyum": "Gerdelli'ya"
+        },
+        "secenek": [
+          "Gerdelli'ye",
+          "Gerdelliye",
+          "Gerdelli'ya"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Gerdelli\n\nA) Gerdelli'ye\nB) Gerdelliye\nC) Gerdelli'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a72a83323fa3",
+      "source_record": {
+        "kimlik": "a72a83323fa3",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Asgoroz",
+        "altin": "Asgoroz'a",
+        "celdirici": {
+          "kesme_yok": "Asgoroza",
+          "uyum": "Asgoroz'e"
+        },
+        "secenek": [
+          "Asgoroz'e",
+          "Asgoroz'a",
+          "Asgoroza"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Asgoroz\n\nA) Asgoroz'e\nB) Asgoroz'a\nC) Asgoroza\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:ed5188d1d4a7",
+      "source_record": {
+        "kimlik": "ed5188d1d4a7",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Ağnak",
+        "altin": "Ağnak'a",
+        "celdirici": {
+          "kesme_yok": "Ağnaka",
+          "yumusatildi": "Ağnağ'a",
+          "uyum": "Ağnak'e"
+        },
+        "secenek": [
+          "Ağnak'a",
+          "Ağnaka",
+          "Ağnak'e",
+          "Ağnağ'a"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Ağnak\n\nA) Ağnak'a\nB) Ağnaka\nC) Ağnak'e\nD) Ağnağ'a\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:e0ca2c6ef11b",
+      "source_record": {
+        "kimlik": "e0ca2c6ef11b",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Hacıbahattin",
+        "altin": "Hacıbahattin'e",
+        "celdirici": {
+          "kesme_yok": "Hacıbahattine",
+          "uyum": "Hacıbahattin'a"
+        },
+        "secenek": [
+          "Hacıbahattin'e",
+          "Hacıbahattin'a",
+          "Hacıbahattine"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Hacıbahattin\n\nA) Hacıbahattin'e\nB) Hacıbahattin'a\nC) Hacıbahattine\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:fbd362d7b4c1",
+      "source_record": {
+        "kimlik": "fbd362d7b4c1",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Dağbağ",
+        "altin": "Dağbağ'a",
+        "celdirici": {
+          "kesme_yok": "Dağbağa",
+          "uyum": "Dağbağ'e"
+        },
+        "secenek": [
+          "Dağbağa",
+          "Dağbağ'e",
+          "Dağbağ'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Dağbağ\n\nA) Dağbağa\nB) Dağbağ'e\nC) Dağbağ'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:af12c37084db",
+      "source_record": {
+        "kimlik": "af12c37084db",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Isırganlım",
+        "altin": "Isırganlım'a",
+        "celdirici": {
+          "kesme_yok": "Isırganlıma",
+          "uyum": "Isırganlım'e"
+        },
+        "secenek": [
+          "Isırganlım'e",
+          "Isırganlıma",
+          "Isırganlım'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Isırganlım\n\nA) Isırganlım'e\nB) Isırganlıma\nC) Isırganlım'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:d58f0ae2766c",
+      "source_record": {
+        "kimlik": "d58f0ae2766c",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Tatık",
+        "altin": "Tatık'a",
+        "celdirici": {
+          "kesme_yok": "Tatıka",
+          "yumusatildi": "Tatığ'a",
+          "uyum": "Tatık'e"
+        },
+        "secenek": [
+          "Tatığ'a",
+          "Tatık'a",
+          "Tatık'e",
+          "Tatıka"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Tatık\n\nA) Tatığ'a\nB) Tatık'a\nC) Tatık'e\nD) Tatıka\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:ccad2aff29f3",
+      "source_record": {
+        "kimlik": "ccad2aff29f3",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kartallar",
+        "altin": "Kartallar'a",
+        "celdirici": {
+          "kesme_yok": "Kartallara",
+          "uyum": "Kartallar'e"
+        },
+        "secenek": [
+          "Kartallar'e",
+          "Kartallar'a",
+          "Kartallara"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kartallar\n\nA) Kartallar'e\nB) Kartallar'a\nC) Kartallara\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:54e0546e4271",
+      "source_record": {
+        "kimlik": "54e0546e4271",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Gözecik",
+        "altin": "Gözecik'e",
+        "celdirici": {
+          "kesme_yok": "Gözecike",
+          "yumusatildi": "Gözeciğ'e",
+          "uyum": "Gözecik'a"
+        },
+        "secenek": [
+          "Gözecike",
+          "Gözecik'e",
+          "Gözecik'a",
+          "Gözeciğ'e"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Gözecik\n\nA) Gözecike\nB) Gözecik'e\nC) Gözecik'a\nD) Gözeciğ'e\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:8867b9f6adef",
+      "source_record": {
+        "kimlik": "8867b9f6adef",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kelensev",
+        "altin": "Kelensev'e",
+        "celdirici": {
+          "kesme_yok": "Kelenseve",
+          "uyum": "Kelensev'a"
+        },
+        "secenek": [
+          "Kelensev'e",
+          "Kelenseve",
+          "Kelensev'a"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kelensev\n\nA) Kelensev'e\nB) Kelenseve\nC) Kelensev'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:8d34c1b5ef24",
+      "source_record": {
+        "kimlik": "8d34c1b5ef24",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yurtbağı",
+        "altin": "Yurtbağı'ya",
+        "celdirici": {
+          "kesme_yok": "Yurtbağıya",
+          "uyum": "Yurtbağı'ye"
+        },
+        "secenek": [
+          "Yurtbağı'ye",
+          "Yurtbağı'ya",
+          "Yurtbağıya"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yurtbağı\n\nA) Yurtbağı'ye\nB) Yurtbağı'ya\nC) Yurtbağıya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a998359329c0",
+      "source_record": {
+        "kimlik": "a998359329c0",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Evrencik",
+        "altin": "Evrencik'e",
+        "celdirici": {
+          "kesme_yok": "Evrencike",
+          "yumusatildi": "Evrenciğ'e",
+          "uyum": "Evrencik'a"
+        },
+        "secenek": [
+          "Evrencike",
+          "Evrenciğ'e",
+          "Evrencik'a",
+          "Evrencik'e"
+        ],
+        "altin_sira": 3,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Evrencik\n\nA) Evrencike\nB) Evrenciğ'e\nC) Evrencik'a\nD) Evrencik'e\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "D"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:32fc330d249b",
+      "source_record": {
+        "kimlik": "32fc330d249b",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Sunullah",
+        "altin": "Sunullah'a",
+        "celdirici": {
+          "kesme_yok": "Sunullaha",
+          "uyum": "Sunullah'e"
+        },
+        "secenek": [
+          "Sunullah'e",
+          "Sunullah'a",
+          "Sunullaha"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Sunullah\n\nA) Sunullah'e\nB) Sunullah'a\nC) Sunullaha\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:87262fd0f304",
+      "source_record": {
+        "kimlik": "87262fd0f304",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Susadı",
+        "altin": "Susadı'ya",
+        "celdirici": {
+          "kesme_yok": "Susadıya",
+          "uyum": "Susadı'ye"
+        },
+        "secenek": [
+          "Susadıya",
+          "Susadı'ye",
+          "Susadı'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Susadı\n\nA) Susadıya\nB) Susadı'ye\nC) Susadı'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:90df38445373",
+      "source_record": {
+        "kimlik": "90df38445373",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Godol",
+        "altin": "Godol'a",
+        "celdirici": {
+          "kesme_yok": "Godola",
+          "uyum": "Godol'e"
+        },
+        "secenek": [
+          "Godola",
+          "Godol'a",
+          "Godol'e"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Godol\n\nA) Godola\nB) Godol'a\nC) Godol'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:15559d20ea22",
+      "source_record": {
+        "kimlik": "15559d20ea22",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Aşağıazaplı",
+        "altin": "Aşağıazaplı'ya",
+        "celdirici": {
+          "kesme_yok": "Aşağıazaplıya",
+          "uyum": "Aşağıazaplı'ye"
+        },
+        "secenek": [
+          "Aşağıazaplıya",
+          "Aşağıazaplı'ya",
+          "Aşağıazaplı'ye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Aşağıazaplı\n\nA) Aşağıazaplıya\nB) Aşağıazaplı'ya\nC) Aşağıazaplı'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:ff623225148e",
+      "source_record": {
+        "kimlik": "ff623225148e",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Şingah",
+        "altin": "Şingah'a",
+        "celdirici": {
+          "kesme_yok": "Şingaha",
+          "uyum": "Şingah'e"
+        },
+        "secenek": [
+          "Şingah'e",
+          "Şingaha",
+          "Şingah'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Şingah\n\nA) Şingah'e\nB) Şingaha\nC) Şingah'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:088cbc43ea47",
+      "source_record": {
+        "kimlik": "088cbc43ea47",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yukarıkazanlar",
+        "altin": "Yukarıkazanlar'a",
+        "celdirici": {
+          "kesme_yok": "Yukarıkazanlara",
+          "uyum": "Yukarıkazanlar'e"
+        },
+        "secenek": [
+          "Yukarıkazanlar'e",
+          "Yukarıkazanlar'a",
+          "Yukarıkazanlara"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yukarıkazanlar\n\nA) Yukarıkazanlar'e\nB) Yukarıkazanlar'a\nC) Yukarıkazanlara\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:cbb0d41ae8a0",
+      "source_record": {
+        "kimlik": "cbb0d41ae8a0",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kumaşkaya",
+        "altin": "Kumaşkaya'ya",
+        "celdirici": {
+          "kesme_yok": "Kumaşkayaya",
+          "uyum": "Kumaşkaya'ye"
+        },
+        "secenek": [
+          "Kumaşkaya'ye",
+          "Kumaşkayaya",
+          "Kumaşkaya'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kumaşkaya\n\nA) Kumaşkaya'ye\nB) Kumaşkayaya\nC) Kumaşkaya'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4aaceb9e1858",
+      "source_record": {
+        "kimlik": "4aaceb9e1858",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Başarakavak",
+        "altin": "Başarakavak'a",
+        "celdirici": {
+          "kesme_yok": "Başarakavaka",
+          "yumusatildi": "Başarakavağ'a",
+          "uyum": "Başarakavak'e"
+        },
+        "secenek": [
+          "Başarakavağ'a",
+          "Başarakavaka",
+          "Başarakavak'e",
+          "Başarakavak'a"
+        ],
+        "altin_sira": 3,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Başarakavak\n\nA) Başarakavağ'a\nB) Başarakavaka\nC) Başarakavak'e\nD) Başarakavak'a\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "D"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:e67b0f4b4a1a",
+      "source_record": {
+        "kimlik": "e67b0f4b4a1a",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Koçkonağı",
+        "altin": "Koçkonağı'ya",
+        "celdirici": {
+          "kesme_yok": "Koçkonağıya",
+          "uyum": "Koçkonağı'ye"
+        },
+        "secenek": [
+          "Koçkonağıya",
+          "Koçkonağı'ye",
+          "Koçkonağı'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Koçkonağı\n\nA) Koçkonağıya\nB) Koçkonağı'ye\nC) Koçkonağı'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:71daa38e18a8",
+      "source_record": {
+        "kimlik": "71daa38e18a8",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Bayhasan",
+        "altin": "Bayhasan'a",
+        "celdirici": {
+          "kesme_yok": "Bayhasana",
+          "uyum": "Bayhasan'e"
+        },
+        "secenek": [
+          "Bayhasan'a",
+          "Bayhasan'e",
+          "Bayhasana"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Bayhasan\n\nA) Bayhasan'a\nB) Bayhasan'e\nC) Bayhasana\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4b0918eaea2e",
+      "source_record": {
+        "kimlik": "4b0918eaea2e",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Pir",
+        "altin": "Pir'e",
+        "celdirici": {
+          "kesme_yok": "Pire",
+          "uyum": "Pir'a"
+        },
+        "secenek": [
+          "Pir'e",
+          "Pire",
+          "Pir'a"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Pir\n\nA) Pir'e\nB) Pire\nC) Pir'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:85833bc217a4",
+      "source_record": {
+        "kimlik": "85833bc217a4",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Aslandoğmuş",
+        "altin": "Aslandoğmuş'a",
+        "celdirici": {
+          "kesme_yok": "Aslandoğmuşa",
+          "uyum": "Aslandoğmuş'e"
+        },
+        "secenek": [
+          "Aslandoğmuş'a",
+          "Aslandoğmuşa",
+          "Aslandoğmuş'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Aslandoğmuş\n\nA) Aslandoğmuş'a\nB) Aslandoğmuşa\nC) Aslandoğmuş'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:e6b8e07ff495",
+      "source_record": {
+        "kimlik": "e6b8e07ff495",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yalnızköy",
+        "altin": "Yalnızköy'e",
+        "celdirici": {
+          "kesme_yok": "Yalnızköye",
+          "uyum": "Yalnızköy'a"
+        },
+        "secenek": [
+          "Yalnızköye",
+          "Yalnızköy'e",
+          "Yalnızköy'a"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yalnızköy\n\nA) Yalnızköye\nB) Yalnızköy'e\nC) Yalnızköy'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:26df887236a1",
+      "source_record": {
+        "kimlik": "26df887236a1",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Eskitoprak",
+        "altin": "Eskitoprak'a",
+        "celdirici": {
+          "kesme_yok": "Eskitopraka",
+          "yumusatildi": "Eskitoprağ'a",
+          "uyum": "Eskitoprak'e"
+        },
+        "secenek": [
+          "Eskitoprağ'a",
+          "Eskitopraka",
+          "Eskitoprak'a",
+          "Eskitoprak'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Eskitoprak\n\nA) Eskitoprağ'a\nB) Eskitopraka\nC) Eskitoprak'a\nD) Eskitoprak'e\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a44651fa1b2b",
+      "source_record": {
+        "kimlik": "a44651fa1b2b",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Halhalca",
+        "altin": "Halhalca'ya",
+        "celdirici": {
+          "kesme_yok": "Halhalcaya",
+          "uyum": "Halhalca'ye"
+        },
+        "secenek": [
+          "Halhalcaya",
+          "Halhalca'ye",
+          "Halhalca'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Halhalca\n\nA) Halhalcaya\nB) Halhalca'ye\nC) Halhalca'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5c5cf1480c3f",
+      "source_record": {
+        "kimlik": "5c5cf1480c3f",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Tekkeönü",
+        "altin": "Tekkeönü'ye",
+        "celdirici": {
+          "kesme_yok": "Tekkeönüye",
+          "uyum": "Tekkeönü'ya"
+        },
+        "secenek": [
+          "Tekkeönü'ye",
+          "Tekkeönüye",
+          "Tekkeönü'ya"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Tekkeönü\n\nA) Tekkeönü'ye\nB) Tekkeönüye\nC) Tekkeönü'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:f6e2020df84e",
+      "source_record": {
+        "kimlik": "f6e2020df84e",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Semizkumlar",
+        "altin": "Semizkumlar'a",
+        "celdirici": {
+          "kesme_yok": "Semizkumlara",
+          "uyum": "Semizkumlar'e"
+        },
+        "secenek": [
+          "Semizkumlar'a",
+          "Semizkumlara",
+          "Semizkumlar'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Semizkumlar\n\nA) Semizkumlar'a\nB) Semizkumlara\nC) Semizkumlar'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:948200076a0e",
+      "source_record": {
+        "kimlik": "948200076a0e",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Musu",
+        "altin": "Musu'ya",
+        "celdirici": {
+          "kesme_yok": "Musuya",
+          "uyum": "Musu'ye"
+        },
+        "secenek": [
+          "Musu'ya",
+          "Musuya",
+          "Musu'ye"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Musu\n\nA) Musu'ya\nB) Musuya\nC) Musu'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:d4864c242564",
+      "source_record": {
+        "kimlik": "d4864c242564",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Dalyan",
+        "altin": "Dalyan'a",
+        "celdirici": {
+          "kesme_yok": "Dalyana",
+          "uyum": "Dalyan'e"
+        },
+        "secenek": [
+          "Dalyan'e",
+          "Dalyan'a",
+          "Dalyana"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Dalyan\n\nA) Dalyan'e\nB) Dalyan'a\nC) Dalyana\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:143caeded115",
+      "source_record": {
+        "kimlik": "143caeded115",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yatırtepe",
+        "altin": "Yatırtepe'ye",
+        "celdirici": {
+          "kesme_yok": "Yatırtepeye",
+          "uyum": "Yatırtepe'ya"
+        },
+        "secenek": [
+          "Yatırtepe'ya",
+          "Yatırtepe'ye",
+          "Yatırtepeye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yatırtepe\n\nA) Yatırtepe'ya\nB) Yatırtepe'ye\nC) Yatırtepeye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:8da5bad2a87e",
+      "source_record": {
+        "kimlik": "8da5bad2a87e",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Ciftliği",
+        "altin": "Ciftliği'ye",
+        "celdirici": {
+          "kesme_yok": "Ciftliğiye",
+          "uyum": "Ciftliği'ya"
+        },
+        "secenek": [
+          "Ciftliği'ya",
+          "Ciftliğiye",
+          "Ciftliği'ye"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Ciftliği\n\nA) Ciftliği'ya\nB) Ciftliğiye\nC) Ciftliği'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5628ff43c108",
+      "source_record": {
+        "kimlik": "5628ff43c108",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kadıkendi",
+        "altin": "Kadıkendi'ye",
+        "celdirici": {
+          "kesme_yok": "Kadıkendiye",
+          "uyum": "Kadıkendi'ya"
+        },
+        "secenek": [
+          "Kadıkendiye",
+          "Kadıkendi'ya",
+          "Kadıkendi'ye"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kadıkendi\n\nA) Kadıkendiye\nB) Kadıkendi'ya\nC) Kadıkendi'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:3d6d516f2734",
+      "source_record": {
+        "kimlik": "3d6d516f2734",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Çağabey",
+        "altin": "Çağabey'e",
+        "celdirici": {
+          "kesme_yok": "Çağabeye",
+          "uyum": "Çağabey'a"
+        },
+        "secenek": [
+          "Çağabeye",
+          "Çağabey'e",
+          "Çağabey'a"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Çağabey\n\nA) Çağabeye\nB) Çağabey'e\nC) Çağabey'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a415cdc9a3c8",
+      "source_record": {
+        "kimlik": "a415cdc9a3c8",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Sağrılı",
+        "altin": "Sağrılı'ya",
+        "celdirici": {
+          "kesme_yok": "Sağrılıya",
+          "uyum": "Sağrılı'ye"
+        },
+        "secenek": [
+          "Sağrılıya",
+          "Sağrılı'ye",
+          "Sağrılı'ya"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Sağrılı\n\nA) Sağrılıya\nB) Sağrılı'ye\nC) Sağrılı'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:62da17ac8552",
+      "source_record": {
+        "kimlik": "62da17ac8552",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Şef",
+        "altin": "Şef'e",
+        "celdirici": {
+          "kesme_yok": "Şefe",
+          "uyum": "Şef'a"
+        },
+        "secenek": [
+          "Şef'a",
+          "Şef'e",
+          "Şefe"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Şef\n\nA) Şef'a\nB) Şef'e\nC) Şefe\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:08d984cc8b89",
+      "source_record": {
+        "kimlik": "08d984cc8b89",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Alduş",
+        "altin": "Alduş'a",
+        "celdirici": {
+          "kesme_yok": "Alduşa",
+          "uyum": "Alduş'e"
+        },
+        "secenek": [
+          "Alduş'a",
+          "Alduşa",
+          "Alduş'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Alduş\n\nA) Alduş'a\nB) Alduşa\nC) Alduş'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:bd82e73a8013",
+      "source_record": {
+        "kimlik": "bd82e73a8013",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Külaflı",
+        "altin": "Külaflı'ya",
+        "celdirici": {
+          "kesme_yok": "Külaflıya",
+          "uyum": "Külaflı'ye"
+        },
+        "secenek": [
+          "Külaflıya",
+          "Külaflı'ya",
+          "Külaflı'ye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Külaflı\n\nA) Külaflıya\nB) Külaflı'ya\nC) Külaflı'ye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:db3ef4ae44a5",
+      "source_record": {
+        "kimlik": "db3ef4ae44a5",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Şalgam",
+        "altin": "Şalgam'a",
+        "celdirici": {
+          "kesme_yok": "Şalgama",
+          "uyum": "Şalgam'e"
+        },
+        "secenek": [
+          "Şalgam'e",
+          "Şalgama",
+          "Şalgam'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Şalgam\n\nA) Şalgam'e\nB) Şalgama\nC) Şalgam'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5f7ce2171c34",
+      "source_record": {
+        "kimlik": "5f7ce2171c34",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Ramazanlar",
+        "altin": "Ramazanlar'a",
+        "celdirici": {
+          "kesme_yok": "Ramazanlara",
+          "uyum": "Ramazanlar'e"
+        },
+        "secenek": [
+          "Ramazanlar'a",
+          "Ramazanlara",
+          "Ramazanlar'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Ramazanlar\n\nA) Ramazanlar'a\nB) Ramazanlara\nC) Ramazanlar'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:482722543bcc",
+      "source_record": {
+        "kimlik": "482722543bcc",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kumçeltiği",
+        "altin": "Kumçeltiği'ye",
+        "celdirici": {
+          "kesme_yok": "Kumçeltiğiye",
+          "uyum": "Kumçeltiği'ya"
+        },
+        "secenek": [
+          "Kumçeltiği'ya",
+          "Kumçeltiği'ye",
+          "Kumçeltiğiye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kumçeltiği\n\nA) Kumçeltiği'ya\nB) Kumçeltiği'ye\nC) Kumçeltiğiye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:53df1343b0f0",
+      "source_record": {
+        "kimlik": "53df1343b0f0",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Cimak",
+        "altin": "Cimak'a",
+        "celdirici": {
+          "kesme_yok": "Cimaka",
+          "yumusatildi": "Cimağ'a",
+          "uyum": "Cimak'e"
+        },
+        "secenek": [
+          "Cimaka",
+          "Cimak'a",
+          "Cimağ'a",
+          "Cimak'e"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Cimak\n\nA) Cimaka\nB) Cimak'a\nC) Cimağ'a\nD) Cimak'e\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:cabbe154714d",
+      "source_record": {
+        "kimlik": "cabbe154714d",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yelmük",
+        "altin": "Yelmük'e",
+        "celdirici": {
+          "kesme_yok": "Yelmüke",
+          "yumusatildi": "Yelmüğ'e",
+          "uyum": "Yelmük'a"
+        },
+        "secenek": [
+          "Yelmük'a",
+          "Yelmüke",
+          "Yelmüğ'e",
+          "Yelmük'e"
+        ],
+        "altin_sira": 3,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yelmük\n\nA) Yelmük'a\nB) Yelmüke\nC) Yelmüğ'e\nD) Yelmük'e\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "D"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:0c535af5eb34",
+      "source_record": {
+        "kimlik": "0c535af5eb34",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Aşağıbuzağıveren",
+        "altin": "Aşağıbuzağıveren'e",
+        "celdirici": {
+          "kesme_yok": "Aşağıbuzağıverene",
+          "uyum": "Aşağıbuzağıveren'a"
+        },
+        "secenek": [
+          "Aşağıbuzağıveren'e",
+          "Aşağıbuzağıverene",
+          "Aşağıbuzağıveren'a"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Aşağıbuzağıveren\n\nA) Aşağıbuzağıveren'e\nB) Aşağıbuzağıverene\nC) Aşağıbuzağıveren'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5ef545cd7a03",
+      "source_record": {
+        "kimlik": "5ef545cd7a03",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Örenpınar",
+        "altin": "Örenpınar'a",
+        "celdirici": {
+          "kesme_yok": "Örenpınara",
+          "uyum": "Örenpınar'e"
+        },
+        "secenek": [
+          "Örenpınar'a",
+          "Örenpınara",
+          "Örenpınar'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Örenpınar\n\nA) Örenpınar'a\nB) Örenpınara\nC) Örenpınar'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:1569a4f10714",
+      "source_record": {
+        "kimlik": "1569a4f10714",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Akçabelen",
+        "altin": "Akçabelen'e",
+        "celdirici": {
+          "kesme_yok": "Akçabelene",
+          "uyum": "Akçabelen'a"
+        },
+        "secenek": [
+          "Akçabelene",
+          "Akçabelen'a",
+          "Akçabelen'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Akçabelen\n\nA) Akçabelene\nB) Akçabelen'a\nC) Akçabelen'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:18e41c3fd910",
+      "source_record": {
+        "kimlik": "18e41c3fd910",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Tamdere",
+        "altin": "Tamdere'ye",
+        "celdirici": {
+          "kesme_yok": "Tamdereye",
+          "uyum": "Tamdere'ya"
+        },
+        "secenek": [
+          "Tamdere'ye",
+          "Tamdere'ya",
+          "Tamdereye"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Tamdere\n\nA) Tamdere'ye\nB) Tamdere'ya\nC) Tamdereye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:c6428f9665c7",
+      "source_record": {
+        "kimlik": "c6428f9665c7",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yassıbahçe",
+        "altin": "Yassıbahçe'ye",
+        "celdirici": {
+          "kesme_yok": "Yassıbahçeye",
+          "uyum": "Yassıbahçe'ya"
+        },
+        "secenek": [
+          "Yassıbahçe'ye",
+          "Yassıbahçeye",
+          "Yassıbahçe'ya"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yassıbahçe\n\nA) Yassıbahçe'ye\nB) Yassıbahçeye\nC) Yassıbahçe'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:56bebde193b2",
+      "source_record": {
+        "kimlik": "56bebde193b2",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Velişih",
+        "altin": "Velişih'e",
+        "celdirici": {
+          "kesme_yok": "Velişihe",
+          "uyum": "Velişih'a"
+        },
+        "secenek": [
+          "Velişihe",
+          "Velişih'a",
+          "Velişih'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Velişih\n\nA) Velişihe\nB) Velişih'a\nC) Velişih'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:915029238b35",
+      "source_record": {
+        "kimlik": "915029238b35",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yaylak",
+        "altin": "Yaylak'a",
+        "celdirici": {
+          "kesme_yok": "Yaylaka",
+          "yumusatildi": "Yaylağ'a",
+          "uyum": "Yaylak'e"
+        },
+        "secenek": [
+          "Yaylak'e",
+          "Yaylağ'a",
+          "Yaylaka",
+          "Yaylak'a"
+        ],
+        "altin_sira": 3,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yaylak\n\nA) Yaylak'e\nB) Yaylağ'a\nC) Yaylaka\nD) Yaylak'a\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "D"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:56669fd6b8d0",
+      "source_record": {
+        "kimlik": "56669fd6b8d0",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Hacınabi",
+        "altin": "Hacınabi'ye",
+        "celdirici": {
+          "kesme_yok": "Hacınabiye",
+          "uyum": "Hacınabi'ya"
+        },
+        "secenek": [
+          "Hacınabi'ya",
+          "Hacınabi'ye",
+          "Hacınabiye"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Hacınabi\n\nA) Hacınabi'ya\nB) Hacınabi'ye\nC) Hacınabiye\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:c1632b7866da",
+      "source_record": {
+        "kimlik": "c1632b7866da",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Alballar",
+        "altin": "Alballar'a",
+        "celdirici": {
+          "kesme_yok": "Alballara",
+          "uyum": "Alballar'e"
+        },
+        "secenek": [
+          "Alballara",
+          "Alballar'e",
+          "Alballar'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Alballar\n\nA) Alballara\nB) Alballar'e\nC) Alballar'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:67bf295641d9",
+      "source_record": {
+        "kimlik": "67bf295641d9",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Kupriyet",
+        "altin": "Kupriyet'e",
+        "celdirici": {
+          "kesme_yok": "Kupriyete",
+          "yumusatildi": "Kupriyed'e",
+          "uyum": "Kupriyet'a"
+        },
+        "secenek": [
+          "Kupriyet'e",
+          "Kupriyete",
+          "Kupriyet'a",
+          "Kupriyed'e"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Kupriyet\n\nA) Kupriyet'e\nB) Kupriyete\nC) Kupriyet'a\nD) Kupriyed'e\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:f7718ceecfb5",
+      "source_record": {
+        "kimlik": "f7718ceecfb5",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Arsiyan",
+        "altin": "Arsiyan'a",
+        "celdirici": {
+          "kesme_yok": "Arsiyana",
+          "uyum": "Arsiyan'e"
+        },
+        "secenek": [
+          "Arsiyan'e",
+          "Arsiyan'a",
+          "Arsiyana"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Arsiyan\n\nA) Arsiyan'e\nB) Arsiyan'a\nC) Arsiyana\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:9d630f108eb7",
+      "source_record": {
+        "kimlik": "9d630f108eb7",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Sekene",
+        "altin": "Sekene'ye",
+        "celdirici": {
+          "kesme_yok": "Sekeneye",
+          "uyum": "Sekene'ya"
+        },
+        "secenek": [
+          "Sekene'ye",
+          "Sekeneye",
+          "Sekene'ya"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Sekene\n\nA) Sekene'ye\nB) Sekeneye\nC) Sekene'ya\n\nCevap:",
+      "labels": "ABC",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4e07499c4d2f",
+      "source_record": {
+        "kimlik": "4e07499c4d2f",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Üçkonak",
+        "altin": "Üçkonak'a",
+        "celdirici": {
+          "kesme_yok": "Üçkonaka",
+          "yumusatildi": "Üçkonağ'a",
+          "uyum": "Üçkonak'e"
+        },
+        "secenek": [
+          "Üçkonağ'a",
+          "Üçkonak'a",
+          "Üçkonak'e",
+          "Üçkonaka"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Üçkonak\n\nA) Üçkonağ'a\nB) Üçkonak'a\nC) Üçkonak'e\nD) Üçkonaka\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "B"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:04cd4e6b22a1",
+      "source_record": {
+        "kimlik": "04cd4e6b22a1",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Demirlik",
+        "altin": "Demirlik'e",
+        "celdirici": {
+          "kesme_yok": "Demirlike",
+          "yumusatildi": "Demirliğ'e",
+          "uyum": "Demirlik'a"
+        },
+        "secenek": [
+          "Demirlik'e",
+          "Demirliğ'e",
+          "Demirlike",
+          "Demirlik'a"
+        ],
+        "altin_sira": 0,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C, D. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Demirlik\n\nA) Demirlik'e\nB) Demirliğ'e\nC) Demirlike\nD) Demirlik'a\n\nCevap:",
+      "labels": "ABCD",
+      "expected": "A"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:a9ec36a4bc1c",
+      "source_record": {
+        "kimlik": "a9ec36a4bc1c",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Yeliyen",
+        "altin": "Yeliyen'e",
+        "celdirici": {
+          "kesme_yok": "Yeliyene",
+          "uyum": "Yeliyen'a"
+        },
+        "secenek": [
+          "Yeliyene",
+          "Yeliyen'a",
+          "Yeliyen'e"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Yeliyen\n\nA) Yeliyene\nB) Yeliyen'a\nC) Yeliyen'e\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:d53da8b8e887",
+      "source_record": {
+        "kimlik": "d53da8b8e887",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Solganlar",
+        "altin": "Solganlar'a",
+        "celdirici": {
+          "kesme_yok": "Solganlara",
+          "uyum": "Solganlar'e"
+        },
+        "secenek": [
+          "Solganlar'e",
+          "Solganlara",
+          "Solganlar'a"
+        ],
+        "altin_sira": 2,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Solganlar\n\nA) Solganlar'e\nB) Solganlara\nC) Solganlar'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "C"
+    },
+    {
+      "source_id": "turkmorfbench:3.8.0:cekirdek:06fd2207fd4d",
+      "source_record": {
+        "kimlik": "06fd2207fd4d",
+        "kova": "istisna_ozel_ad",
+        "gorev": "yonelme",
+        "govde": "Karageyikler",
+        "altin": "Karageyikler'e",
+        "celdirici": {
+          "kesme_yok": "Karageyiklere",
+          "uyum": "Karageyikler'a"
+        },
+        "secenek": [
+          "Karageyiklere",
+          "Karageyikler'e",
+          "Karageyikler'a"
+        ],
+        "altin_sira": 1,
+        "gercek": true,
+        "istisna_kovasi": "ozel_ad",
+        "okunus": null
+      },
+      "prompt": "Türkçe biçim bilgisi sorusunu cevapla.\nYalnızca şu harflerden birini yaz: A, B, C. Açıklama ekleme.\n\nGörev: Verilen özel ada yönelme hâli eki getir.\nGövde: Karageyikler\n\nA) Karageyiklere\nB) Karageyikler'e\nC) Karageyikler'a\n\nCevap:",
+      "labels": "ABC",
+      "expected": "B"
+    }
+  ]
+}
