@@ -142,6 +142,9 @@ def test_null_benchmark_name_is_rejected_without_changing_record(client):
     )
 
     assert response.status_code == 422
+    errors = response.json()["detail"]
+    assert isinstance(errors, list)
+    assert any(error["loc"] == ["body", "name"] for error in errors)
 
     fetched = client.get(f"/benchmarks/{benchmark_id}")
     assert fetched.status_code == 200

@@ -1,4 +1,4 @@
-from models import Benchmark, Run
+from models import Benchmark, Model, Run
 
 
 def test_create_model(client):
@@ -142,6 +142,9 @@ def test_null_model_name_is_rejected_without_changing_record(client):
     )
 
     assert response.status_code == 422
+    errors = response.json()["detail"]
+    assert isinstance(errors, list)
+    assert any(error["loc"] == ["body", "name"] for error in errors)
 
     fetched = client.get(f"/models/{model_id}")
     assert fetched.status_code == 200
@@ -177,3 +180,100 @@ def test_delete_model_with_run_returns_409(client, db_session):
     fetched = client.get(f"/models/{model_id}")
     assert fetched.status_code == 200
     assert fetched.json()["id"] == model_id
+
+
+def test_create_model_saves_provider_and_assistant_id(client):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Alparslan",
+            "provider": "aigency",
+            "assistant_id": 16,
+        },
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+    assert data["provider"] == "aigency"
+    assert data["assistant_id"] == 16
+
+    fetched = client.get(f"/models/{data['id']}")
+
+    assert fetched.status_code == 200
+    assert fetched.json()["provider"] == "aigency"
+    assert fetched.json()["assistant_id"] == 16
+
+
+def test_update_model_saves_provider_and_assistant_id(client):
+    created = client.post(
+        "/models",
+        json={"name": "Bağlantısı hazırlanacak model"},
+    )
+    assert created.status_code == 201
+    model_id = created.json()["id"]
+
+    response = client.patch(
+        f"/models/{model_id}",
+        json={
+            "provider": "aigency",
+            "assistant_id": 16,
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["provider"] == "aigency"
+    assert response.json()["assistant_id"] == 16
+    assert response.json()["name"] == "Bağlantısı hazırlanacak model"
+
+    fetched = client.get(f"/models/{model_id}")
+
+    assert fetched.status_code == 200
+    assert fetched.json()["provider"] == "aigency"
+    assert fetched.json()["assistant_id"] == 16
+
+
+def test_create_local_model_saves_identifier(client, db_session):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Yerel Erk-14B Q4",
+            "provider": "llama_cpp",
+            "model_identifier": "erk-14b-q4_k_m",
+        },
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+
+    assert data.get("model_identifier") == "erk-14b-q4_k_m"
+    assert data["provider"] == "llama_cpp"
+    assert data["assistant_id"] is None
+
+    model = db_session.get(Model, data["id"])
+
+    assert model.model_identifier == "erk-14b-q4_k_m"
+
+
+def test_create_evren_model_saves_connection(client, db_session):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Gemma 4 31B — EVREN",
+            "provider": "evren",
+            "model_identifier": "gemma-4-31b",
+        },
+    )
+
+    assert response.status_code == 201, response.json()
+    data = response.json()
+    assert data["provider"] == "evren"
+    assert data["model_identifier"] == "gemma-4-31b"
+    assert data["assistant_id"] is None
+    model = db_session.get(Model, data["id"])
+    assert model.provider == "evren"
+    assert model.model_identifier == "gemma-4-31b"
+    fetched = client.get(f"/models/{model.id}")
+    assert fetched.status_code == 200
+    assert fetched.json() == data
