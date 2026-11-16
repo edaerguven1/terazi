@@ -1,0 +1,49 @@
+﻿tokenizer,revision,text,token_count
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Bugün evlerimizden erkenden çıktık.,12
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Arkadaşlarımızla görüşemeyecekmişiz.,11
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Veritabanı bağlantısı başarıyla oluşturuldu.,11
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,18
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,19
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,"Merhaba, nasılsın? Bugün birlikte kahve içelim mi?",20
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Gelemeyeceklerimizden haber bekliyoruz.,14
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Çocuklarımızın arkadaşlarıyla tanıştık.,11
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,HTTP isteği başarısız olduğunda sunucu 404 yanıtı döndürdü.,23
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Veritabanı işlemi tamamlanamadığı için değişiklikler geri alındı.,23
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Ölçüm sonuçları tek başına modelin doğruluğunu göstermez.,18
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,Toplantı 29.10.2026 tarihinde saat 09.30'da başlayacak.,31
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,"Ürünün fiyatı 1.250,50 TL; indirim oranı %15.",22
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,"Çağrı, öğleden sonra Iğdır'dan İstanbul'a dönecek.",19
+ecloudtech/Erk-14B,8584b14a829d5cc803bc227f44e9012e36e8ad04,"Yarın hava nasıl olacak?
+Yağmur yağarsa evde kalacağız.",20
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Bugün evlerimizden erkenden çıktık.,12
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Arkadaşlarımızla görüşemeyecekmişiz.,11
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Veritabanı bağlantısı başarıyla oluşturuldu.,11
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,18
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,19
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,"Merhaba, nasılsın? Bugün birlikte kahve içelim mi?",20
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Gelemeyeceklerimizden haber bekliyoruz.,14
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Çocuklarımızın arkadaşlarıyla tanıştık.,11
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,HTTP isteği başarısız olduğunda sunucu 404 yanıtı döndürdü.,23
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Veritabanı işlemi tamamlanamadığı için değişiklikler geri alındı.,23
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Ölçüm sonuçları tek başına modelin doğruluğunu göstermez.,18
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,Toplantı 29.10.2026 tarihinde saat 09.30'da başlayacak.,31
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,"Ürünün fiyatı 1.250,50 TL; indirim oranı %15.",22
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,"Çağrı, öğleden sonra Iğdır'dan İstanbul'a dönecek.",19
+Qwen/Qwen3-14B,40c069824f4251a91eefaf281ebe4c544efd3e18,"Yarın hava nasıl olacak?
+Yağmur yağarsa evde kalacağız.",20
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Bugün evlerimizden erkenden çıktık.,19
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Arkadaşlarımızla görüşemeyecekmişiz.,21
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Veritabanı bağlantısı başarıyla oluşturuldu.,25
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,İstanbul'da yağmur yağıyor; sıcaklık 12 derece.,25
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Yapay zekâ modellerinin başarımını nasıl ölçebiliriz?,30
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,"Merhaba, nasılsın? Bugün birlikte kahve içelim mi?",26
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Gelemeyeceklerimizden haber bekliyoruz.,19
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Çocuklarımızın arkadaşlarıyla tanıştık.,26
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,HTTP isteği başarısız olduğunda sunucu 404 yanıtı döndürdü.,32
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Veritabanı işlemi tamamlanamadığı için değişiklikler geri alındı.,33
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Ölçüm sonuçları tek başına modelin doğruluğunu göstermez.,32
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,Toplantı 29.10.2026 tarihinde saat 09.30'da başlayacak.,28
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,"Ürünün fiyatı 1.250,50 TL; indirim oranı %15.",27
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,"Çağrı, öğleden sonra Iğdır'dan İstanbul'a dönecek.",32
+openai-community/gpt2,607a30d783dfa663caf39e06633721c8d4cfcd7e,"Yarın hava nasıl olacak?
+Yağmur yağarsa evde kalacağız.",31

@@ -1,0 +1,43 @@
+{
+  "protocol_version": "final-choice-v3",
+  "decision_date": "2026-11-12",
+  "generation_method": "free-text-v1",
+  "parser_rule": "leading-choice-v2",
+  "primary_metric": "selection_accuracy",
+  "secondary_metrics": [
+    "strict_format_valid_rate",
+    "selection_unresolved_rate",
+    "truncated_response_rate"
+  ],
+  "response_completion_policy": {
+    "accept_stop": true,
+    "accept_nonempty_length_response": true,
+    "store_finish_reason": true,
+    "score_truncated_response_with_same_parser": true,
+    "reject_empty_response": true,
+    "reject_other_finish_reasons": true
+  },
+  "selection_rule": {
+    "accept_exact_single_letter": true,
+    "accept_leading_letter_delimiters": [
+      ")",
+      "."
+    ],
+    "reject_multiple_distinct_choices": true,
+    "reject_out_of_range_choice": true,
+    "unresolved_counts_as_incorrect": true,
+    "uses_expected_answer_during_extraction": false
+  },
+  "bootstrap": {
+    "repetitions": 2000,
+    "seed": 42,
+    "reading_group": "passage",
+    "morphology_group": "stem"
+  },
+  "legacy_policy": {
+    "preserve_single_letter_v1_scores": true,
+    "mutate_existing_runs": false,
+    "analyze_saved_responses_separately": true,
+    "analysis_version": "choice-analysis-v2"
+  }
+}

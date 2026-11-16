@@ -1,0 +1,869 @@
+{
+  "manifest_version": 1,
+  "scope": "budgeted-subset-v1",
+  "parent_manifest_sha256": "b01e692c387793eee365967d60be635d74fd261cfb056ebeef1686c978c29a90",
+  "seed": 42,
+  "generation_method": "free-text-v1",
+  "parser_rule": "single-letter-v1",
+  "benchmarks": [
+    {
+      "source_benchmark_id": 6,
+      "task_type": "reading",
+      "source_snapshot": {
+        "source_sha256": "5cdddbd0e84ead18e37cab8747731f10508e54a7c916f7acdf04b155e7039f80",
+        "prompts_sha256": "2a3fe48cd022ef43e2bf904ab016d157a9fb6ed56b53f4b4a82c360c8bdba69c",
+        "question_count": 900
+      },
+      "sample_snapshot": {
+        "source_sha256": "40437a965f460da1ce20c5753118c0c3f682e54237379ad410b615dc67c92f9d",
+        "prompts_sha256": "f2d738f4826e5c4b208d09f367de193af33d9304bea684f671c11f15d0ef8390",
+        "question_count": 100
+      },
+      "selection_method": "uniform-passage-then-question-v1",
+      "category_quotas": {},
+      "choice_count_distribution": {
+        "4": 100
+      },
+      "questions": [
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:102",
+          "group_sha256": "a29cc9706963d18841a3ab54b46a0218b2e0895cc0b65fd46680c692975c2943"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:111",
+          "group_sha256": "bce5a8eb9e8d615bce59b5c458c70d7942a1eb18972f37aa6c45fbefbcc2dc42"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:115",
+          "group_sha256": "af6b7a4fcb400a204d79389e860a6a3a7bf1d0d900561f4a8efcde430d19ba8d"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:122",
+          "group_sha256": "ac8bf46a7cacdd428e3878d77fb72ac767887e2fec63df13f93a2a0bb7f11690"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:139",
+          "group_sha256": "5fdcaa6fb176658e911d0d1a5a216d8a0c29eb65c1dfe37afb6811f2888d6897"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:151",
+          "group_sha256": "5c500fa6ad2777f879d8ebdc9a96650abaae9a09282781f38820c512e1d30367"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:153",
+          "group_sha256": "6561963e7dd30bb82a5d3c470cd23177042dc7dfa7919e828a557d153417a5cd"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:169",
+          "group_sha256": "0cb10597d700fe9513eb21e61b38b2e793dad98c41582f1a10f936c983e07da2"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:17",
+          "group_sha256": "36c9b32949a1c2af6dbd8c5d8ccb5dfdf5d654b178c9ce191d3e67764e4ac8aa"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:175",
+          "group_sha256": "1d0e2e190582ea0bbc45987f9e4935dc0fd57ec77cd6c03e39cb12fd5334be59"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:182",
+          "group_sha256": "4112f3c1c4add26ded60c6fb5248af82fc7463422fea0ecf1bfa97df3afbfba0"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:196",
+          "group_sha256": "db717858ff02c7c3d1239c68a8ea704b1eb302d40fd93474d9b223ca7a8718ec"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:204",
+          "group_sha256": "69c76130765748d7e5b733c38a1232f9323db029983d88fde472566173e59134"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:213",
+          "group_sha256": "76922998a6c5481f7b0f6f243a7ef8d0e78de15121db46de38d8f1fccf9f4010"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:217",
+          "group_sha256": "e18948ad67fe4da842b31261f527770c3bb74c8ec78900ea0814eaca51734efb"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:229",
+          "group_sha256": "bc5687f09eaa2b16514e1efd10200fc525b177cdb6351f0aef963f0e85662f05"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:262",
+          "group_sha256": "e9bd4751abf0e60afe74ce5698efdd4577318d05ecc62e33f7ae97c90187adca"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:269",
+          "group_sha256": "31f4fbeb76c4481ff3339664d599666ba2d94a500915f7b099ceba23a741e194"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:273",
+          "group_sha256": "949809093281c60c6f88ef716bea93e9e99ff84d0cb7235f8cfe5404b3ef742d"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:276",
+          "group_sha256": "b0eeb0b4b7b4bf1aba5b0b6b969e5ee21fee536df3908299f3b27463748929bc"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:28",
+          "group_sha256": "620062b745145397a611df091baebab35efd04d673b9cae2dd3839280b23e812"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:282",
+          "group_sha256": "2b5477c02c1559b83a0e3be12316dc05804a5149e2d40d0ec69616300d94a02d"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:288",
+          "group_sha256": "4103ee6fd5cb7ff53d617673d25b38041088386d7641cd44b0944eea40d85c7d"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:291",
+          "group_sha256": "368749200882755dadfbc01d1965dc88465276c5bec32912b97f763159957d6d"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:297",
+          "group_sha256": "f598b8986b5c2428beb6369870a3e9d39c4e055c2d8dd6458696b55286001907"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:304",
+          "group_sha256": "6353cd763b211fa3c6e1e9ecb1f755bdf014322f26ea0fe64894f50031bb961a"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:320",
+          "group_sha256": "7ceaeeb747f6d832391b23952d2a12ddb4f9664e17e340f05809e257eab351e1"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:324",
+          "group_sha256": "c436788618c2cc687b583b9e5b5d10f5f94c5f46e100bf9c87c079e85f39c959"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:332",
+          "group_sha256": "7661603857e3c8b6002258e4ed9aeb4ea45b6fe18342191cc5f6da4805367615"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:342",
+          "group_sha256": "abed8d74d9ae16ebf2e604c3ebd39fbcdce26f3d5a62c9d7b72b0791a55b1919"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:343",
+          "group_sha256": "ecfeed8d704137c5aac63523087186c020276d460a939066b8716c27eeefce29"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:346",
+          "group_sha256": "73b5fcc750fc8b1cb6856e71a899dc49a452362eaa1eb39cff111cf356027a1b"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:347",
+          "group_sha256": "66ed8d4811e6f8357bb272f0207a4aa5265121e8f37dd0c6e006df69bf504d48"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:364",
+          "group_sha256": "7f15dce52ee84d6e85df6944f674e0d0b2cdee3ca316de5a6828d9796f653935"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:374",
+          "group_sha256": "b68563bc5ed11e6a81917f9aefca770584becf003fdcf2731f0ec11203b81879"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:376",
+          "group_sha256": "8274447d0aef1fb1bd8b6451e2b2bdcbc9b3563aae7bacf395c27bf821af33d1"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:381",
+          "group_sha256": "054a64b58c09e7400facb9ed2857b32fd306891d2eeeaa2edbd97840bb234ae4"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:396",
+          "group_sha256": "485cdbeb78065b360bff327c1debaf958902a8f83a6ce3a6613d774b2114f370"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:397",
+          "group_sha256": "91f5df855f954748678909ea63acd218b9e6a206e680932aa92dc9111d5ca37a"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:40",
+          "group_sha256": "cac368dd55c5b6c01401451867a365cfb09e6fcd13e92a45f09602506ee0e383"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:412",
+          "group_sha256": "43555b9e13af117a560783232aa1b75d6895062a1b3255876ea573bb7131e330"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:422",
+          "group_sha256": "47c10180d68f250805c5c8fec26f51ea8c9a36b31871a586bc19e30da7ca49d8"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:430",
+          "group_sha256": "8fc90ef5c656f100e3f515abf013715cdc2bcbe48cb2f1c759918e26c5b15f40"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:432",
+          "group_sha256": "80359b1661adc1b2723bb4f663465c09468e2ad3b5142ad89686d33c0f7418ae"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:435",
+          "group_sha256": "a95c0e88304609e411e98887040bfba6b8d5d1f09772dc9edef24db55a835c8a"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:447",
+          "group_sha256": "8bb2fa6497e55e196599f5fb9634e46b0b075a6f5c0e1d082c21cd1329dd2f2f"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:453",
+          "group_sha256": "b71cf86ffe45e14646ca53a939841348984ced4c2767e019ebfbf3b08e8bf7d8"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:459",
+          "group_sha256": "55090ec82e9d712e925ab89c519e6def4de752161942f207ba2b811c08fef062"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:473",
+          "group_sha256": "18dc22348e97a7f9c63e008817e08bf1119cccc7f73fc720d123f1741983cfd9"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:497",
+          "group_sha256": "afa841ea312e70f4559013227e90298617faf5536038e51ae649b138cfcbe259"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:498",
+          "group_sha256": "eedf7807013bd3d3acd47510c9f4c7d52d5885e459ea50ae5abaafb53f6723c3"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:51",
+          "group_sha256": "ffd734fcec631e94c34c471ed64be3dd9bbbaa3ca7cb6792a625e7949666d3c0"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:516",
+          "group_sha256": "1d5f7115f873d785f4067d85dbae15423708a0a3a4c02b03aaf895b826bd670c"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:525",
+          "group_sha256": "ce44d24d2ef97bf16711b563b134afeefef09dc59c1ae6119ce1d30a8d895ad7"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:526",
+          "group_sha256": "b2f7cdae00ef91921a7784140c8402b266c24f21c3a522785fe0d92bff67821e"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:54",
+          "group_sha256": "7fad0dae1d81238eee706075b28b5468074ac851ba62dcf6d66dd15584cf4bdb"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:547",
+          "group_sha256": "c60c74fceebe316fd6bf3e0973987ea6fc3ddeab12b69012ead8e84b4993f1af"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:55",
+          "group_sha256": "e7641b633e29bf392d104fc81d6954356a9c35a7e69c1c1c167aae210e555810"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:556",
+          "group_sha256": "4b9e9fd1d432db352c7eb2bbd957e7d2921fb423d3ec2cb94ee08e331ea8edbf"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:560",
+          "group_sha256": "cc3ad2d693c9f7ac7edc1e1040727ece8ee56905f77bb41b3cd0eeaa2c9421c9"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:572",
+          "group_sha256": "4bc7c90a8758344a260d2fe9877ce0b530fab63f4771b1891fba87fafdaccb82"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:575",
+          "group_sha256": "4923d6fc82c4f67da1c1ef456f7a6b858b923ecbd2b3f43121d963ee6651f33e"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:596",
+          "group_sha256": "b6575ac1e1834edc3cf4648774a6ff0f73858ebaf5ec414a801768030256f5b2"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:603",
+          "group_sha256": "c3f01bca37c276ccd663c4f4f149ed89616a27e2d47cc8516f559cc3434b6735"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:608",
+          "group_sha256": "6f254a6d2b25d8205bb68eb0b263d11ac596d7b2f03b4e5d8ef72549a1a8b731"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:61",
+          "group_sha256": "3ea2c38a56dace3b9ce386ce7e476502c8f7aacabd8cea5fee9b4b51a745feb4"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:611",
+          "group_sha256": "6e99c63d4d5b7eca1da6e56a1b8de33fedd3e1cbbdb2b3f4c6fc24c066475209"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:613",
+          "group_sha256": "f1373483538460473238eb84f124347de220935d1126ac026dc606aab5693700"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:618",
+          "group_sha256": "835540e8e766f244961d7904e292220ce886d55a3a7b2de4680552baa4eb362b"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:620",
+          "group_sha256": "a0f54a10876c6b0ea81650deb9ae0d1164733cba3df22c5b5a4c72a7fdc964ca"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:623",
+          "group_sha256": "de6c3ee4a6b8f3eca699d4e0855f7ae2ac35db891819724238f39811dfaf2be6"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:626",
+          "group_sha256": "039f25ab4ca5b8638de1e3bdb534eddcc7f88effffb19dbadc15dca941e1867e"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:63",
+          "group_sha256": "33b1afba57ba9a0df8ea90c22bae4df9fca377a82b2f62a1c55fab3c56cfcf25"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:631",
+          "group_sha256": "07d0d63909207d5e2f213639027ae52d03aba00112095dc5476afeb16da0682d"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:641",
+          "group_sha256": "c9a8de4380a36c14e17e53c70f6da706da55cd8c6e86ba437a12edbe0939cffd"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:663",
+          "group_sha256": "3374fab0cf32f51863d79b669717ed38f414776bdfc113cff5a8fbfca4b90e31"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:677",
+          "group_sha256": "c84ddbb497f3f02d0f3e615e0c24f39427b4fd016d9dd6db5ae8c6c711297120"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:683",
+          "group_sha256": "790fcb465eb5c7bdfc611efbeac0e81fc1fc08d959f370aae01e5f9371e93815"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:685",
+          "group_sha256": "c3e0e29d977f47f05d1c02a8b98819d418d9282a5f3e7151e4cd353588f567a8"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:70",
+          "group_sha256": "d4ccabf4ba25656b0b1af00de89ba19fcb0f886d61616bef5517e7decd757ef6"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:714",
+          "group_sha256": "97b9ef7f7548bccde3570eb9f5c83cb781d6e86823fb2831f22d86a4a23746b8"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:716",
+          "group_sha256": "7282add4bc283dc858bc8e6c39e54566acdc792dbecf445029e5b5944ff5705f"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:759",
+          "group_sha256": "9439270f5a4028981025fe8061bd14d6b3b69e32745c9bb5107bfc66aca22648"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:765",
+          "group_sha256": "3fb60d65cefba9840c345616b8856f0f3f06b75d50facb938dd06c17a460410f"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:79",
+          "group_sha256": "1ab124093de7520c93f392650b62701e118fa06675c2c7d929d406adbd97ad72"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:791",
+          "group_sha256": "0bab995bc86e26cb3100a50840ff35cc1a37e478c2fdd9b3a3ddd3f95d2209f9"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:797",
+          "group_sha256": "1c7f428df541c6356a5e608111a0973e9664d8bd59ef67ea004018e4f1d28d03"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:8",
+          "group_sha256": "cbe1ca8ece878f36f27dc5442e9882e7ef9db99d729eb6e9a74755238dc37fee"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:801",
+          "group_sha256": "fb2d614101b9f5284d44b8b063e2a8c0ce7b6fcfd14bb37cf2d42e49f5f46ef8"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:821",
+          "group_sha256": "a50ad043e3c239974ed702f3c5943a611029e711aa3bb382e86d30d912805986"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:828",
+          "group_sha256": "92551a3406e6410a7b89f0d9b52c3e5c4003c6843004d49e36738e3b9f987701"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:829",
+          "group_sha256": "15913388c58da22f3aecd7a14306f510778f8fdc9f85daa8dc43d9e118a40fb9"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:837",
+          "group_sha256": "7dfd9b7445ef74e9b6023142d872477748bf19148b683b412e086a063e78c0ca"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:850",
+          "group_sha256": "f8b8e39162b98b21eb66679130bd7f558160af27357d6275336123059175575e"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:87",
+          "group_sha256": "e2cae1be709b4785c600ab8f97a639e25cd5fa3458a73f8a46cd2a72c877ebc1"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:870",
+          "group_sha256": "21b4e52f4058967deccb8ca92d58af38ee39c5caaac71c5eb47d94c2e56b4f8f"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:883",
+          "group_sha256": "68267908b5321da5e888fdb91853e9687f4b3d94f7b9562661a91b89c241303a"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:885",
+          "group_sha256": "a2ee9afe96d2f1308bd346177bde78f12b20387104aa57dd33a892a8879b737e"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:895",
+          "group_sha256": "c162bdb22134bef242bf520e159d8b4ba8bfa8911b2374e207a8ee9fa1682663"
+        },
+        {
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:91",
+          "group_sha256": "c569f8f5fa2bec98a60344708668b3f9fdfe91645f7080156a14c0af5ba2cfaf"
+        }
+      ]
+    },
+    {
+      "source_benchmark_id": 11,
+      "task_type": "morphology",
+      "source_snapshot": {
+        "source_sha256": "1823fc44655a98d1ebfafef4cfd3fc4a8dc0bdeb27f47dc1a85500db766ffb6d",
+        "prompts_sha256": "23b745fa0f747d9d54e81ea4dcecbd98caa91d62750c38b8ffd969d0aff58b9c",
+        "question_count": 1836
+      },
+      "sample_snapshot": {
+        "source_sha256": "dfcce5bfc84d53b45fddf573cdaec173c85421968a98ebaddf23791256b2113a",
+        "prompts_sha256": "bbb002b802c8841f3d25f59bdc3bac65acdfec90d1bcebec730088aa9edf5921",
+        "question_count": 100
+      },
+      "selection_method": "proportional-category-min-one-unique-stem-v1",
+      "category_quotas": {
+        "ad_cekimi": 19,
+        "ad_yuva": 29,
+        "cati": 5,
+        "ek_zinciri": 5,
+        "fiil_cekimi": 5,
+        "istisna_birlesik_isim": 5,
+        "istisna_ikizlesme": 2,
+        "istisna_kaynastirma_istisna": 1,
+        "istisna_kisaltma": 5,
+        "istisna_ozel_ad": 5,
+        "istisna_sayi": 5,
+        "istisna_unlu_dusmesi": 5,
+        "istisna_uyum_kirici": 4,
+        "yapim_eki": 5
+      },
+      "choice_count_distribution": {
+        "3": 74,
+        "4": 26
+      },
+      "questions": [
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:003dcac145ab",
+          "group_sha256": "964fae328cb4aab172cc377867f033f59ca23a710a862d41bef87468d52ccba0"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:01f563d7cd4c",
+          "group_sha256": "18d8718531d3c68964e45b61c7060d12ae3ca43202871ba9d9da0f6802744f5b"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:0229db86b3e1",
+          "group_sha256": "dcf21930923dc390ecf362f37f66f1852d216ff036f56e61a443379fc295d9af"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:024cafc0b133",
+          "group_sha256": "a89aa839d57b17a824ff4dc8332b3b253f14a8adc1f3beb49fab27ea1d781691"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:04cd4e6b22a1",
+          "group_sha256": "50e909821f7ac16409a878ea5bbc45632c5a38f8f36bd7a0f0ebf58d2f20a83f"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:067aa8f54833",
+          "group_sha256": "0f1bad5be6fe86f4454274a591b010425197c4cc76abd61d23810248ad65f6e5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:0a56cfe5e3d2",
+          "group_sha256": "47f24464a45e25b0f55b7b807e95f0b361c1202fccc758992556324f53680490"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:0f8b77dab601",
+          "group_sha256": "1585bd0e5f5b4c57dc8e8a1c016caac9e429c8944d9e3228b9328feac826f8fb"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:105e485bfe63",
+          "group_sha256": "d5c303e251a3994399b61181586ce2a994c6beb61eb45dcc7a95ec95296f53da"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:141fb80ee306",
+          "group_sha256": "415deaed2b585e320326d7361d15ba563edf84178e9f7761fa5c0f32fb8c6ad0"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:143caeded115",
+          "group_sha256": "01da02c6afa078c0b394291694f344aa4f0dfb0163f05d358a5dc8f0295d248f"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:150c195b9e20",
+          "group_sha256": "e7626d121896c13d14db6dc4ec9a3ca809fbbac7ba506c120bebf8576da8c7a7"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1656fd939854",
+          "group_sha256": "a5eba7b6e017fd476896d5f9fff45c6e68049ef2bd69d6853dcfb086b0a1a648"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:184465b4cd49",
+          "group_sha256": "ac19664caf88eba53d520907c8f274683cc946e35efd7bb5c6fecffedd039a85"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:18521bc84624",
+          "group_sha256": "af4729d34413e4c29508a91703644180196e78779928108c4c2ddae98a0cae42"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:18b4daad93ae",
+          "group_sha256": "a6e038e3f62ffffd46decaf783409b1c093dc3fd46d1d49ed5af523ca0858353"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1a629b46d74a",
+          "group_sha256": "98a1d5a2fe4e1f5aa9901ecd017e494ee8ddfb18a97d1261b5621cd0b5d84098"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1aa55a391d35",
+          "group_sha256": "9aed1b1265a22dc3680751684cc1113208f112a4e0c741dac873540ac2ecd40f"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1bd4aaa6f9af",
+          "group_sha256": "27fa493f202c2de9a1dea6a84810a774d5d9f4a1a4ddfd8c6b3e87a695aeed90"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:2024726438a0",
+          "group_sha256": "04375d95d42390c0b0c41daa34c5fb8392dc255ef8e9d51be4c15137ae8caf66"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:22c29be59ee0",
+          "group_sha256": "49f443a482f3fdb6b44cb629c1ca02432ceefec777c1608763d0e6edc7880d2a"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:249755233599",
+          "group_sha256": "1cafb9495a992500184f0da9e941e251a9774540b5e6beb0e927eb0e6c41c8da"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:24a3c9e5e356",
+          "group_sha256": "3e0047bbab7e787069bab24e2c5814697bca402550811dd521b5c67264a869b5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:29b7be762148",
+          "group_sha256": "39eaea9695ae358a302c518b56f234cf1713805f295b4c8c2013ce8ee366fbf5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:31d08c95cbc6",
+          "group_sha256": "410442632b38999c0a4c5792d96c1b3c5d96dda4b0b92da8f43c0d154930305a"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:36730ad55ded",
+          "group_sha256": "476ec311da62d41287f5977d8998ee878d672dd8c3982475096505535c3a7697"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:37537f955d16",
+          "group_sha256": "cfff107be7d4e4a299d213d6da143e9ae0728c190be95e6fa4f323d32ea9a1b1"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:38c532db72f2",
+          "group_sha256": "cec03cd7cb189f5f514267de5fb9a1a4f151cd6fa0de93074bc282a7510101f5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:3a0f51959abb",
+          "group_sha256": "2b682bd5126845027f1cb7759bc8403bb57bd9c5c94c6cefe715d93da81a297c"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:40bdd1ad133a",
+          "group_sha256": "fa36a2f340ffc362d9c4c55565e9393592811d87743712b2e2edb46b3b507673"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:4154d8c806a8",
+          "group_sha256": "2caf2dd39470e75eec70ade99225b0cc21cd717c889d2dda8a827adc67565a7d"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:44ebc2f7517f",
+          "group_sha256": "3f2a657ab246e201ed093dfe644fb22f3fb5b5c581c819f26eb247afead4534a"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:46501da03d54",
+          "group_sha256": "e506444aa27996e281801450624966d096ddefdc803f31d1f1b709211039ffde"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:465d510e8132",
+          "group_sha256": "cd6be2a9471f2fbcb6265b3fb0de7fd36bb223fad722aa4595ba42dfefe827dd"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:465f5c99fe9f",
+          "group_sha256": "2ec2886e335dba24998b6b94cf6666a35e13cdd470d9649d6c1fc284677a9d63"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:4b312e64298b",
+          "group_sha256": "bd8d41530d2ab48dc75f9b7aca93bf36c503472901aa9340ba9a9c285a4ad99c"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:4c71a8a8c1e3",
+          "group_sha256": "234275299f6b0441b9230c80de808fbff6da62f555d610f0ba62aad209585b5d"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:51913f03f28a",
+          "group_sha256": "06a638fd5ad669ebbe154044ca42561dc43eb98410b45e02e31836201eff0202"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:5e13cc90ce7c",
+          "group_sha256": "af9dcbe5a5396a6c5a1d2d8612c9e8e51d626c48dd09e83fd7caaaae2c7e2212"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:5f26b5e1f61c",
+          "group_sha256": "9fee3fd4a37a416e0de25a64a7e0f1b800e522dc1377d7be49af658a88f96959"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:5f7f032d2464",
+          "group_sha256": "8e0c89f8cd69edf399e5b7ce73cd8d43831e5e29818ab5346fa9e3b345466bb9"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:666a14df2767",
+          "group_sha256": "42adcb9c79a4577f17625aaff9e5ff8e44366bdb6e709445409ee6684854a1ca"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:66809c6053d1",
+          "group_sha256": "bf582296ae5681517f9ec9e68af919f7a41542f7152e7239d4c972cbe6d474d5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:66aaf7a8d294",
+          "group_sha256": "82d180120847394dc053f457ffd6fdac902d8c06a12da02ced72cc76eddc7072"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:69c75df7f0a8",
+          "group_sha256": "f489e2784396718ef282c27540b60dde345c5e2f60afe8ee97988cbcda9e94bb"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:6e0c9844132c",
+          "group_sha256": "9275d8bb61b8db83dceb94919a3dc6439ad129c78a602273dd1ca5b2718270e4"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:74779ed5eafa",
+          "group_sha256": "29bf7de4ef74f878ad414ff147bf7b7d90d111fd95ca0d09653c595e40c0d486"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7596fd4e37d9",
+          "group_sha256": "c1cfa8f14cebf30da523b4f587f2a6fda21c2566b510431529cce7ba6a03a8f4"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7614adbd0761",
+          "group_sha256": "40fec53d483abc377921496af4fd1219edcfa133275f12ad9cc5e1341d9173c2"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:768edff75949",
+          "group_sha256": "4c4ff6c4d455fdbbd275b8415f9f521ead8984c13259f216ee86a0c3625697f5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:774c0a6c26cb",
+          "group_sha256": "41b65b6807959c50a92973d9f91780591b0efc7bebc7ecd1a3438bfdcbc43389"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7e75b2451447",
+          "group_sha256": "2dca056298b1b31b0b6caa7e595870ae3a5f140bd9063df46adc82f069e31fdc"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7fbb101452ce",
+          "group_sha256": "b0ed8b7623256b9278008004755e336c31424977dc77fd1ef4e01819145022df"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:82fd7a8ccc9c",
+          "group_sha256": "cdf1ae2df863bf711002e211f7b6bbf5b2f576ba52d0a54a1b748f0f5caa6a4f"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8489f78d1476",
+          "group_sha256": "cb156240683fb5872e46940a808cc381db30c34d6569ce48b99df466acf9c620"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:85dcba55ebf2",
+          "group_sha256": "5de84ca0a37f0a85108fcec1b1484a19811389e38194d8d0cb55d28ed2f829f8"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:885b273da714",
+          "group_sha256": "f0b5878789e89007d72e94c7bbe4dccad2215cd16f1c1c9b9b1f0a2bf3934df4"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8a6d9bde3f6a",
+          "group_sha256": "c2671e9dfd3506755a52c307efea066ec81643751089cac94f46af1fe3ec5975"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8ad8f0d29a21",
+          "group_sha256": "8d8e0f5c85cc22b8f19c739b2bfef5a26a668f3d8b7bf18514a38705bc2c3cce"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8dacddf24c24",
+          "group_sha256": "f72e9783e608ca5a946a41776d34a841f873d8b7861c6d58954fa347b8b1b283"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:91414c89ac93",
+          "group_sha256": "804f9a5b904ea79fe83c367bb2258db7b9e582e7ae741ffd7a9fba684237757e"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:9318851e8715",
+          "group_sha256": "103c93cb2d7bba6c534f7e60bc95888080c4b9bece8a4dba31a7bc89cc51dda6"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:95127290c42f",
+          "group_sha256": "1d5c3807efb73903c210f52b033c5336a4f402eda9bc41934094d76b28e1de5a"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:95a6324cfde4",
+          "group_sha256": "b14e11c342ae26ec7c6549180f424bd3d5427d31297d3d172a8edafad73eb2c3"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:98375b8b4709",
+          "group_sha256": "d8ad262b7eac510adaaa9d7a91db843bd260452b145469acd96d43859a858a95"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:9aa7e6afb463",
+          "group_sha256": "db60e38acb0af6816048961439d71f5758a886bdbefc1b02d1e58978d966babe"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:9fc0e29dd626",
+          "group_sha256": "157529f3538173da71f7568ddfb6acbbb020d57aeb5167f714e621b1adf15c91"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a0ec27f808bf",
+          "group_sha256": "47a65811a34b807b983386d38c081de1bab6fd6d2485e101edf16927aac27769"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a224fbc56245",
+          "group_sha256": "168d07b63cd3e3a3c189c4e6e4aa9bd0a196468d2671ffabef9dc33578c1dad1"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a4bf8d246e29",
+          "group_sha256": "f89398e8a41f436a38c908d50e1b8efb13ebe67667e270b414f9c079915ac152"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a5653b0a4c92",
+          "group_sha256": "39b0acabe12ef324c2ac19e970e38801dc72eaa52f47bb7e7d81294dbbb7a696"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a8d6ab24d7fb",
+          "group_sha256": "df672200317df041c39ae0f800dcb08f1c94673da5e5616c8487ac12671533db"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a9783396e7be",
+          "group_sha256": "1fabc3da5dd8ad8e5fecd7b1430d33cb6694b0216e6b673799284465f0014e4f"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:aedb93852234",
+          "group_sha256": "64fa86734a027038899a4ce059d85b8dbaa73113f25363c9962a4b78e3e6c5d1"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:b2edbe97bbc6",
+          "group_sha256": "a5c948ec5cfa38653996ae3089c8d1d241cb3f0085776c3963ebe5d03b21065d"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:b4068e4d2184",
+          "group_sha256": "789d9e7dc67f986660d9b28f5946cce995f9b145e4c2ef61828679cee07bb316"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:b764aaee3060",
+          "group_sha256": "d20a3e1d6f2abd82d1d8bfa41fb07b1da505a6f56e1f8500e2b3dd28d2ad5843"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c03c121c5bb2",
+          "group_sha256": "9165a27583ed658f7cffdc42a3c76a15dcfe7260823011adfdc896f53e5529c3"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c16fc7dbce3c",
+          "group_sha256": "4f61908be15ec7324cf74ad52d48e3e442870886c7b2c97cc9951065524d6cc4"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c1f40115af9c",
+          "group_sha256": "a27aded26916facec719c3efd81ced66b267841fe04eaf9b52e003e413e375fa"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c23e7c04363e",
+          "group_sha256": "e3dc0418b392056d2e04fb585b3037826f9b5e2adc1cb1461ab732923c47ebb5"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c386f53aa0f1",
+          "group_sha256": "1273b8bc8d7b6f3591541bd77979d61b3ef4b84574e2fb83c4d60655b0fc5373"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c41b363ec177",
+          "group_sha256": "84bc5aefb7e3a4c94b33cc2fa84071614cbc855b5c7c75a3ec517783ed9a2a03"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c76dfd7863f5",
+          "group_sha256": "e792f6541a882328424d8a52fb6beb5649b5634fa819a32933b5cbd17eb082f2"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c961e4adc6e3",
+          "group_sha256": "957784e80e9e61786619d597794d71ff26778db07c54863bc614d158b69dc4d6"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:cabbe154714d",
+          "group_sha256": "85289d5473395d4a4b912e6f5f252578d62d53061edbd08faef61cee5c7eaee2"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:cdabf2df5ee0",
+          "group_sha256": "25e8c926d9aefc1c616e561e41b9508c026971173ed1dd0c53aae3df39a46f77"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:dee5629e6dd9",
+          "group_sha256": "eff1bc11724154bdba7eb94e65b896bccc392821d5dcfceb58fea9e8f259f499"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e3edd3af6110",
+          "group_sha256": "951f6bd42a9b237460879f534c135f91c8be1b1a8fdd2b2f3cd093b00d8a7bef"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e6cf0e5308f6",
+          "group_sha256": "91a2691c338c4ca116584a6dd6b8498f7eca7d910208d32de59107b5aadc39ef"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e70242bec895",
+          "group_sha256": "960efad5ba7bafcf662a5018172bfaa2bb84155bf0968fcb47c2ef4436ec5c31"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e9ec2ee21381",
+          "group_sha256": "7608d8f6c5b1e6f7ef1091f3c2638c1d8898f582bca66e90e4fa2c3ea97cbc3e"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:eee19a7b0cca",
+          "group_sha256": "4f4ae7aea827f16df089e8f3665b9e06362960a7cfd67c29fd240d96dfbebd0c"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f2ca51ae2d35",
+          "group_sha256": "d26713bb6ce60438ecf7595e480f901c4e27b917a97cadf90214d080a7189169"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f38218846e68",
+          "group_sha256": "fff3ceb0ecba6dc3b4142eba57b68dd12b06a28b34762c2a9f9f3a9b8e063a1d"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f4caf84f016a",
+          "group_sha256": "ecfbed7a10f385adf497918a489926ac2d99bd7227c5d7c4f6491d24832f80e4"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f5238cd17b31",
+          "group_sha256": "c5884336823800934c4635e7f0c468805b53d5fd40a20224eae69f6e5bfc0ebd"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f602d11b70eb",
+          "group_sha256": "0617dd9bf855b6e5d98eeeb30a4ba05a45c419cc7536d8e369efd346507c5e3b"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f83093c65a0c",
+          "group_sha256": "41cd459ec3114e802506c9d18781d5b02927c6ffb1aae2fa0268e18aecbcbb2c"
+        },
+        {
+          "source_id": "turkmorfbench:3.8.0:cekirdek:fb7a4b5a4bb9",
+          "group_sha256": "b0be64b535fe1fd484adef2b2455bb12e0be59f54767a1e2c0d52fd72670af7e"
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "4cf788446acee9b522fcb763dfa5e5f5eab01cb0b10281c3a32ba4c7004b9adb"
+}

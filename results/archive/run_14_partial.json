@@ -1,0 +1,108 @@
+{
+  "scope": "interrupted-run-partial-not-final",
+  "saved_at": "2026-11-06T11:57:36.879766+00:00",
+  "run_id": 14,
+  "status": "failed",
+  "planned_questions": 100,
+  "settings": {
+    "prompt_version": "morphology-choice-v1",
+    "parser_rule": "single-letter-v1",
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 42,
+    "bootstrap_grouping": "stem",
+    "temperature": 0,
+    "max_tokens": 128,
+    "generation_method": "free-text-v1",
+    "source_sha256": "dfcce5bfc84d53b45fddf573cdaec173c85421968a98ebaddf23791256b2113a",
+    "prompts_sha256": "bbb002b802c8841f3d25f59bdc3bac65acdfec90d1bcebec730088aa9edf5921",
+    "question_count": 100,
+    "provider": "llama_cpp",
+    "model_identifier": "erk-14b-q4_k_m",
+    "model_repository": "ecloudtech/Erk-14B-GGUF",
+    "model_revision": "d6aab6e4bd2d84320aba19a6ebc6aa689c820899",
+    "model_file": "Erk-14B-Q4_K_M.gguf",
+    "model_sha256": "05a06924b410ad79c3f3c8e17092a043980d46726634153e6c77f10dd959bf25",
+    "quantization": "Q4_K_M",
+    "runtime_version": "llama.cpp-b11960-8642541b2",
+    "context_size": 2048,
+    "gpu_layers": 10,
+    "chat_template_file": "templates/erk14b-fixed.jinja",
+    "chat_template_source_revision": "8584b14a829d5cc803bc227f44e9012e36e8ad04",
+    "chat_template_sha256": "626a0fc2b598e40c600654d7296d919ee78337d836d17bf2e8ae5e153143aefd"
+  },
+  "resources": {
+    "run_id": 14,
+    "recorded_answers": 3,
+    "latency_measured_answers": 3,
+    "token_reported_answers": 3,
+    "run_duration_seconds": 193.50012,
+    "mean_latency_seconds": 47.265966266665295,
+    "prompt_tokens": 898,
+    "completion_tokens": 209,
+    "total_tokens": 1107
+  },
+  "unresolved_executions": [
+    {
+      "execution_id": 225,
+      "question_id": 3806,
+      "status": "uncertain"
+    }
+  ],
+  "incident": "The fourth local response had finish_reason other than stop. Exact finish_reason was discarded by the client. Earlier successful responses used 112 and 84 tokens against the 128-token limit, suggesting possible truncation; this is not confirmed. No automatic resend.",
+  "answers": [
+    {
+      "question_id": 3803,
+      "answer_id": 221,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:003dcac145ab",
+      "response": "B) ganunubuma. \n\nAçıklama: \nVerilen gövde \"ganunup\"tur. Adı tekil tutmak için sonundaki \"p\"yi kaldırmamız gerekir. Daha sonra birinci tekil kişi iyelik eki olan \"um\"u ekliyoruz. Son olarak yönelme hâli eki olan \"a\"yı ekliyoruz. Bu nedenle doğru cevap B) ganunubuma'dır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 95.01898930000607,
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 309,
+        "total_tokens": 421,
+        "prompt_tokens_details": {
+          "cached_tokens": 186
+        }
+      }
+    },
+    {
+      "question_id": 3804,
+      "answer_id": 222,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:01f563d7cd4c",
+      "response": "C) haremağasına. Doğru cevap C'dir. Türkçede yönelme hâli eki \"-e/-a\" harflerinden oluşur ve kelimenin sonuna eklenir. Bu durumda doğru yönelme hâli eki \"haremağasına\" kelimesindeki \"-a\" harfidir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 37.48383729998022,
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 291,
+        "total_tokens": 375,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "question_id": 3805,
+      "answer_id": 223,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:0229db86b3e1",
+      "response": "B) budaklanmam.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 9.2950722000096,
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 298,
+        "total_tokens": 311,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    }
+  ]
+}

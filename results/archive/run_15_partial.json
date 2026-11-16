@@ -1,0 +1,831 @@
+{
+  "scope": "interrupted-run-partial-not-final",
+  "saved_at": "2026-11-06T13:00:52.576725+00:00",
+  "run_id": 15,
+  "status": "failed",
+  "planned_questions": 100,
+  "settings": {
+    "prompt_version": "morphology-choice-v1",
+    "parser_rule": "single-letter-v1",
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 42,
+    "bootstrap_grouping": "stem",
+    "temperature": 0,
+    "max_tokens": 256,
+    "generation_method": "free-text-v1",
+    "source_sha256": "dfcce5bfc84d53b45fddf573cdaec173c85421968a98ebaddf23791256b2113a",
+    "prompts_sha256": "bbb002b802c8841f3d25f59bdc3bac65acdfec90d1bcebec730088aa9edf5921",
+    "question_count": 100,
+    "provider": "llama_cpp",
+    "model_identifier": "erk-14b-q4_k_m",
+    "model_repository": "ecloudtech/Erk-14B-GGUF",
+    "model_revision": "d6aab6e4bd2d84320aba19a6ebc6aa689c820899",
+    "model_file": "Erk-14B-Q4_K_M.gguf",
+    "model_sha256": "05a06924b410ad79c3f3c8e17092a043980d46726634153e6c77f10dd959bf25",
+    "quantization": "Q4_K_M",
+    "runtime_version": "llama.cpp-b11960-8642541b2",
+    "context_size": 2048,
+    "gpu_layers": 10,
+    "chat_template_file": "templates/erk14b-fixed.jinja",
+    "chat_template_source_revision": "8584b14a829d5cc803bc227f44e9012e36e8ad04",
+    "chat_template_sha256": "626a0fc2b598e40c600654d7296d919ee78337d836d17bf2e8ae5e153143aefd"
+  },
+  "resources": {
+    "run_id": 15,
+    "recorded_answers": 43,
+    "latency_measured_answers": 43,
+    "token_reported_answers": 43,
+    "run_duration_seconds": 2012.159373,
+    "mean_latency_seconds": 42.51841649535142,
+    "prompt_tokens": 12688,
+    "completion_tokens": 3820,
+    "total_tokens": 16508
+  },
+  "latency_median_seconds": 43.40458839997882,
+  "latency_max_seconds": 108.802125599992,
+  "latency_p95_inclusive_seconds": 83.49467016999843,
+  "unresolved_executions": [
+    {
+      "execution_id": 270,
+      "question_id": 3846,
+      "status": "uncertain"
+    }
+  ],
+  "incident": "43 answers saved under the 256-token morphology profile. Question 3846 hit the 180-second HTTP timeout; execution 270 remains uncertain. No automatic replay.",
+  "answers": [
+    {
+      "answer_id": 224,
+      "question_id": 3803,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:003dcac145ab",
+      "response": "B) ganunubuma. \n\nAçıklama: \nVerilen gövde \"ganunup\"tur. Adı tekil tutmak için sonundaki \"p\"yi kaldırmamız gerekir. Daha sonra birinci tekil kişi iyelik eki olan \"um\"u ekliyoruz. Son olarak yönelme hâli eki olan \"a\"yı ekliyoruz. Bu nedenle doğru cevap B) ganunubuma'dır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 66.63474400000996,
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 309,
+        "total_tokens": 421,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 225,
+      "question_id": 3804,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:01f563d7cd4c",
+      "response": "C) haremağasına. Doğru cevap C'dir. Türkçede yönelme hâli eki \"-e/-a\" harflerinden oluşur ve kelimenin sonuna eklenir. Bu durumda doğru yönelme hâli eki \"haremağasına\" kelimesindeki \"-a\" harfidir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 38.65212529999553,
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 291,
+        "total_tokens": 375,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 226,
+      "question_id": 3805,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:0229db86b3e1",
+      "response": "B) budaklanmam.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 10.239913099998375,
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 298,
+        "total_tokens": 311,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 227,
+      "question_id": 3806,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:024cafc0b133",
+      "response": "B) marazîmde. \n\nAçıklama: \nVerilen gövde \"marazî\"dir. Tekil tutmak için herhangi bir değişiklik yapmamıza gerek yoktur. Birinci tekil kişi iyelik eki \"-m\"dir, bu nedenle \"marazî\"yi \"marazîm\" olarak değiştirebiliriz. Bulunma hâli eki \"-de\"dir, bu nedenle \"marazîm\"i \"marazîmde\" olarak değiştirebiliriz. Bu nedenle doğru cevap B) marazîmde'dir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 62.43676300000516,
+      "usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 302,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 228,
+      "question_id": 3807,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:04cd4e6b22a1",
+      "response": "C) Demirlike",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 8.7112591000041,
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 292,
+        "total_tokens": 302,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 229,
+      "question_id": 3808,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:067aa8f54833",
+      "response": "A) arkalıklarımızda\n\nAçıklama: \n- Çokluk eki: \"arkalık\" kelimesine \"-lar\" çokluk ekini getirerek \"arkalıklar\" elde ederiz.\n- Birinci çoğul kişi iyelik eki: \"arkalıklar\" kelimesine birinci çoğul kişi iyelik eki olan \"-ımız\" ekini getirerek \"arkalıklarımız\" elde ederiz.\n- Bulunma hâli eki: \"arkalıklarımız\" kelimesine bulunma hâli eki olan \"-da\" ekini getirerek \"arkalıklarımızda\" elde ederiz.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 64.58313400001498,
+      "usage": {
+        "completion_tokens": 162,
+        "prompt_tokens": 325,
+        "total_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 235
+        }
+      }
+    },
+    {
+      "answer_id": 230,
+      "question_id": 3809,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:0a56cfe5e3d2",
+      "response": "C) Adsl2'ın",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 9.04826160002267,
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 298,
+        "total_tokens": 310,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 231,
+      "question_id": 3810,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:0f8b77dab601",
+      "response": "A) süreyazarı. Ada belirtme hâli eki \"-ı\" harfiyle gösterilir.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 18.393881700001657,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 285,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 232,
+      "question_id": 3811,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:105e485bfe63",
+      "response": "C) burtlaklarımızdan",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 9.044681600003969,
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 322,
+        "total_tokens": 335,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 233,
+      "question_id": 3812,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:141fb80ee306",
+      "response": "B) işçiliksiz\n\nAçıklama: -sız yapım eki, isimlere eklenerek o ismin karşıtı olan bir anlam oluşturur. Bu ekin isimlere eklenirken ismin sonundaki sesli harf korunur ve -sız eklenir. Bu nedenle \"işçilik\" kelimesine -sız eki eklenirken \"işçiliksiz\" şeklinde olmalıdır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 43.582688200025586,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 291,
+        "total_tokens": 395,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 234,
+      "question_id": 3813,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:143caeded115",
+      "response": "B) Yatırtepe'ye. \n\nTürkçe'de özel ada yönelme hâli eki \"e\" harfiyle gösterilir. Ancak, kelime sonundaki \"e\" harfi \"ye\" veya \"yı\" harflerine dönüşebilir. Bu durumda, doğru yönelme hâli eki \"e\" harfiyle gösterilir ve kelimeye \"-e\" eklenir. Bu nedenle, doğru cevap B) Yatırtepe'ye'dir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 84.50440279999748,
+      "usage": {
+        "completion_tokens": 123,
+        "prompt_tokens": 294,
+        "total_tokens": 417,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 235,
+      "question_id": 3814,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:150c195b9e20",
+      "response": "B) çavuştan\n\nAçıklama: \nTürkçe'de ada ayrılma hâli eki \"-dan\" veya \"-den\"dir. Doğru ekin seçimi, gövdenin sonundaki ünsüz benzeşmesine bağlıdır. \"Çavuş\" kelimesi \"ş\" ile biter, bu bir ünsüzdür. Ünsüz benzeşmesi kuralına göre, \"-t\" ve \"-n\" ekleriyle birleşerek \"çavuştan\" hâlini oluşturur. Bu nedenle doğru cevap B) çavuştan'dır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 108.802125599992,
+      "usage": {
+        "completion_tokens": 148,
+        "prompt_tokens": 284,
+        "total_tokens": 432,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 236,
+      "question_id": 3815,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:1656fd939854",
+      "response": "C) sabırı. \n\nAçıklama: \nTürkçe'de ada belirtme hâli eki \"-ı\" veya \"-i\" harfleridir. Bu ek, bir ismin bir adaya veya bir adaya ait olduğunu belirtmek için kullanılır. Bu durumda, doğru cevap C) sabırı'dır. Bu, \"sabır\" isminin bir adaya veya bir adaya ait olduğunu belirtir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 57.93024640000658,
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 278,
+        "total_tokens": 387,
+        "prompt_tokens_details": {
+          "cached_tokens": 234
+        }
+      }
+    },
+    {
+      "answer_id": 237,
+      "question_id": 3816,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:184465b4cd49",
+      "response": "C) serhaddi\n\nAçıklama: \nTürkçe'de ada belirtme hâli eki \"-de\" veya \"-da\" şeklindedir. Bu durumda doğru cevap C) serhaddi'dir. Doğru ek \"de\"dir ve \"serhat\" kelimesine \"-di\" eki getirilerek eklenir. Bu, \"serhaddi\" kelimesini oluşturur. \n\nA) serhaddı: Bu seçenek yanlıştır çünkü \"-dı\" eki Türkçe'de ada belirtme hâli eki değildir. \n\nB) serhatı: Bu seçenek yanlıştır çünkü \"-ı\" eki Türkçe'de ada belirtme hâli eki değildir. \n\nD) serhatti: Bu seçenek yanlıştır çünkü \"-ti\" eki Türkçe'de ada belirtme hâli eki değildir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 73.16043960000388,
+      "usage": {
+        "completion_tokens": 198,
+        "prompt_tokens": 290,
+        "total_tokens": 488,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 238,
+      "question_id": 3817,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:18521bc84624",
+      "response": "A) diyfebiklerinde\n\nAçıklama: \nVerilen gövde \"diyfebik\"tir. Çoğul yapmak için \"-ler\" eki eklenir ve \"diyfebikler\" elde edilir. Üçüncü tekil kişi iyelik eki \"-de\"dir, bu yüzden \"diyfebiklerde\" olur. Bu nedenle doğru cevap A) diyfebiklerde'dir.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 48.13112989999354,
+      "usage": {
+        "completion_tokens": 108,
+        "prompt_tokens": 303,
+        "total_tokens": 411,
+        "prompt_tokens_details": {
+          "cached_tokens": 235
+        }
+      }
+    },
+    {
+      "answer_id": 239,
+      "question_id": 3818,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:18b4daad93ae",
+      "response": "D) kahrımda\n\nAçıklama: \nTürkçe'de bir isme tekil tutmak için herhangi bir ek getirmeye gerek yoktur. Birinci tekil kişi iyelik eki \"-m\"dir ve bulunma hâli eki \"-da\" veya \"-de\"dir. Bu nedenle doğru cevap D) kahrımdadır. A) kahrımde yanlıştır çünkü \"-de\" bulunma hâli eki \"-da\" veya \"-de\" olmalıdır. B) kahrımnda yanlıştır çünkü bulunma hâli eki \"-nda\" olmalıdır. C) kahırmda yanlıştır çünkü birinci tekil kişi iyelik eki \"-m\"dir.",
+      "expected": "D",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 74.40707650000695,
+      "usage": {
+        "completion_tokens": 169,
+        "prompt_tokens": 310,
+        "total_tokens": 479,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 240,
+      "question_id": 3819,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:1a629b46d74a",
+      "response": "C) açacaklı. -lı yapım eki, gövdeye uygun biçimde eklenir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 26.897792300005676,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 284,
+        "total_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 241,
+      "question_id": 3820,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:1aa55a391d35",
+      "response": "C) fîtiyi. \n\nAçıklama: \nVerilen gövde \"fît\"tir. Görev, adı tekil tutmak, üçüncü tekil kişi iyelik eki ve belirtme hâli eki getirmektir. \n\nDoğru cevap C) fîtiyi'dir. \n\nAçıklama: \nTürkçe'de adın üçüncü tekil kişi iyelik eki alması için \"-i\" eki getirilir. Belirtme hâli eki ise \"-yi\"dir. Dolayısıyla \"fît\" adı için doğru cevap \"fîtiyi\"dir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 90.86553300000378,
+      "usage": {
+        "completion_tokens": 155,
+        "prompt_tokens": 298,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 242,
+      "question_id": 3821,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:1bd4aaa6f9af",
+      "response": "B) güneştopuna. Doğru yönelme hâli eki B harfiyle belirtilir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 14.348815499979537,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 284,
+        "total_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 243,
+      "question_id": 3822,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:2024726438a0",
+      "response": "C) Gerdelli'ye",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 7.56321730001946,
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 286,
+        "total_tokens": 298,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 244,
+      "question_id": 3823,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:22c29be59ee0",
+      "response": "C) meşihati. \n\nAçıklama: \nTürkçe'de ada belirtme hâli eki \"-de\" veya \"-da\" şeklindedir. Ancak bazı kelimelerde bu hâl ekleri ünlü uyumu kurallarına göre değişir. \"Meşihat\" kelimesindeki son hece \"a\" ile bitiyor, bu yüzden \"-da\" eki \"-de\" şeklinde ünlü uyumuna uğrar. Dolayısıyla doğru cevap C) meşihati'dir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 55.316632000001846,
+      "usage": {
+        "completion_tokens": 123,
+        "prompt_tokens": 284,
+        "total_tokens": 407,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 245,
+      "question_id": 3824,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:249755233599",
+      "response": "C) sömürgelerinde\n\nAçıklama: \nSömürge kelimesini çoğul yapmak için -ler eki getirilir. Daha sonra üçüncü tekil kişi iyelik eki olan -ki getirilir. Son olarak bulunma hâli eki olan -de getirilir. Bu nedenle doğru cevap C) sömürgelerindedir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 40.013447799981805,
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 304,
+        "total_tokens": 399,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 246,
+      "question_id": 3825,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:24a3c9e5e356",
+      "response": "C) Ytl'ın",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 7.5318123000033665,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 292,
+        "total_tokens": 303,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 247,
+      "question_id": 3826,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:29b7be762148",
+      "response": "D) mukavdasına. \n\nGörev, verilen adı tekil tutmamızı, üçüncü tekil kişi iyelik eki ve yönelme hâli eki getirmemizi istiyor. Doğru cevap D) mukavdasına'dır çünkü \"mukavva\"ya üçüncü tekil kişi iyelik eki \"-sı\" ve yönelme hâli eki \"-na\" getirilmiştir. Bu, \"onun mukavvası\" veya \"onun mukavvasına\" anlamına gelir.",
+      "expected": "D",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 56.75301479999325,
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 315,
+        "total_tokens": 448,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 248,
+      "question_id": 3827,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:31d08c95cbc6",
+      "response": "C) siyenitte\n\nAçıklama: \nTürkçe'de ada bulunma hâli eki \"-da\" veya \"-ta\" olarak yazılır. Bu ek, bir ismin belirttiği adın içinde bulunduğu yeri belirtmek için kullanılır. Ancak, \"-da\" veya \"-ta\" ekleri, ismin sonundaki ünlüye göre değişir. Eğer ismin sonundaki ünlü a, e, ı, i ise \"-da\" eki kullanılır. Eğer ismin sonundaki ünlü o, u ise \"-ta\" eki kullanılır. Bu durumda, \"siyenit\" kelimesinin sonundaki ünlü t ise \"-de\" eki kullanılır. Bu nedenle, doğru cevap C) siyenitte'dir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 68.07356720001553,
+      "usage": {
+        "completion_tokens": 174,
+        "prompt_tokens": 281,
+        "total_tokens": 455,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 249,
+      "question_id": 3828,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:36730ad55ded",
+      "response": "C) hüsnüzanı. \n\nAçıklama: Verilen gövde \"hüsnüzan\" bir isimdir. Ada belirtme hâli eki getirmek için ismin sonuna \"-ı\" eki getirilir. Bu nedenle doğru cevap C) hüsnüzanı'dır.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 33.326784400007455,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 287,
+        "total_tokens": 368,
+        "prompt_tokens_details": {
+          "cached_tokens": 234
+        }
+      }
+    },
+    {
+      "answer_id": 250,
+      "question_id": 3829,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:37537f955d16",
+      "response": "B) kotarıl. Edilgen çatıya dönüştürmek için fiilin sonuna \"-ıl\" eki getirilir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 17.402344000001904,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 296,
+        "total_tokens": 335,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 251,
+      "question_id": 3830,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:38c532db72f2",
+      "response": "D) brıçkalarımızdan",
+      "expected": "D",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 9.411573000019416,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 324,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 252,
+      "question_id": 3831,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:3a0f51959abb",
+      "response": "B) nimetde. \nAçıklama: Verilen gövdeye ada bulunma hâli eki getirmek için \"de\" eki eklenir. Bu nedenle doğru cevap B) nimetde'dir.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 25.25118819999625,
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 277,
+        "total_tokens": 337,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 253,
+      "question_id": 3832,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:40bdd1ad133a",
+      "response": "D) retti\n\nAçıklama: \nTürkçe'de ada belirtme hâli eki \"-de\" veya \"-da\" olarak yazılır. Doğru cevap D) retti seçeneğidir. Bu seçenek, \"-de\" ekinin doğru şekilde getirildiğini gösterir. A) reddı, B) reddi ve C) reti seçenekleri, \"-de\" ekinin yanlış şekilde getirilmesidir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 43.40458839997882,
+      "usage": {
+        "completion_tokens": 108,
+        "prompt_tokens": 283,
+        "total_tokens": 391,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 254,
+      "question_id": 3833,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4154d8c806a8",
+      "response": "C) gömgöğün\n\nAçıklama: \nTürkçe'de adların tamlayan hâli eki genellikle -in/-in/-ün/-ün şeklinde gelir. Verilen gövde \"gömgök\"tir. Doğru tamlayan hâli eki getirildiğinde \"gömgöğün\" olur. Bu nedenle doğru cevap C) gömgöğündür.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 44.20053810000536,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 293,
+        "total_tokens": 397,
+        "prompt_tokens_details": {
+          "cached_tokens": 236
+        }
+      }
+    },
+    {
+      "answer_id": 255,
+      "question_id": 3834,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:44ebc2f7517f",
+      "response": "C) gevpupoplarında\n\nAçıklama: \nAdı çoğul yapmak için, adın sonuna \"lar\" veya \"ler\" eki getiririz. Bu durumda, \"gevpupop\" adı \"gevpupoplar\" olur. Daha sonra, üçüncü tekil kişi iyelik eki getirmek için, \"gevpupoplar\"ın sonuna \"ı\" eki getiririz. Bu, \"gevpupopları\" yapar. Son olarak, bulunma hâli eki getirmek için, \"gevpupopları\"nın sonuna \"da\" eki getiririz. Bu, \"gevpupoplarında\" yapar. Bu nedenle, doğru cevap C) gevpupoplarında'dır.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 73.86698789999355,
+      "usage": {
+        "completion_tokens": 186,
+        "prompt_tokens": 306,
+        "total_tokens": 492,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 256,
+      "question_id": 3835,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:46501da03d54",
+      "response": "B) çatarım.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 7.282518399995752,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 289,
+        "total_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 257,
+      "question_id": 3836,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:465d510e8132",
+      "response": "B) kîsarıcın. \n\nTürkçe'de tamlayan hâli eki genellikle \"-ın\" veya \"-in\" ekleriyle belirtilir. Verilen gövde \"kîsarıc\" için doğru tamlayan hâli eki \"-ın\" olacaktır. Bu nedenle doğru seçenek B) kîsarıcın'dır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 36.42083679998177,
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 290,
+        "total_tokens": 379,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 258,
+      "question_id": 3837,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:465f5c99fe9f",
+      "response": "B) yevimde\n\nAçıklama: \nTürkçe'de tekil isimlere birinci tekil kişi iyelik eki \"-m\" eklenir. Daha sonra bulunma hâli eki \"-de\" eklenir. Bu nedenle doğru cevap B) yevimde'dir. A) yevimnde, D) yevimda yanlış iyelik ekleriyle ve C) yevmde ise yanlış bulunma hâli ekiyle yazılmıştır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 48.59641620001639,
+      "usage": {
+        "completion_tokens": 122,
+        "prompt_tokens": 307,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 259,
+      "question_id": 3838,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4b312e64298b",
+      "response": "A) pışayuctan\n\nAçıklama: \nTürkçe'de ada ayrılma hâli eki \"den\" veya \"dan\" olarak kullanılır. Ancak, \"pışayuc\" kelimesi \"c\" harfi ile bittiği için doğru ayrılma hâli eki \"dan\" olur. Bu nedenle, doğru seçenek A) pışayuctan'dır.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 41.24280020000879,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 287,
+        "total_tokens": 383,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 260,
+      "question_id": 3839,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:4c71a8a8c1e3",
+      "response": "B) batını. \n\nAçıklama: \nTürkçe'de ada belirtme hâli eki \"-da\" veya \"-de\" şeklindedir. Ancak bazı kelimelerde ünlü uyumu kuralı gereği \"-da\" veya \"-de\" eki yerine \"-ta\" veya \"-te\" eki kullanılabilir. \"Batın\" kelimesindeki son hece \"ı\" ile bitiyor, bu yüzden \"-da\" eki ünlü uyumu kuralına göre \"ı\" ile uyumlu hale gelir ve \"-da\" eki \"-ta\" olarak değişir. Bu nedenle doğru cevap B) batını'dır.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 58.47185639999225,
+      "usage": {
+        "completion_tokens": 152,
+        "prompt_tokens": 277,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 234
+        }
+      }
+    },
+    {
+      "answer_id": 261,
+      "question_id": 3840,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:51913f03f28a",
+      "response": "D) ninfudodume. \n\nAçıklama: \nTürkçe'de tekil tutmak için ismin sonuna \"-t\" eklenir. Birinci tekil kişi iyelik eki \"-m\"dir ve yönelme hâli eki \"-e\"dir. Bu nedenle, doğru cevap D) ninfudodume'dir.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 38.65717500000028,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 314,
+        "total_tokens": 401,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 262,
+      "question_id": 3841,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5e13cc90ce7c",
+      "response": "C) cisimi. \n\nGörev: Verilen isme doğru iyelik eki getir.\nGövde: benim\n\nA) benim\nB) benim\nC) benim\n\nCevap: B) benim.",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 25.95432270001038,
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 279,
+        "total_tokens": 339,
+        "prompt_tokens_details": {
+          "cached_tokens": 219
+        }
+      }
+    },
+    {
+      "answer_id": 263,
+      "question_id": 3842,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5f26b5e1f61c",
+      "response": "B) çebşeclerinde. \n\nAçıklama: \n- Çoğul yapmak için \"-ler\" eki getirilir: çebşec -> çebşecler\n- Üçüncü tekil kişi iyelik eki için \"-de\" eki getirilir: çebşecler -> çebşeclerde\n- Bulunma hâli eki için \"-de\" eki getirilir: çebşeclerde -> çebşeclerinde\n\nBu nedenle doğru cevap B) çebşeclerinde'dir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 56.160898800008,
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 307,
+        "total_tokens": 443,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 264,
+      "question_id": 3843,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:5f7f032d2464",
+      "response": "C) hanımeliye. Doğru cevap C'dir. Birleşik isme yönelme hâli eki getirmek için -e eklenir. Bu nedenle doğru cevap C'dir.",
+      "expected": "B",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 23.303954200004227,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 286,
+        "total_tokens": 342,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 265,
+      "question_id": 3844,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:666a14df2767",
+      "response": "A) çahda\n\nAçıklama: \nTürkçe'de ada bulunma hâli eki \"da\" veya \"te\"dir. Bu ek, bir isme eklenerek o ismin bulunduğu yeri belirtir. Verilen gövde \"çah\" olduğu için doğru cevap \"çahda\" olacaktır. Bu, \"çah\" kelimesinin bulunduğu yeri belirtir.",
+      "expected": "C",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 45.26156079999055,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 277,
+        "total_tokens": 373,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    },
+    {
+      "answer_id": 266,
+      "question_id": 3845,
+      "source_id": "turkmorfbench:3.8.0:cekirdek:66809c6053d1",
+      "response": "C) 3754'da",
+      "expected": "A",
+      "original_accuracy": 0.0,
+      "original_format_valid": 0.0,
+      "latency_seconds": 54.4488612000132,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 309,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 233
+        }
+      }
+    }
+  ]
+}

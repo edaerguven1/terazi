@@ -1,0 +1,341 @@
+﻿run_id,question_id,answer_id,source_id,response,expected,accuracy,format_valid,selection_extractable,finish_reason,latency_seconds,prompt_tokens,completion_tokens,total_tokens
+22,3803,814,turkmorfbench:3.8.0:cekirdek:003dcac145ab,"B) ganunubuma. 
+
+Açıklama: 
+Verilen gövde ""ganunup""tur. Adı tekil tutmak için sonundaki ""p""yi kaldırmamız gerekir. Daha sonra birinci tekil kişi iyelik eki olan ""um""u ekliyoruz. Son olarak yönelme hâli eki olan ""a""yı ekliyoruz. Bu nedenle doğru cevap B) ganunubuma'dır.",B,1.0,0.0,1.0,stop,95.8296668000039,309,112,421
+22,3804,815,turkmorfbench:3.8.0:cekirdek:01f563d7cd4c,"C) haremağasına. Doğru cevap C'dir. Türkçede yönelme hâli eki ""-e/-a"" harflerinden oluşur ve kelimenin sonuna eklenir. Bu durumda doğru yönelme hâli eki ""haremağasına"" kelimesindeki ""-a"" harfidir.",C,1.0,0.0,1.0,stop,43.253852100002405,291,84,375
+22,3805,816,turkmorfbench:3.8.0:cekirdek:0229db86b3e1,B) budaklanmam.,B,1.0,0.0,1.0,stop,12.43105800000194,298,13,311
+22,3806,817,turkmorfbench:3.8.0:cekirdek:024cafc0b133,"B) marazîmde. 
+
+Açıklama: 
+Verilen gövde ""marazî""dir. Tekil tutmak için herhangi bir değişiklik yapmamıza gerek yoktur. Birinci tekil kişi iyelik eki ""-m""dir, bu nedenle ""marazî""yi ""marazîm"" olarak değiştirebiliriz. Bulunma hâli eki ""-de""dir, bu nedenle ""marazîm""i ""marazîmde"" olarak değiştirebiliriz. Bu nedenle doğru cevap B) marazîmde'dir.",B,1.0,0.0,1.0,stop,75.64503910000349,302,150,452
+22,3807,818,turkmorfbench:3.8.0:cekirdek:04cd4e6b22a1,C) Demirlike,A,0.0,0.0,1.0,stop,10.3755170000004,292,10,302
+22,3808,819,turkmorfbench:3.8.0:cekirdek:067aa8f54833,"A) arkalıklarımızda
+
+Açıklama: 
+- Çokluk eki: ""arkalık"" kelimesine ""-lar"" çokluk ekini getirerek ""arkalıklar"" elde ederiz.
+- Birinci çoğul kişi iyelik eki: ""arkalıklar"" kelimesine birinci çoğul kişi iyelik eki olan ""-ımız"" ekini getirerek ""arkalıklarımız"" elde ederiz.
+- Bulunma hâli eki: ""arkalıklarımız"" kelimesine bulunma hâli eki olan ""-da"" ekini getirerek ""arkalıklarımızda"" elde ederiz.",A,1.0,0.0,1.0,stop,81.07733249999728,325,162,487
+22,3809,820,turkmorfbench:3.8.0:cekirdek:0a56cfe5e3d2,C) Adsl2'ın,A,0.0,0.0,1.0,stop,10.806018300005235,298,12,310
+22,3810,821,turkmorfbench:3.8.0:cekirdek:0f8b77dab601,"A) süreyazarı. Ada belirtme hâli eki ""-ı"" harfiyle gösterilir.",A,1.0,0.0,1.0,stop,18.458090599997377,285,31,316
+22,3811,822,turkmorfbench:3.8.0:cekirdek:105e485bfe63,C) burtlaklarımızdan,C,1.0,0.0,1.0,stop,10.339721199998166,322,13,335
+22,3812,823,turkmorfbench:3.8.0:cekirdek:141fb80ee306,"B) işçiliksiz
+
+Açıklama: -sız yapım eki, isimlere eklenerek o ismin karşıtı olan bir anlam oluşturur. Bu ekin isimlere eklenirken ismin sonundaki sesli harf korunur ve -sız eklenir. Bu nedenle ""işçilik"" kelimesine -sız eki eklenirken ""işçiliksiz"" şeklinde olmalıdır.",B,1.0,0.0,1.0,stop,49.11425759999838,291,104,395
+22,3813,824,turkmorfbench:3.8.0:cekirdek:143caeded115,"B) Yatırtepe'ye. 
+
+Türkçe'de özel ada yönelme hâli eki ""e"" harfiyle gösterilir. Ancak, kelime sonundaki ""e"" harfi ""ye"" veya ""yı"" harflerine dönüşebilir. Bu durumda, doğru yönelme hâli eki ""e"" harfiyle gösterilir ve kelimeye ""-e"" eklenir. Bu nedenle, doğru cevap B) Yatırtepe'ye'dir.",B,1.0,0.0,1.0,stop,53.630754500001785,294,123,417
+22,3814,825,turkmorfbench:3.8.0:cekirdek:150c195b9e20,"B) çavuştan
+
+Açıklama: 
+Türkçe'de ada ayrılma hâli eki ""-dan"" veya ""-den""dir. Doğru ekin seçimi, gövdenin sonundaki ünsüz benzeşmesine bağlıdır. ""Çavuş"" kelimesi ""ş"" ile biter, bu bir ünsüzdür. Ünsüz benzeşmesi kuralına göre, ""-t"" ve ""-n"" ekleriyle birleşerek ""çavuştan"" hâlini oluşturur. Bu nedenle doğru cevap B) çavuştan'dır.",B,1.0,0.0,1.0,stop,60.47576220000337,284,148,432
+22,3815,826,turkmorfbench:3.8.0:cekirdek:1656fd939854,"C) sabırı. 
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""-ı"" veya ""-i"" harfleridir. Bu ek, bir ismin bir adaya veya bir adaya ait olduğunu belirtmek için kullanılır. Bu durumda, doğru cevap C) sabırı'dır. Bu, ""sabır"" isminin bir adaya veya bir adaya ait olduğunu belirtir.",B,0.0,0.0,1.0,stop,45.20436340000015,278,109,387
+22,3816,827,turkmorfbench:3.8.0:cekirdek:184465b4cd49,"C) serhaddi
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""-de"" veya ""-da"" şeklindedir. Bu durumda doğru cevap C) serhaddi'dir. Doğru ek ""de""dir ve ""serhat"" kelimesine ""-di"" eki getirilerek eklenir. Bu, ""serhaddi"" kelimesini oluşturur. 
+
+A) serhaddı: Bu seçenek yanlıştır çünkü ""-dı"" eki Türkçe'de ada belirtme hâli eki değildir. 
+
+B) serhatı: Bu seçenek yanlıştır çünkü ""-ı"" eki Türkçe'de ada belirtme hâli eki değildir. 
+
+D) serhatti: Bu seçenek yanlıştır çünkü ""-ti"" eki Türkçe'de ada belirtme hâli eki değildir.",C,0.0,0.0,0.0,stop,79.39527490000182,290,198,488
+22,3817,828,turkmorfbench:3.8.0:cekirdek:18521bc84624,"A) diyfebiklerinde
+
+Açıklama: 
+Verilen gövde ""diyfebik""tir. Çoğul yapmak için ""-ler"" eki eklenir ve ""diyfebikler"" elde edilir. Üçüncü tekil kişi iyelik eki ""-de""dir, bu yüzden ""diyfebiklerde"" olur. Bu nedenle doğru cevap A) diyfebiklerde'dir.",A,1.0,0.0,1.0,stop,43.078754000001936,303,108,411
+22,3818,829,turkmorfbench:3.8.0:cekirdek:18b4daad93ae,"D) kahrımda
+
+Açıklama: 
+Türkçe'de bir isme tekil tutmak için herhangi bir ek getirmeye gerek yoktur. Birinci tekil kişi iyelik eki ""-m""dir ve bulunma hâli eki ""-da"" veya ""-de""dir. Bu nedenle doğru cevap D) kahrımdadır. A) kahrımde yanlıştır çünkü ""-de"" bulunma hâli eki ""-da"" veya ""-de"" olmalıdır. B) kahrımnda yanlıştır çünkü bulunma hâli eki ""-nda"" olmalıdır. C) kahırmda yanlıştır çünkü birinci tekil kişi iyelik eki ""-m""dir.",D,0.0,0.0,0.0,stop,71.65376500000275,310,169,479
+22,3819,830,turkmorfbench:3.8.0:cekirdek:1a629b46d74a,"C) açacaklı. -lı yapım eki, gövdeye uygun biçimde eklenir.",C,1.0,0.0,1.0,stop,17.301961299999675,284,30,314
+22,3820,831,turkmorfbench:3.8.0:cekirdek:1aa55a391d35,"C) fîtiyi. 
+
+Açıklama: 
+Verilen gövde ""fît""tir. Görev, adı tekil tutmak, üçüncü tekil kişi iyelik eki ve belirtme hâli eki getirmektir. 
+
+Doğru cevap C) fîtiyi'dir. 
+
+Açıklama: 
+Türkçe'de adın üçüncü tekil kişi iyelik eki alması için ""-i"" eki getirilir. Belirtme hâli eki ise ""-yi""dir. Dolayısıyla ""fît"" adı için doğru cevap ""fîtiyi""dir.",B,0.0,0.0,1.0,stop,73.5232182999971,298,155,453
+22,3821,832,turkmorfbench:3.8.0:cekirdek:1bd4aaa6f9af,B) güneştopuna. Doğru yönelme hâli eki B harfiyle belirtilir.,B,1.0,0.0,1.0,stop,16.74425579999661,284,30,314
+22,3822,833,turkmorfbench:3.8.0:cekirdek:2024726438a0,C) Gerdelli'ye,A,0.0,0.0,1.0,stop,7.661123300000327,286,12,298
+22,3823,834,turkmorfbench:3.8.0:cekirdek:22c29be59ee0,"C) meşihati. 
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""-de"" veya ""-da"" şeklindedir. Ancak bazı kelimelerde bu hâl ekleri ünlü uyumu kurallarına göre değişir. ""Meşihat"" kelimesindeki son hece ""a"" ile bitiyor, bu yüzden ""-da"" eki ""-de"" şeklinde ünlü uyumuna uğrar. Dolayısıyla doğru cevap C) meşihati'dir.",C,1.0,0.0,1.0,stop,58.803221699999995,284,123,407
+22,3824,835,turkmorfbench:3.8.0:cekirdek:249755233599,"C) sömürgelerinde
+
+Açıklama: 
+Sömürge kelimesini çoğul yapmak için -ler eki getirilir. Daha sonra üçüncü tekil kişi iyelik eki olan -ki getirilir. Son olarak bulunma hâli eki olan -de getirilir. Bu nedenle doğru cevap C) sömürgelerindedir.",C,1.0,0.0,1.0,stop,48.075132400001166,304,95,399
+22,3825,836,turkmorfbench:3.8.0:cekirdek:24a3c9e5e356,C) Ytl'ın,B,0.0,0.0,1.0,stop,8.93721380000352,292,11,303
+22,3826,837,turkmorfbench:3.8.0:cekirdek:29b7be762148,"D) mukavdasına. 
+
+Görev, verilen adı tekil tutmamızı, üçüncü tekil kişi iyelik eki ve yönelme hâli eki getirmemizi istiyor. Doğru cevap D) mukavdasına'dır çünkü ""mukavva""ya üçüncü tekil kişi iyelik eki ""-sı"" ve yönelme hâli eki ""-na"" getirilmiştir. Bu, ""onun mukavvası"" veya ""onun mukavvasına"" anlamına gelir.",D,1.0,0.0,1.0,stop,58.50122559999727,315,133,448
+22,3827,838,turkmorfbench:3.8.0:cekirdek:31d08c95cbc6,"C) siyenitte
+
+Açıklama: 
+Türkçe'de ada bulunma hâli eki ""-da"" veya ""-ta"" olarak yazılır. Bu ek, bir ismin belirttiği adın içinde bulunduğu yeri belirtmek için kullanılır. Ancak, ""-da"" veya ""-ta"" ekleri, ismin sonundaki ünlüye göre değişir. Eğer ismin sonundaki ünlü a, e, ı, i ise ""-da"" eki kullanılır. Eğer ismin sonundaki ünlü o, u ise ""-ta"" eki kullanılır. Bu durumda, ""siyenit"" kelimesinin sonundaki ünlü t ise ""-de"" eki kullanılır. Bu nedenle, doğru cevap C) siyenitte'dir.",C,0.0,0.0,0.0,stop,82.28784550000273,281,174,455
+22,3828,839,turkmorfbench:3.8.0:cekirdek:36730ad55ded,"C) hüsnüzanı. 
+
+Açıklama: Verilen gövde ""hüsnüzan"" bir isimdir. Ada belirtme hâli eki getirmek için ismin sonuna ""-ı"" eki getirilir. Bu nedenle doğru cevap C) hüsnüzanı'dır.",A,0.0,0.0,1.0,stop,34.29559159999917,287,81,368
+22,3829,840,turkmorfbench:3.8.0:cekirdek:37537f955d16,"B) kotarıl. Edilgen çatıya dönüştürmek için fiilin sonuna ""-ıl"" eki getirilir.",B,1.0,0.0,1.0,stop,19.153714399995806,296,39,335
+22,3830,841,turkmorfbench:3.8.0:cekirdek:38c532db72f2,D) brıçkalarımızdan,D,1.0,0.0,1.0,stop,10.269223900002544,324,14,338
+22,3831,842,turkmorfbench:3.8.0:cekirdek:3a0f51959abb,"B) nimetde. 
+Açıklama: Verilen gövdeye ada bulunma hâli eki getirmek için ""de"" eki eklenir. Bu nedenle doğru cevap B) nimetde'dir.",A,0.0,0.0,1.0,stop,25.023832100006985,277,60,337
+22,3832,843,turkmorfbench:3.8.0:cekirdek:40bdd1ad133a,"D) retti
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""-de"" veya ""-da"" olarak yazılır. Doğru cevap D) retti seçeneğidir. Bu seçenek, ""-de"" ekinin doğru şekilde getirildiğini gösterir. A) reddı, B) reddi ve C) reti seçenekleri, ""-de"" ekinin yanlış şekilde getirilmesidir.",B,0.0,0.0,0.0,stop,39.38688650000404,283,108,391
+22,3833,844,turkmorfbench:3.8.0:cekirdek:4154d8c806a8,"C) gömgöğün
+
+Açıklama: 
+Türkçe'de adların tamlayan hâli eki genellikle -in/-in/-ün/-ün şeklinde gelir. Verilen gövde ""gömgök""tir. Doğru tamlayan hâli eki getirildiğinde ""gömgöğün"" olur. Bu nedenle doğru cevap C) gömgöğündür.",C,1.0,0.0,1.0,stop,39.5431993999955,293,104,397
+22,3834,845,turkmorfbench:3.8.0:cekirdek:44ebc2f7517f,"C) gevpupoplarında
+
+Açıklama: 
+Adı çoğul yapmak için, adın sonuna ""lar"" veya ""ler"" eki getiririz. Bu durumda, ""gevpupop"" adı ""gevpupoplar"" olur. Daha sonra, üçüncü tekil kişi iyelik eki getirmek için, ""gevpupoplar""ın sonuna ""ı"" eki getiririz. Bu, ""gevpupopları"" yapar. Son olarak, bulunma hâli eki getirmek için, ""gevpupopları""nın sonuna ""da"" eki getiririz. Bu, ""gevpupoplarında"" yapar. Bu nedenle, doğru cevap C) gevpupoplarında'dır.",C,1.0,0.0,1.0,stop,68.9333609000023,306,186,492
+22,3835,846,turkmorfbench:3.8.0:cekirdek:46501da03d54,B) çatarım.,B,1.0,0.0,1.0,stop,6.350240599997051,289,11,300
+22,3836,847,turkmorfbench:3.8.0:cekirdek:465d510e8132,"B) kîsarıcın. 
+
+Türkçe'de tamlayan hâli eki genellikle ""-ın"" veya ""-in"" ekleriyle belirtilir. Verilen gövde ""kîsarıc"" için doğru tamlayan hâli eki ""-ın"" olacaktır. Bu nedenle doğru seçenek B) kîsarıcın'dır.",B,1.0,0.0,1.0,stop,34.56466089999594,290,89,379
+22,3837,848,turkmorfbench:3.8.0:cekirdek:465f5c99fe9f,"B) yevimde
+
+Açıklama: 
+Türkçe'de tekil isimlere birinci tekil kişi iyelik eki ""-m"" eklenir. Daha sonra bulunma hâli eki ""-de"" eklenir. Bu nedenle doğru cevap B) yevimde'dir. A) yevimnde, D) yevimda yanlış iyelik ekleriyle ve C) yevmde ise yanlış bulunma hâli ekiyle yazılmıştır.",B,0.0,0.0,0.0,stop,48.09076890000142,307,122,429
+22,3838,849,turkmorfbench:3.8.0:cekirdek:4b312e64298b,"A) pışayuctan
+
+Açıklama: 
+Türkçe'de ada ayrılma hâli eki ""den"" veya ""dan"" olarak kullanılır. Ancak, ""pışayuc"" kelimesi ""c"" harfi ile bittiği için doğru ayrılma hâli eki ""dan"" olur. Bu nedenle, doğru seçenek A) pışayuctan'dır.",B,0.0,0.0,1.0,stop,37.194905599993945,287,96,383
+22,3839,850,turkmorfbench:3.8.0:cekirdek:4c71a8a8c1e3,"B) batını. 
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""-da"" veya ""-de"" şeklindedir. Ancak bazı kelimelerde ünlü uyumu kuralı gereği ""-da"" veya ""-de"" eki yerine ""-ta"" veya ""-te"" eki kullanılabilir. ""Batın"" kelimesindeki son hece ""ı"" ile bitiyor, bu yüzden ""-da"" eki ünlü uyumu kuralına göre ""ı"" ile uyumlu hale gelir ve ""-da"" eki ""-ta"" olarak değişir. Bu nedenle doğru cevap B) batını'dır.",A,0.0,0.0,1.0,stop,107.93855370000529,277,152,429
+22,3840,851,turkmorfbench:3.8.0:cekirdek:51913f03f28a,"D) ninfudodume. 
+
+Açıklama: 
+Türkçe'de tekil tutmak için ismin sonuna ""-t"" eklenir. Birinci tekil kişi iyelik eki ""-m""dir ve yönelme hâli eki ""-e""dir. Bu nedenle, doğru cevap D) ninfudodume'dir.",A,0.0,0.0,1.0,stop,34.672598500001186,314,87,401
+22,3841,852,turkmorfbench:3.8.0:cekirdek:5e13cc90ce7c,"C) cisimi. 
+
+Görev: Verilen isme doğru iyelik eki getir.
+Gövde: benim
+
+A) benim
+B) benim
+C) benim
+
+Cevap: B) benim.",A,0.0,0.0,0.0,stop,24.76498359999823,279,60,339
+22,3842,853,turkmorfbench:3.8.0:cekirdek:5f26b5e1f61c,"B) çebşeclerinde. 
+
+Açıklama: 
+- Çoğul yapmak için ""-ler"" eki getirilir: çebşec -> çebşecler
+- Üçüncü tekil kişi iyelik eki için ""-de"" eki getirilir: çebşecler -> çebşeclerde
+- Bulunma hâli eki için ""-de"" eki getirilir: çebşeclerde -> çebşeclerinde
+
+Bu nedenle doğru cevap B) çebşeclerinde'dir.",B,1.0,0.0,1.0,stop,53.13245389999793,307,136,443
+22,3843,854,turkmorfbench:3.8.0:cekirdek:5f7f032d2464,C) hanımeliye. Doğru cevap C'dir. Birleşik isme yönelme hâli eki getirmek için -e eklenir. Bu nedenle doğru cevap C'dir.,B,0.0,0.0,1.0,stop,22.469515999997384,286,56,342
+22,3844,855,turkmorfbench:3.8.0:cekirdek:666a14df2767,"A) çahda
+
+Açıklama: 
+Türkçe'de ada bulunma hâli eki ""da"" veya ""te""dir. Bu ek, bir isme eklenerek o ismin bulunduğu yeri belirtir. Verilen gövde ""çah"" olduğu için doğru cevap ""çahda"" olacaktır. Bu, ""çah"" kelimesinin bulunduğu yeri belirtir.",C,0.0,0.0,1.0,stop,37.934364599997934,277,96,373
+22,3845,856,turkmorfbench:3.8.0:cekirdek:66809c6053d1,C) 3754'da,A,0.0,0.0,1.0,stop,9.785656299995026,309,14,323
+22,3846,857,turkmorfbench:3.8.0:cekirdek:66aaf7a8d294,A) bademyağına,A,1.0,0.0,1.0,stop,7.137323599999945,287,11,298
+22,3847,858,turkmorfbench:3.8.0:cekirdek:69c75df7f0a8,"B) milimetriklerinde. 
+
+Açıklama: 
+- Çoğul yapmak için kelimeye ""ler"" eki getirilir: milimetrik -> milimetrekl
+- Üçüncü tekil kişi iyelik eki olarak ""si"" eklenir: milimetrekl -> milimetreklisi
+- Bulunma hâli eki olarak ""de"" eklenir: milimetreklisi -> milimetreklisinde
+
+Dolayısıyla doğru cevap B) milimetriklerinde'dir.",B,1.0,0.0,1.0,stop,50.442093400000886,303,129,432
+22,3848,859,turkmorfbench:3.8.0:cekirdek:6e0c9844132c,C) Epdk'in,B,0.0,0.0,1.0,stop,5.976208399995812,292,10,302
+22,3849,860,turkmorfbench:3.8.0:cekirdek:74779ed5eafa,"C) partimde
+
+Açıklama: 
+- Verilen gövde ""parti""dir.
+- Tekil tutmak için herhangi bir değişiklik yapmamıza gerek yoktur.
+- Birinci tekil kişi iyelik eki ""-m""dir, bu nedenle ""parti""yi ""partim"" olarak değiştiriyoruz.
+- Bulunma hâli eki ""-de""dir, bu nedenle ""partim""i ""partimde"" olarak değiştiriyoruz.
+- Bu nedenle doğru cevap C) partimdedir.",C,1.0,0.0,1.0,stop,51.71168459999899,294,135,429
+22,3850,861,turkmorfbench:3.8.0:cekirdek:7596fd4e37d9,"C) vehvalhoylarına
+
+Açıklama: 
+- Çoğul yapmak için ""-lar"" eki getirilir: vehvalhoy -> vehvalhoylar
+- Üçüncü tekil kişi iyelik eki için ""-ı"" eklenir: vehvalhoylar -> vehvalhoyları
+- Yönelme hâli eki için ""-ne"" eklenir: vehvalhoyları -> vehvalhoylarına
+
+Bu nedenle doğru cevap C) vehvalhoylarına'dır.",C,1.0,0.0,1.0,stop,48.839670000001206,306,126,432
+22,3851,862,turkmorfbench:3.8.0:cekirdek:7614adbd0761,"A) şölularına
+
+Açıklama: 
+Türkçe'de bir ismi çoğul yapmak için genellikle ""-lar"" veya ""-ler"" eklenir. Bu durumda ""şölu"" kelimesi ""şölüler"" olarak çoğul hâle getirilir. Daha sonra üçüncü tekil kişi iyelik eki olan ""-ı"" eklenir ve kelime ""şölülerı"" hâline gelir. Son olarak yönelme hâli eki olan ""-na"" eklenir ve doğru cevap ""şölülerına"" olur.",A,1.0,0.0,1.0,stop,52.656251500004146,302,141,443
+22,3852,863,turkmorfbench:3.8.0:cekirdek:768edff75949,C) kentbilimden,C,1.0,0.0,1.0,stop,7.157363800004532,287,12,299
+22,3853,864,turkmorfbench:3.8.0:cekirdek:774c0a6c26cb,"D) vafımda
+
+Açıklama: 
+Türkçe'de tekil isimlere birinci tekil kişi iyelik eki getirmek için ""-ım"" eklenir. Daha sonra bulunma hâli eki getirmek için ""-da"" eklenir. Bu nedenle doğru cevap D) vafımda'dır. A) vafımnda yanlış bir şekilde hem iyelik hem de bulunma hâli eklerini sona eklemiştir. B) vafımde yanlış bir şekilde bulunma hâli eki olarak ""-de"" kullanılmıştır. C) vafmda yanlış bir şekilde iyelik eki olarak ""m"" kullanılmıştır.",D,0.0,0.0,0.0,stop,62.54240629999549,308,166,474
+22,3854,865,turkmorfbench:3.8.0:cekirdek:7e75b2451447,"B) mağrurun. 
+
+Türkçe'de tamlayan hâli eki genellikle -in/-ın/-un/-ün/-er/-ir ekleriyle oluşturulur. Bu durumda ""mağrur"" kelimesine tamlayan hâli eki getirmek için -un ekini kullanırız.",B,1.0,0.0,1.0,stop,31.653532100004668,287,80,367
+22,3855,866,turkmorfbench:3.8.0:cekirdek:7fbb101452ce,A) mahzunlarımızdakilerden,A,1.0,0.0,1.0,stop,10.950340099996538,357,15,372
+22,3856,867,turkmorfbench:3.8.0:cekirdek:82fd7a8ccc9c,"C) hilkati
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""de"" veya ""da"" harfleridir. Ancak bu soruda verilen seçeneklerde ""de"" veya ""da"" harfleri yoktur. Bu nedenle doğru cevap yoktur. Ancak verilen seçenekler arasında en yakın cevap ""hilkati""dir.",C,1.0,0.0,1.0,stop,37.95632939999632,282,97,379
+22,3857,868,turkmorfbench:3.8.0:cekirdek:8489f78d1476,"B) şehiri. 
+
+Açıklama: Türkçede ada belirtme hâli eki ""-de"" veya ""-da"" olarak yazılır. Doğru kullanım, gövdenin sonundaki ünlüye bağlıdır. ""Şehir"" kelimesi ""-de"" eki alır ve doğru yazımı ""şehirde"" olur. Ancak verilen seçeneklerde doğru cevap yoktur.",A,0.0,0.0,1.0,stop,35.569830600004934,278,96,374
+22,3858,869,turkmorfbench:3.8.0:cekirdek:85dcba55ebf2,"C) cişıtla. 
+
+Açıklama: 
+Verilen gövde ""cişıt""tır. Ada vasıta hâli eki getirmek için ""-la"" eklenir. Bu nedenle doğru cevap C) cişıtla'dır. A) cişıtyla ve B) cişıtle yanlış cevaplardır çünkü ""-yla"" ve ""-ille"" ekleri, sırasıyla bağlaç ve edat olarak kullanıldığında eklenir.",C,0.0,0.0,0.0,stop,43.54595269999845,283,115,398
+22,3859,870,turkmorfbench:3.8.0:cekirdek:885b273da714,"C) dadçegpeşnin
+
+Açıklama: 
+Türkçe'de tamlayan hâli eki ""nin"" veya ""nın"" olarak yazılır. Doğru seçenek, adın son ünlüsüne göre belirlenir. Bu örnekte ""dadçegpeş"" kelimesinin son ünlüsü ""e"" olduğu için ""nin"" eki kullanılır. Bu nedenle doğru cevap C) dadçegpeşnin'dir.",A,0.0,0.0,1.0,stop,42.910371699996176,291,109,400
+22,3860,871,turkmorfbench:3.8.0:cekirdek:8a6d9bde3f6a,"A) azıksal. -sal yapım eki, bir isimden türetilen bir sıfat oluşturur. Bu durumda, ""azık"" isminden ""azıksal"" sıfatı türetilir.",A,1.0,0.0,1.0,stop,23.20108970000001,285,58,343
+22,3861,872,turkmorfbench:3.8.0:cekirdek:8ad8f0d29a21,"B) târliyi
+
+Açıklama: 
+Türkçe'de ada belirtme hâli eki ""-yi""dir. Bu nedenle doğru cevap B) târliyi'dir. A) târliii ve C) târliyyi seçenekleri Türkçe'de ada belirtme hâli eki olarak kullanılmaz.",C,0.0,0.0,0.0,stop,34.31841069999791,288,91,379
+22,3862,873,turkmorfbench:3.8.0:cekirdek:8dacddf24c24,D) pâneşpüdümde,D,1.0,0.0,1.0,stop,9.767488099998445,330,16,346
+22,3863,874,turkmorfbench:3.8.0:cekirdek:91414c89ac93,"D) nûşücöbun
+
+Açıklama: 
+Türkçe'de tamlayan hâli eki, bir ismi başka bir ismi tamamlayarak onunla ilişki kurmasını sağlayan bir ek türüdür. Genellikle ""-ın/-in"" veya ""-un/-ün"" ekleriyle oluşturulur. Verilen gövde ""nûşücöp"" için doğru tamlayan hâli eki ""-un"" olacaktır. Bu nedenle doğru seçenek D) nûşücöbun'dur.",C,0.0,0.0,1.0,stop,49.61139070000354,307,124,431
+22,3864,875,turkmorfbench:3.8.0:cekirdek:9318851e8715,"C) bıcını. 
+
+Görev, verilen adı tekil tutmamızı, üçüncü tekil kişi iyelik eki ve belirtme hâli eki getirmemizi istiyor. Verilen gövde ""bıc""tir. 
+
+Doğru cevap C) bıcını'dır. Bunun nedeni, üçüncü tekil kişi iyelik ekinin ""ın"" olması ve belirtme hâli eklerinin ""ı"" olmasıdır. Bu nedenle, doğru cevap ""bıcını""dır. 
+
+A) bıcıyı yanlıştır çünkü belirtme hâli eki yanlış kullanılmıştır. Belirtme hâli eki ""ı"" olmalıdır, ""ı"" olmalıdır. 
+
+B) bıcıni yanlıştır çünkü üçüncü tekil kişi iyelik eki yanlış kullanılmıştır. Üçüncü tekil kişi iyelik eki ""ın"" olmalıdır, ""ni"" olmalıdır.",C,0.0,0.0,0.0,stop,81.62691359999735,296,223,519
+22,3865,876,turkmorfbench:3.8.0:cekirdek:95127290c42f,"D) eviçi. 
+
+Görev: Verilen gövdeye ada belirtme hâli eki getir.
+Gövde: eviç
+
+Cevap: eviçi.",A,0.0,0.0,1.0,stop,21.191858300000604,286,51,337
+22,3866,877,turkmorfbench:3.8.0:cekirdek:95a6324cfde4,"B) işlemem
+
+Açıklama: 
+Görev, verilen fiili geniş zamanda, olumsuz, birinci tekil kişide çekimlememizi istiyor. Fiilin gövdesi ""işlemek"" olarak verilmiştir. 
+
+Doğru cevap B) işlemem'dir. Bu, ""Ben işlemem"" anlamına gelir. Olumsuz bir cümle oluşturmak için ""değil"" yardımcı fiilini kullanırız. Bu durumda, ""değil"" yardımcı fiili ""m"" harfi ile birleştirilir. 
+
+Cevap A) işlemezm değildir çünkü ""değil"" yardımcı fiili yanlış bir şekilde ""m"" harfi ile birleştirilmiştir. 
+
+Cevap C) işlemezim değildir çünkü ""değil"" yardımcı fiili yanlış bir şekilde ""im"" harfi ile birleştirilmiştir.",B,0.0,0.0,0.0,stop,74.03129289999924,287,200,487
+22,3867,878,turkmorfbench:3.8.0:cekirdek:98375b8b4709,C) dîmcucpûsunu,C,1.0,0.0,1.0,stop,9.910440099993139,328,15,343
+22,3868,879,turkmorfbench:3.8.0:cekirdek:9aa7e6afb463,B) hıfzetil,B,1.0,0.0,1.0,stop,8.336662299996533,304,12,316
+22,3869,880,turkmorfbench:3.8.0:cekirdek:9fc0e29dd626,"A) zıfta
+
+Açıklama: 
+Türkçe'de yönelme hâli eki ""e"" veya ""ye""dir. Ancak, eğer gövdenin son harfi ""e"" ise, yönelme hâli eki ""a"" olarak değişir. Bu durumda, doğru cevap A) zıfta'dır.",A,1.0,0.0,1.0,stop,36.025401099999726,282,87,369
+22,3870,881,turkmorfbench:3.8.0:cekirdek:a0ec27f808bf,B) silkmezim.,A,0.0,0.0,1.0,stop,7.385322599999199,288,11,299
+22,3871,882,turkmorfbench:3.8.0:cekirdek:a224fbc56245,"D) sıflişetini
+
+Açıklama: 
+Türkçe'de üçüncü tekil kişi iyelik eki ""-ı"" veya ""-i"" (sıflişedinı/sıflişediyi) ve belirtme hâli eki ""-de"" (sıflişetinde) şeklindedir. Doğru cevap D) sıflişetini'dir.",C,0.0,0.0,1.0,stop,39.81144029999996,320,100,420
+22,3872,883,turkmorfbench:3.8.0:cekirdek:a4bf8d246e29,"C) mefretleş
+
+Açıklama: -laş eki, bir ismi fiile dönüştüren bir yapım ekidir. Gövdeye eklenirken, eğer gövde sonunda ünlü ile bitiyorsa, -laş ekine dönüşür. Bu durumda, ""mefret"" kelimesi sonunda ""e"" harfi ile bitiyor, dolayısıyla -laş eki ""leş"" olarak eklenir. Bu nedenle, doğru cevap C) mefretleş'tir.",C,1.0,0.0,1.0,stop,48.65869660000317,286,126,412
+22,3873,884,turkmorfbench:3.8.0:cekirdek:a5653b0a4c92,"C) 7623'u. Belirtme hâli eki ""-ı"" veya ""-i""dir ve kelimenin cinsiyetine göre değişir. 7623 sayısı eril cinsiyete sahip olduğu için ""-ı"" eki ""-u"" olarak değişir.",A,0.0,0.0,1.0,stop,29.4777202999976,310,70,380
+22,3874,885,turkmorfbench:3.8.0:cekirdek:a8d6ab24d7fb,C) 6063'te,C,1.0,0.0,1.0,stop,9.879447200000868,306,14,320
+22,3875,886,turkmorfbench:3.8.0:cekirdek:a9783396e7be,"C) dihcoplarına
+
+Açıklama: 
+- Çoğul yapmak için ""-lar"" eki getirilir: dihcop -> dihcoplar
+- Üçüncü tekil kişi iyelik eki için ""-nın"" eki getirilir: dihcoplar -> dihcoplarnın
+- Yönelme hâli eki için ""-ye"" eki getirilir: dihcoplarnın -> dihcoplarnına
+- Sonuç olarak doğru cevap C) dihcoplarına olur.",C,1.0,0.0,1.0,stop,49.18190460000187,302,127,429
+22,3876,887,turkmorfbench:3.8.0:cekirdek:aedb93852234,C) kızmabiraderlerimiz,C,1.0,0.0,1.0,stop,9.34947629999806,326,15,341
+22,3877,888,turkmorfbench:3.8.0:cekirdek:b2edbe97bbc6,"B) homeopatide. 
+
+Açıklama: Verilen gövde ""homeopati""dir. Bulunma hâli eki ""-de""dir. Bu nedenle doğru cevap B) homeopatide'dir.",B,1.0,0.0,1.0,stop,24.292277600005036,283,60,343
+22,3878,889,turkmorfbench:3.8.0:cekirdek:b4068e4d2184,"C) 14'ü. Belirtme hâli eki getirmek için sayıya kesme işaretiyle ""ü"" eklenir.",C,1.0,0.0,1.0,stop,17.324136299997917,295,40,335
+22,3879,890,turkmorfbench:3.8.0:cekirdek:b764aaee3060,"A) Gökçedere'ye. 
+Açıklama: Özel ada yönelme hâli eki olan -ye, gövdeye bitişik yazılır. Bu nedenle doğru cevap A) Gökçedere'ye'dir.",A,1.0,0.0,1.0,stop,25.46651859999838,290,62,352
+22,3880,891,turkmorfbench:3.8.0:cekirdek:c03c121c5bb2,C) yapılandırıl.,C,1.0,0.0,1.0,stop,6.013812400000461,295,10,305
+22,3881,892,turkmorfbench:3.8.0:cekirdek:c16fc7dbce3c,C) 4765'da,B,0.0,0.0,1.0,stop,8.930386399995768,310,14,324
+22,3882,893,turkmorfbench:3.8.0:cekirdek:c1f40115af9c,"A) pückazkıda
+
+Açıklama: 
+Türkçe'de ada bulunma hâli eki ""da"" veya ""de"" ile belirtilir. Doğru ekin seçimi, öncesindeki kelimenin son harfine göre yapılır. Son harf ünsüz ise ""da"", sesli ise ""de"" eklenir. ""pückazkı"" kelimesinin son harfi ""ı"" olduğu için ""da"" eki doğru seçimdir. Bu nedenle doğru cevap A) pückazkıda'dır.",A,1.0,0.0,1.0,stop,48.54058839999925,287,130,417
+22,3883,894,turkmorfbench:3.8.0:cekirdek:c23e7c04363e,"C) çûçtan
+
+Açıklama: 
+Türkçe'de ada ayrılma hâli eki ""da"" veya ""de"" olarak yazılır. Ancak bazı kelimelerde ayrılma hâli eki ""den"" veya ""dan"" olarak yazılır. Bu durumda ""çûç"" kelimesine ayrılma hâli eki getirmek istiyoruz. Doğru ayrılma hâli eki ""den"" veya ""dan"" olacaktır. Ancak verilen seçeneklerde yalnızca ""çûçdan"" seçeneği vardır. Bu nedenle doğru cevap C) çûçtan'dır.",C,1.0,0.0,1.0,stop,60.84531330000027,283,149,432
+22,3884,895,turkmorfbench:3.8.0:cekirdek:c386f53aa0f1,C) gmsh'ı,A,0.0,0.0,1.0,stop,6.806933699997899,294,11,305
+22,3885,896,turkmorfbench:3.8.0:cekirdek:c41b363ec177,C) akçıllanın,A,0.0,0.0,1.0,stop,8.094317499999306,304,12,316
+22,3886,897,turkmorfbench:3.8.0:cekirdek:c76dfd7863f5,"B) evçinden. 
+
+Açıklama: 
+Adın tekil hali ""evç""tir. Üçüncü tekil kişi iyelik eki ""-in""dir, bu nedenle ""evçin"" olur. Ayrılma hâli eki ""-den""dir, bu nedenle ""evçinden"" olur. Doğru cevap B'dir.",A,0.0,0.0,1.0,stop,38.06191220000619,304,94,398
+22,3887,898,turkmorfbench:3.8.0:cekirdek:c961e4adc6e3,"B) şehiriçine. Doğru cevap B'dir. Birleşik isme yönelme hâli eki getirmek için ""e"" hâli eki kullanılır. Doğru yönelme hâli eki ""şehir içine""dir. A ve C seçenekleri doğru yönelme hâli eklerini kullanmazlar.",B,0.0,0.0,0.0,stop,41.42245049999474,287,85,372
+22,3888,899,turkmorfbench:3.8.0:cekirdek:cabbe154714d,"D) Yelmük'e
+
+Açıklama: 
+Türkçe'de özel ada yönelme hâli eki ""-e""dir. Bu nedenle doğru cevap D) Yelmük'e'dir. A) Yelmük'a yanlıştır çünkü ""-a"" eki yönelme hâli eki değildir. B) Yelmüke yanlıştır çünkü ""-e"" ekinin doğru kullanımı değildir. C) Yelmüğ'e yanlıştır çünkü ""-ğ"" harfi yönelme hâli ekinin doğru kullanımı değildir.",D,0.0,0.0,0.0,stop,49.40950310000335,293,122,415
+22,3889,900,turkmorfbench:3.8.0:cekirdek:cdabf2df5ee0,"A) takarrüründe. Adı tekil tutmak için ""takarrür"" gövdesine üçüncü tekil kişi iyelik eki ""-ü"" getirilir, ardından bulunma hâli eki ""-de"" eklenir. Doğru seçenek A) takarrüründe'dir.",A,1.0,0.0,1.0,stop,36.094417500004056,299,75,374
+22,3890,901,turkmorfbench:3.8.0:cekirdek:dee5629e6dd9,C) memlukü,C,1.0,0.0,1.0,stop,10.45745259999967,283,11,294
+22,3891,902,turkmorfbench:3.8.0:cekirdek:e3edd3af6110,"B) sıvışıklarına. 
+
+Açıklama: 
+- Çoğul yapmak için kelimeye ""-lar"" eki getirilir: sıvışık -> sıvışıklar.
+- Üçüncü tekil kişi iyelik eki ""-ı"" olarak eklenir: sıvışıklar -> sıvışıkları.
+- Yönelme hâli eki ""-na"" olarak eklenir: sıvışıkları -> sıvışıklarına.",B,1.0,0.0,1.0,stop,49.99934740000026,307,114,421
+22,3892,903,turkmorfbench:3.8.0:cekirdek:e6cf0e5308f6,"C) natâğına
+
+Açıklama: 
+Görev, verilen adı tekil tutmak, üçüncü tekil kişi iyelik eki ve yönelme hâli eki getirmektir. Verilen gövde ""natâk""tır. 
+
+Doğru cevap C) natâğına'dır. 
+
+Açıklama: 
+Adın sonundaki ""k"" harfi, adın sonundaki ""ğ"" harfine dönüşür. Daha sonra yönelme hâli eki olan ""na"" eklenir. Bu nedenle doğru cevap C) natâğına'dır.",C,1.0,0.0,1.0,stop,69.32559520000359,308,148,456
+22,3893,904,turkmorfbench:3.8.0:cekirdek:e70242bec895,"B) köprücükkemiğilerimizde
+
+Açıklama: 
+Türkçe'de çokluk eki genellikle ""-ler"" veya ""-lar"" olarak eklenir. Birinci çoğul kişi iyelik eki ""-imiz"" ve bulunma hâli eki ""-de"" veya ""-da"" olarak kullanılır. Bu nedenle doğru cevap B) köprücükkemiğilerimizde'dir.",B,1.0,0.0,1.0,stop,56.042827500001295,348,109,457
+22,3894,905,turkmorfbench:3.8.0:cekirdek:e9ec2ee21381,"C) giçlerimizde
+
+Açıklama: 
+- Çokluk eki: ""giç"" kelimesinin çoğulunu oluşturmak için ""-ler"" eki getirilir. Bu durumda ""giçler"" elde edilir.
+- Birinci çoğul kişi iyelik eki: ""giçler"" kelimesine birinci çoğul kişi iyelik eki olan ""-imiz"" getirilir. Bu durumda ""giçlerimiz"" elde edilir.
+- Bulunma hâli eki: ""giçlerimiz"" kelimesine bulunma hâli eki olan ""-de"" getirilir. Bu durumda ""giçlerimizde"" elde edilir.
+
+Bu nedenle doğru cevap C) giçlerimizde'dir.",C,1.0,0.0,1.0,stop,89.72486779999599,323,198,521
+22,3895,906,turkmorfbench:3.8.0:cekirdek:eee19a7b0cca,C) pırlamazım.,B,0.0,0.0,1.0,stop,8.691688200000499,295,13,308
+22,3896,907,turkmorfbench:3.8.0:cekirdek:f2ca51ae2d35,"B) imbatçı. 
+
+Açıklama: -cı yapım ekinin doğru biçimi, gövdeye eklenmeden önceki ünlüye göre değişir. Gövde imbat'ın son ünlüsü a olduğu için -çı eki eklenir. Bu nedenle doğru cevap B) imbatçıdır.",B,1.0,0.0,1.0,stop,34.09559420000005,283,80,363
+22,3897,908,turkmorfbench:3.8.0:cekirdek:f38218846e68,"B) suyun
+
+Açıklama: 
+Türkçe'de tamlayan hâli eki genellikle -ın/-in/-un/-ün şeklinde eklenir. Verilen gövde ""su"" olduğu için, doğru tamlayan hâli eki -yun olacaktır. Bu nedenle, doğru cevap B) suyun'dur.",B,1.0,0.0,1.0,stop,35.37709339999856,276,84,360
+22,3898,909,turkmorfbench:3.8.0:cekirdek:f4caf84f016a,"A) istihzanın
+
+Açıklama: Türkçe'de tamlayan hâli eki genellikle -ın/-in şeklinde eklenir. Doğru seçenek ""istihzanın"" olup, diğer seçeneklerdeki hâller yanlıştır.",A,1.0,0.0,1.0,stop,28.61921589999838,283,64,347
+22,3899,910,turkmorfbench:3.8.0:cekirdek:f5238cd17b31,C) OECD'yi,C,1.0,0.0,1.0,stop,7.122706699999981,289,10,299
+22,3900,911,turkmorfbench:3.8.0:cekirdek:f602d11b70eb,"C) linyitlerine
+
+Açıklama: 
+- Çoğul yapmak için ""linyit"" kelimesine ""-ler"" eki getirilir: ""linyitler"".
+- Üçüncü tekil kişi iyelik eki getirmek için ""linyitler"" kelimesine ""-i"" eki getirilir: ""linyitleri"".
+- Yönelme hâli eki getirmek için ""linyitleri"" kelimesine ""-ne"" eki getirilir: ""linyitlerine"".",C,1.0,0.0,1.0,stop,57.18000649999885,303,130,433
+22,3901,912,turkmorfbench:3.8.0:cekirdek:f83093c65a0c,C) huysuzlandır.,C,1.0,0.0,1.0,stop,8.078621100001328,303,12,315
+22,3902,913,turkmorfbench:3.8.0:cekirdek:fb7a4b5a4bb9,"D) cemiyetime
+
+Açıklama: 
+Görev, verilen adı tekil tutmamızı, birinci tekil kişi iyelik eki ve yönelme hâli eki getirmemizi istiyor. Verilen gövde ""cemiyet""tir. 
+
+Doğru cevap D) cemiyetime'dir. 
+
+Açıklama: 
+Adın sonundaki ""t"" harfi yönelme hâli ekidir. Adın sonundaki ""m"" harfi birinci tekil kişi iyelik ekidir. Bu nedenle doğru cevap D) cemiyetime'dir.",D,1.0,0.0,1.0,stop,63.13393450000149,313,153,466

@@ -1,0 +1,5 @@
+﻿run_id,question_id,answer_id,source_id,response,expected,accuracy,format_valid
+10,1863,82,turkmorfbench:3.8.0:cekirdek:06e56260f0cb,B,B,1.0,1.0
+10,1864,83,turkmorfbench:3.8.0:cekirdek:aac725f417f9,C,C,1.0,1.0
+10,1865,84,turkmorfbench:3.8.0:cekirdek:5ec8ee906300,A,B,0.0,1.0
+10,1866,85,turkmorfbench:3.8.0:cekirdek:0b42796f478e,C,B,0.0,1.0
