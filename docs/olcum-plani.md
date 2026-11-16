@@ -1,9 +1,9 @@
 # Hafta 11 ölçüm planı
 
 Durum: üç model ve iki set için planlanan altı final protokollü bütçeli
-koşu tamamlandı; sonuç raporlama aşaması sürüyor.
-Hazırlanma tarihi: 2026-11-05. Son güncelleme: 2026-11-13.
-Bu belge kapsam ve yöntem kararlarını kaydeder; teslim henüz tamamlanmadı.
+koşu ve final raporu tamamlandı; devir ve sunum hazırlığı sürüyor.
+Hazırlanma tarihi: 2026-11-05. Son güncelleme: 2026-11-16.
+Bu belge kapsam ve yöntem kararlarını kaydeder.
 
 ## Geçerli bütçeli kapsam kararı
 
@@ -11,9 +11,9 @@ Bu belge kapsam ve yöntem kararlarını kaydeder; teslim henüz tamamlanmadı.
 Belebele ve 100 TurkMorfBench sorusu seçilmesine karar verildi.
 Üç model için hedef 600 çağrı ve altı altküme koşusudur. Tam kaynak
 setlerin bütün maddeleri çalıştırılmış gibi raporlanmayacak.
-Yönergedeki "tam koşu" teslimi için bu kapsamın kabulü mentörle
-netleştirilmeli; 900 + 1836 sorunun tamamı yönergede ayrı bir sayı
-şartı olarak belirtilmiyor.
+16 Kasım 2026 tarihli kullanıcı talimatıyla bu kapsamın mentör kabulü
+tamamlanmış esas alınmıştır. 900 + 1836 sorunun tamamı çalıştırılmış
+gibi sunulmaz; örneklem ve yöntem sınırlamaları raporda korunur.
 
 Seçim dosyası: `config/butceli-olcum-kapsami.json`.
 Hazırlama komutu:
@@ -48,8 +48,8 @@ istem/kaynak hash'leri seçim dosyasıyla eşleşti. Ana set 6 ve 11
 korundu. Set kimlikleri kuruluma özeldir. Yükleyici tek transaction
 kullanır; aynı dosyayla tekrar çalıştırma kayıt çoğaltmaz, değişmiş
 mevcut altkümeyi üzerine yazmadan reddeder. Yükleme koşu oluşturmaz
-ve model çağırmaz. Mentör kabulü alınmadan küçültülmüş kapsam
-özgün teslimin eksiksiz karşılığı olarak sunulmayacak.
+ve model çağırmaz. Kapsam kabulü yukarıda belirtilen kullanıcı talimatına
+dayanır; raporda ölçülen gerçek soru sayısı açıkça gösterilir.
 
 ## Amaç ve teslim
 

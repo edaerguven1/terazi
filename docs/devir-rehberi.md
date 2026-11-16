@@ -319,8 +319,8 @@ kontrolü, mevcut DB'de geçen testlerden ayrı tutulmalıdır.
 - Ortak serbest üretim, seçim doğruluğu ve katı biçim uyumu ayrı tutuldu.
   Gramer denemeleri arşivdedir; final protokolüyle karıştırılmaz.
 - Final kapsamı bütçe/donanımla sınırlandı. Model alternatifleri ve Q4
-  kabulü kullanıcı tarafından aktarıldı; 100+100 kapsamının teslim kabulü
-  mentörle ayrıca netleştirilmelidir.
+  kabulü kullanıcı tarafından aktarıldı. 16 Kasım 2026 kullanıcı talimatıyla
+  100+100 kapsamının mentör kabulü tamamlanmış esas alınmıştır.
 - Final paneli set numarası veya adına bağlı değildir: doğrulanmış
   `config/butceli-olcum-kapsami.json` dosyasındaki kaynak/istem hash'leri ve
   soru sayısını koşu ayarlarıyla ve mevcut soruların içeriğiyle eşleştirir.
@@ -335,7 +335,7 @@ kontrolü, mevcut DB'de geçen testlerden ayrı tutulmalıdır.
   değiştirilmeden yüklendi ve yeniden üretildi.
 - `main.py` büyümüştür; ihtiyaç doğduğunda rotalar ayrılabilir. Devir için
   bütün motoru yeniden düzenlemek veya yeni katmanlar eklemek şart değildir.
-- Öncelik sırası: kapsam kabulü, yeni makinede bağımlılık kurulum kontrolü,
+- Öncelik sırası: yeni makinede bağımlılık kurulum kontrolü,
   canlı sunum provası. Mevcut ortamda boş DB kurulumu, örneklem taşınabilirliği
   ve yedekten dönüş doğrulandı. Yeni panel
   görselleri, yeni modeller ve yeni ölçümler bunlardan sonra değerlendirilir.

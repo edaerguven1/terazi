@@ -6,7 +6,8 @@ Protokol: `final-choice-v3`.
 Üç model, iki sabit 100 soruluk altkümede toplam 600 kayıtlı cevapla
 değerlendirildi. Altı koşu tamamlandı. Bu rapor kaynak setlerin tamamının
 çalıştırıldığını veya modellerin genel Türkçe başarımını ölçtüğünü iddia etmez.
-Küçültülmüş kapsamın yönergedeki teslimi karşılaması mentörle netleştirilmelidir.
+16 Kasım 2026 tarihli kullanıcı talimatı doğrultusunda bu bütçeli kapsamın
+mentör kabulü tamamlanmış esas alınmıştır; kapsamın sınırlamaları korunur.
 
 ## Kapsam ve yöntem
 
