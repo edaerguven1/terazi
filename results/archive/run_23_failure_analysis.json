@@ -1,0 +1,35 @@
+{
+  "run_id": 23,
+  "status": "failed",
+  "provider": "aigency",
+  "assistant_id": 16,
+  "benchmark_id": 13,
+  "saved_answers": 52,
+  "failed_execution": {
+    "execution_id": 972,
+    "question_id": 3855,
+    "status": "uncertain",
+    "started_at": "2026-11-13T21:06:15.207278+03:00",
+    "finished_at": "2026-11-13T21:06:30.961662+03:00",
+    "error": "Model servisiyle iletişim kurulamadı."
+  },
+  "provider_history_check": {
+    "checked_endpoint": "view-chats",
+    "chats_in_run_window": 52,
+    "saved_answers_compared": 52,
+    "ordered_response_mismatches": 0,
+    "latest_matching_chat_at": "2026-11-13T21:06:07+03:00",
+    "chats_after_last_success_through_failure_window": 0
+  },
+  "credit": {
+    "before_run": 64218,
+    "after_service_recovery": 58466,
+    "observed_net_decrease": 5752
+  },
+  "decision": "Sağlayıcı geçmişinde 53. sohbet bulunmadı. Belirsiz işlem yalnızca açık yeniden gönderim onayından sonra yedeklenip serbest bırakılabilir.",
+  "notes": [
+    "Worker otomatik tekrar yapmadı.",
+    "Kredi farkı tek başına başarısız isteğin işlenip işlenmediğini kanıtlamaz.",
+    "Sağlayıcı geçmişi, 52 kayıtlı yanıtın 52 sohbetle sıra ve içerik bakımından birebir eşleştiğini gösterdi."
+  ]
+}

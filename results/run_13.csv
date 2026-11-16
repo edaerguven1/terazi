@@ -1,0 +1,109 @@
+﻿run_id,question_id,answer_id,source_id,response,expected,accuracy,format_valid
+13,3703,121,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:102,B) Başkalarına satmak için gıda üretmek,B,0.0,0.0
+13,3704,122,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:111,D) Uyandıktan sonra amaç iki saat içinde uykuya geri dönmektir,D,0.0,0.0
+13,3705,123,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:115,A) Geleneksel ekipler genelde daha yüksek standartlara sahiptir.,A,0.0,0.0
+13,3706,124,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:122,"B) Paylaşımlı, topluluğa özgü deneyimlerle içgörü arayışı",B,0.0,0.0
+13,3707,125,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:139,A) Guru kavramı,A,0.0,0.0
+13,3708,126,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:151,A) Efeslileri,C,0.0,0.0
+13,3709,127,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:153,A) Yedi milyon yıl önce,A,0.0,0.0
+13,3710,128,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:169,C) Varlıklı Romalı erkekler,C,0.0,0.0
+13,3711,129,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:17,C) Negatif yük,C,0.0,0.0
+13,3712,130,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:175,D) Taylandlılar Phnom Phen’i yerle bir etti,D,0.0,0.0
+13,3713,131,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:182,D) Davranışları diğer büyük kedilerle benzerdir,D,0.0,0.0
+13,3714,132,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:196,A) Bir popülasyon adapte olamadığında gerçekleşir,A,0.0,0.0
+13,3715,133,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:204,B) Sert dallı bir bitkiyi,B,0.0,0.0
+13,3716,134,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:213,A) Müzik,A,0.0,0.0
+13,3717,135,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:217,C) İçbükey,C,0.0,0.0
+13,3718,136,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:229,D) Norveç,D,0.0,0.0
+13,3719,137,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:262,B) İngiltere,B,0.0,0.0
+13,3720,138,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:269,"C) Atış
+
+Metinde, denizaltıların I. Dünya Savaşı ve II. Dünya Savaşı'nda kullanıldığı ve o zamanlar çok yavaş oldukları ve sınırlı bir atış menzilleri olduğu açıkça belirtiliyor. Bu nedenle, doğru cevap C) Atıştır.",C,0.0,0.0
+13,3721,139,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:273,"D) Tobruk. Metne göre, Mareşal Italo Balbo, Tobruk'a inerken açılan dost ateşi ile öldürüldü.",D,0.0,0.0
+13,3722,140,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:276,D) Jai Shankar Choudhary,D,0.0,0.0
+13,3723,141,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:28,C) Bazı kalelerden daha az güçlendirme yapılması,B,0.0,0.0
+13,3724,142,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:282,"A) Tonga. Metinde, Tonga'da elektriklerin geçici olarak kesildiği ve bu durumun Tonga yetkililerinin PTWC tarafından yayınlanan tsunami uyarısını almasını engellediği belirtiliyor.",A,0.0,0.0
+13,3725,143,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:288,D) Mahkumların taciz edildiğinin ortaya çıkmasıyla,D,0.0,0.0
+13,3726,144,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:291,"C) Protestocular
+
+Metinde, ""çok sayıda Bişkek sakini güneyden gelen protestocuları kanuna karşı gelmekle suçladı"" deniyor. Bu, Bişkek sakinlerinin büyük çoğunluğunun yağmalardan güneyden gelen protestocuları sorumlu tuttuklarını gösteriyor. Bu nedenle doğru cevap C) Protestocular'dır.",C,0.0,0.0
+13,3727,145,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:297,"A, C, D.",B,0.0,0.0
+13,3728,146,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:304,"A) 4
+
+Metin, iPod aşırı ısınma vakaları sonucunda dört kişinin küçük yanıklarla yaralandığını açıkça belirtiyor.",A,0.0,0.0
+13,3729,147,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:320,A) Benin’in AfCTA’ya katılıp katılmayacağı,A,0.0,0.0
+13,3730,148,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:324,B) Bombaların hangi binalara yakın patladığı,B,0.0,0.0
+13,3731,149,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:332,B) Virginia Üniversitesi’ne,B,0.0,0.0
+13,3732,150,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:342,C) Cambridge’deki hastaneden Great Yarmouth’taki başka bir hastaneye sevk edildi,C,0.0,0.0
+13,3733,151,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:343,D) Savunma becerileri,C,0.0,0.0
+13,3734,152,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:346,B) Yirmi yıl içinde,B,0.0,0.0
+13,3735,153,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:347,D) Kirletme şeklindeki eski yöntemden vazgeçmelerini,D,0.0,0.0
+13,3736,154,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:364,C) Annesi,B,0.0,0.0
+13,3737,155,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:374,D) Savaşa olan ilgisi,D,0.0,0.0
+13,3738,156,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:376,C) Beyaz duman,A,0.0,0.0
+13,3739,157,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:381,B) Daha hassas uçak konumları,B,0.0,0.0
+13,3740,158,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:396,"C) 1960’lar. Metinde, Vautier'in 1960'larda film yönetmenliği öğretmek için bağımsızlığını yeni kazanmış olan Cezayir'e geri dönüş yaptığı belirtiliyor.",C,0.0,0.0
+13,3741,159,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:397,D) St. Peter’s Meydanı’na,D,0.0,0.0
+13,3742,160,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:40,C) Bilim kurgu,C,0.0,0.0
+13,3743,161,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:412,D) Uyuşturucular,D,0.0,0.0
+13,3744,162,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:422,"C) İki
+
+Metinde, Fred'in 35°B'nin doğusunda kaydedilen sadece üçüncü büyük kasırga olduğu belirtiliyor. Bu, Fred'den önce bu bölgede iki büyük fırtınanın kaydedildiği anlamına geliyor.",C,0.0,0.0
+13,3745,163,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:430,A) Sondayı indiren uzay aracının ekibi vardı,A,0.0,0.0
+13,3746,164,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:432,C) Ensefalit aşıları,C,0.0,0.0
+13,3747,165,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:435,C) Pazartesi,A,0.0,0.0
+13,3748,166,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:447,B) Fisichella aracının kontrolünü kaybedince,B,0.0,0.0
+13,3749,167,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:453,B) Siyasi Delegeler,B,0.0,0.0
+13,3750,168,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:459,B) 1967 savaşının nedeni,B,0.0,0.0
+13,3751,169,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:473,A) Polis,A,0.0,0.0
+13,3752,170,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:497,A) Programın ilk denemesi olduğundan değerlendirilmemiştir,A,0.0,0.0
+13,3753,171,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:498,D) Etiyopya’da,B,0.0,0.0
+13,3754,172,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:51,C) Sorunların nedeninin belirlenmesi,C,0.0,0.0
+13,3755,173,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:516,D) Fotoğrafçı Bieber’ın fotoğrafını çekmeyi başarmıştır,D,0.0,0.0
+13,3756,174,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:525,B) 4’üncü kategoride sınıflandırılmadan önce tropikal depresyon olarak sınıflandırılmıştır,B,0.0,0.0
+13,3757,175,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:526,C) Piquet Jr. sonrasında görevden alınmıştır,C,0.0,0.0
+13,3758,176,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:54,A) Otuz Yıl Savaşları,A,0.0,0.0
+13,3759,177,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:547,B) Fotoğrafların yayımlanması,A,0.0,0.0
+13,3760,178,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:55,B) Dinin temel ilkelerinin değişmesinin gerekli olup olmadığı,B,0.0,0.0
+13,3761,179,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:556,"D) Yara almamıştır. Metinde, şüphelinin patlamada yaralandıktan sonra gözaltına alındığı belirtiliyor.",D,0.0,0.0
+13,3762,180,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:560,B) Jiroskopu muhafaza etme,B,0.0,0.0
+13,3763,181,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:572,B) Yüzde 29,B,0.0,0.0
+13,3764,182,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:575,D) Gözetim ve Soruşturmalar Alt Komitesi,D,0.0,0.0
+13,3765,183,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:596,A) Daha az ölümcül olmasını,A,0.0,0.0
+13,3766,184,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:603,"C) Protestocular, eski CEP’in istifasını istemiştir",C,0.0,0.0
+13,3767,185,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:608,"B) Palawan temellidir. Metinde geminin rotasının Palawan'daki Puerto Princesa'ya doğru olduğu belirtiliyor, ancak Palawan'da bulunduğunu belirtmiyor.",B,0.0,0.0
+13,3768,186,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:61,A) Negatif ağrı algısı,A,0.0,0.0
+13,3769,187,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:611,B) Düşman ateşi,B,0.0,0.0
+13,3770,188,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:613,A) Kıyı kordonunun restore edilmesini,A,0.0,0.0
+13,3771,189,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:618,C) Gazeteciler,C,0.0,0.0
+13,3772,190,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:620,A) 70 run,A,0.0,0.0
+13,3773,191,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:623,A) Olimpiyatlara kadın dövüşçülerin katılmasını,A,0.0,0.0
+13,3774,192,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:626,B) Başka bir yarışçı,B,0.0,0.0
+13,3775,193,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:63,D) Reçeteli ilaç şişesi,D,0.0,0.0
+13,3776,194,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:631,D) İlave avantajlar sağlayan hava yolu şirketine,A,0.0,0.0
+13,3777,195,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:641,C) Uzak bir konumda,C,0.0,0.0
+13,3778,196,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:663,C) Erik,C,0.0,0.0
+13,3779,197,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:677,B) Üç yolcu olunca,B,0.0,0.0
+13,3780,198,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:683,B) Çivili botlar,B,0.0,0.0
+13,3781,199,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:685,C) Aynı zaman diliminde yer alırlar,C,0.0,0.0
+13,3782,200,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:70,D) Trafik Akışı,D,0.0,0.0
+13,3783,201,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:714,B) Afrika’da çıkış vergisi masrafı,C,0.0,0.0
+13,3784,202,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:716,D) Mikrodalga fırın,D,0.0,0.0
+13,3785,203,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:759,C) Hindistan cevizi şekeri,C,0.0,0.0
+13,3786,204,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:765,A) Küresel bir numara satın almak,A,0.0,0.0
+13,3787,205,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:79,A) Tek başına bilimsel yöntem,A,0.0,0.0
+13,3788,206,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:791,D) Erken giriş yapmaya,D,0.0,0.0
+13,3789,207,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:797,C) Kibar davranmak,C,0.0,0.0
+13,3790,208,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:8,C) Su çekilmesi sırasında,C,0.0,0.0
+13,3791,209,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:801,D) Şiddetli yaralanmalara neden olabilir.,D,0.0,0.0
+13,3792,210,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:821,B) Plansız gezmeye meyilli olanlar,B,0.0,0.0
+13,3793,211,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:828,C) Yoğurt,C,0.0,0.0
+13,3794,212,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:829,C) Özel traktörler hızlı değildir,C,0.0,0.0
+13,3795,213,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:837,B) Kilise bahçesinde,B,0.0,0.0
+13,3796,214,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:850,D) Temmuz 2020,D,0.0,0.0
+13,3797,215,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:87,B) Coğrafya,B,0.0,0.0
+13,3798,216,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:870,D) Zenginlikleri,D,0.0,0.0
+13,3799,217,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:883,A) Vahşi doğada hayatta kalma,C,0.0,0.0
+13,3800,218,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:885,B) Şişe su satın almak,B,0.0,0.0
+13,3801,219,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:895,A) Genelde merkez neredeyse oraya,A,0.0,0.0
+13,3802,220,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:91,A) Elle iş yapma,A,0.0,0.0
