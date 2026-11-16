@@ -13,6 +13,12 @@ yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 Üç model × iki bütçeli set için ölçüm sonuçları:
 [Final sonuç raporu](docs/final-sonuc-raporu.md).
 
+Mentöre gönderilebilir iki sayfalık açıklamalı özet:
+[Benchmark sonuçları PDF](output/pdf/Terazi_Benchmark_Sonuclari.pdf).
+Paneldeki “Özet CSV indir” Türkçe başlık, yüzde birimi, soru sayısı ve
+yöntem açıklaması içerir. CSV, UTF-8 BOM, noktalı virgül ayırıcı ve Türkçe
+ondalık virgülle hazırlanır; örneğin doğruluk sütunundaki `93,00`, %93 demektir.
+
 Final paneli, setleri sabit veritabanı numaraları yerine doğrulanmış
 örneklem manifestinin kaynak/istem hash'leriyle bulur. Numara veya isim
 değişikliği sonuç seçimini etkilemez; içerik değişmişse o set seçilmez.

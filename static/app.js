@@ -615,22 +615,31 @@ function renderFinalReport() {
 function exportFinalCsv() {
     const report = state.finalReport;
     if (!report?.complete) return;
+    const percent = (value) => value == null ? "" : (value * 100).toFixed(2).replace(".", ",");
+    const decimal = (value) => value == null ? "Bildirilmedi" : value.toFixed(2).replace(".", ",");
     const rows = [[
-        "benchmark", "model", "provider", "run_id", "accuracy", "ci_lower", "ci_upper",
-        "correct", "wrong", "selection_unresolved", "strict_format_valid", "mean_latency_seconds",
+        "Kıyaslama seti", "Model", "Sağlayıcı", "Koşu kimliği", "Toplam soru",
+        "Doğru seçim", "Yanlış seçim", "Seçim çıkarılamayan yanıt",
+        "Seçim doğruluğu (%)", "%95 güven aralığı alt sınır (%)", "%95 güven aralığı üst sınır (%)",
+        "Tek harf biçimine uyum (%)", "Ortalama kayıtlı çağrı süresi (saniye)",
+        "Kapsam", "Üretim yöntemi", "Ayrıştırma kuralı", "Protokol", "Açıklama",
     ]];
     for (const group of report.groups) {
         for (const run of group.runs) {
             rows.push([
-                group.title, run.display_name, run.provider, run.run_id, run.accuracy,
-                run.confidence_interval?.[0] ?? "", run.confidence_interval?.[1] ?? "",
-                run.correct, run.wrong, run.invalid, run.strict_format_valid,
-                run.resources.mean_latency_seconds ?? "",
+                group.title, run.display_name,
+                run.provider === "llama_cpp" ? "Yerel llama.cpp" : run.provider.toUpperCase(),
+                run.run_id, run.total, run.correct, run.wrong, run.invalid,
+                percent(run.accuracy), percent(run.confidence_interval?.[0]), percent(run.confidence_interval?.[1]),
+                percent(run.strict_format_valid_rate), decimal(run.resources.mean_latency_seconds),
+                `${run.total} soruluk bütçeli altküme; tam kaynak ölçümü değil`,
+                report.methodology.generation_method, report.methodology.parser_rule, report.protocol,
+                `Doğruluk = doğru seçim / toplam soru. Çıkarılamayan seçimler sıfır puandır. Tek harf uyumu ayrı metriktir. Güven aralığı: gruplu bootstrap, ${report.methodology.bootstrap_repetitions} tekrar, seed ${report.methodology.bootstrap_seed}; genel model başarımı garantisi değildir.`,
             ]);
         }
     }
     const quote = (value) => `"${String(value).replaceAll('"', '""')}"`;
-    const csv = rows.map((row) => row.map(quote).join(",")).join("\r\n");
+    const csv = rows.map((row) => row.map(quote).join(";")).join("\r\n");
     const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
