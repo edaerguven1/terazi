@@ -1,0 +1,15 @@
+{
+  "provider": "llama_cpp",
+  "model_identifier": "erk-14b-q4_k_m",
+  "model_repository": "ecloudtech/Erk-14B-GGUF",
+  "model_revision": "d6aab6e4bd2d84320aba19a6ebc6aa689c820899",
+  "model_file": "Erk-14B-Q4_K_M.gguf",
+  "model_sha256": "05a06924b410ad79c3f3c8e17092a043980d46726634153e6c77f10dd959bf25",
+  "quantization": "Q4_K_M",
+  "runtime_version": "llama.cpp-b11960-8642541b2",
+  "context_size": 2048,
+  "gpu_layers": 10,
+  "chat_template_file": "templates/erk14b-fixed.jinja",
+  "chat_template_source_revision": "8584b14a829d5cc803bc227f44e9012e36e8ad04",
+  "chat_template_sha256": "626a0fc2b598e40c600654d7296d919ee78337d836d17bf2e8ae5e153143aefd"
+}

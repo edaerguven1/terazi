@@ -5,6 +5,29 @@ from run_validation import RunConfigurationError
 
 
 @pytest.mark.parametrize(
+    ("provider", "key"),
+    [("aigency", "AIGENCY_API_TOKEN"), ("evren", "EVREN_API_KEY")],
+)
+@pytest.mark.parametrize("value", [None, "", "   ", "CHANGE_ME"])
+def test_worker_rejects_missing_credentials_before_claiming_run(
+    monkeypatch, provider, key, value
+):
+    monkeypatch.setenv("AIGENCY_BASE_URL", "https://example.invalid")
+    monkeypatch.setenv("EVREN_BASE_URL", "https://example.invalid/v1")
+    if value is None:
+        monkeypatch.delenv(key, raising=False)
+    else:
+        monkeypatch.setenv(key, value)
+
+    def unexpected_evaluate_run(**kwargs):
+        pytest.fail("Anahtar eksikken koşu sahiplenilmemeli.")
+
+    monkeypatch.setattr(worker, "evaluate_run", unexpected_evaluate_run)
+    with pytest.raises(ValueError, match=key):
+        worker.main(provider=provider)
+
+
+@pytest.mark.parametrize(
     ("answer_ids", "expected_output"),
     [
         ([], "Bu asistan için kuyrukta uygun iş yok."),

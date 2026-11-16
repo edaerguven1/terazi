@@ -1,7 +1,8 @@
 import logging
 from collections.abc import Sequence
+from datetime import datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -13,10 +14,19 @@ from sqlalchemy.orm import Session
 
 from comparison_service import compare_runs
 from database import get_db
-from evaluation_report import get_run_confidence_interval, summarize_run
+from evaluation_report import (
+    get_run_confidence_interval,
+    get_run_resource_usage,
+    summarize_run,
+)
+from final_report import build_final_report
 from logging_config import configure_logging
 from models import Answer, Benchmark, Model, Question, QuestionExecution, Run
-from run_validation import validate_run_configuration
+from run_validation import (
+    bind_run_snapshot,
+    get_default_run_settings,
+    validate_run_configuration,
+)
 
 Name = Annotated[
     str,
@@ -47,6 +57,17 @@ class ModelCreate(BaseModel):
         | None
     ) = None
     assistant_id: int | None = Field(default=None, strict=True, gt=0)
+    model_identifier: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=200,
+            ),
+        ]
+        | None
+    ) = None
 
 
 class ModelUpdate(BaseModel):
@@ -64,6 +85,17 @@ class ModelUpdate(BaseModel):
         | None
     ) = None
     assistant_id: int | None = Field(default=None, strict=True, gt=0)
+    model_identifier: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=200,
+            ),
+        ]
+        | None
+    ) = None
 
     @field_validator("name")
     @classmethod
@@ -100,6 +132,7 @@ class ModelResponse(BaseModel):
     description: str | None = None
     provider: str | None = None
     assistant_id: int | None = None
+    model_identifier: str | None = None
 
 
 class BenchmarkResponse(BaseModel):
@@ -113,6 +146,7 @@ class BenchmarkResponse(BaseModel):
 class RunCreate(BaseModel):
     model_id: int = Field(gt=0, strict=True)
     benchmark_id: int = Field(gt=0, strict=True)
+    generation_method: Literal["free-text-v1", "grammar-choice-v1"] | None = None
 
 
 class RunResponse(BaseModel):
@@ -122,6 +156,9 @@ class RunResponse(BaseModel):
     model_id: int
     benchmark_id: int
     status: str
+    generation_method: str
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
 
 
 class RunProgressResponse(RunResponse):
@@ -137,18 +174,42 @@ class RunResultsResponse(BaseModel):
     invalid: int
     accuracy: float
     invalid_rate: float
+    strict_format_valid: int
+    strict_format_valid_rate: float
     confidence_interval: tuple[float, float] | None
     confidence_interval_note: str | None = None
 
 
 class ComparedRunResponse(RunResultsResponse):
     model_id: int
+    model_settings: dict[str, str | int | float | bool] = Field(default_factory=dict)
+
+
+class RunResourceResponse(BaseModel):
+    run_id: int
+    recorded_answers: int
+    latency_measured_answers: int
+    token_reported_answers: int
+    finish_reason_recorded_answers: int
+    truncated_answers: int
+    truncated_rate: float
+    run_duration_seconds: float | None
+    mean_latency_seconds: float | None
+    prompt_tokens: int | None
+    completion_tokens: int | None
+    total_tokens: int | None
 
 
 class RunComparisonResponse(BaseModel):
     first: ComparedRunResponse
     second: ComparedRunResponse
-    settings: dict[str, str | int]
+    settings: dict[str, str | int | float | bool]
+    comparison_notes: list[str] = Field(default_factory=list)
+    accuracy_difference: float
+    difference_confidence_interval: tuple[float, float]
+    paired_group_count: int
+    difference_direction: Literal["second_minus_first"]
+    difference_method: Literal["paired-grouped-bootstrap-v1"]
 
 
 app = FastAPI(title="Terazi API")
@@ -172,6 +233,13 @@ def health_check():
     return {"status": "ok"}
 
 
+@app.get("/final-report")
+def get_final_report(
+    db: Annotated[Session, Depends(get_db)],
+):
+    return build_final_report(db, BASE_DIR)
+
+
 @app.get("/models", response_model=list[ModelResponse])
 def list_models(
     db: Annotated[Session, Depends(get_db)],
@@ -190,6 +258,7 @@ def create_model(
         description=model.description,
         provider=model.provider,
         assistant_id=model.assistant_id,
+        model_identifier=model.model_identifier,
     )
 
     db.add(new_model)
@@ -404,6 +473,25 @@ def create_run(
         benchmark_id=benchmark.id,
     )
 
+    if request.generation_method is not None:
+        if (
+            request.generation_method == "grammar-choice-v1"
+            and model.provider != "llama_cpp"
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="Bu sağlayıcı gramerli üretimi desteklemiyor.",
+            )
+
+        try:
+            settings = get_default_run_settings(db, run)
+            settings["generation_method"] = request.generation_method
+            run.settings = settings
+            validate_run_configuration(db, run)
+            bind_run_snapshot(db, run)
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
     db.add(run)
     db.commit()
     db.refresh(run)
@@ -503,6 +591,7 @@ def get_run_progress(
         model_id=run.model_id,
         benchmark_id=run.benchmark_id,
         status=run.status,
+        generation_method=run.generation_method,
         total_questions=total,
         answered_questions=answered,
     )
@@ -601,6 +690,17 @@ def get_run_results_endpoint(
         "confidence_interval": interval,
         "confidence_interval_note": note,
     }
+
+
+@app.get("/runs/{run_id}/resources", response_model=RunResourceResponse)
+def get_run_resources_endpoint(
+    run_id: int,
+    db: Annotated[Session, Depends(get_db)],
+):
+    try:
+        return get_run_resource_usage(db, run_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.get(

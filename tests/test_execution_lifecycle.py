@@ -106,7 +106,7 @@ def test_failed_execution_is_not_sent_again(
 
     if failure == "save":
 
-        def broken_save(*args):
+        def broken_save(*args, **kwargs):
             raise SQLAlchemyError("Kayıt başarısız")
 
         monkeypatch.setattr(evaluation_service, "save_execution_answer", broken_save)

@@ -58,6 +58,12 @@ def test_report_matches_answers_with_scores(session_factory, question_ids):
             "expected": "B",
             "accuracy": 0.0,
             "format_valid": 1.0,
+            "selection_extractable": 1.0,
+            "finish_reason": None,
+            "latency_seconds": None,
+            "prompt_tokens": None,
+            "completion_tokens": None,
+            "total_tokens": None,
         }
     ]
 
@@ -134,6 +140,8 @@ def test_run_summary_counts_each_result_type(session_factory, question_ids):
     assert summary["invalid"] == 1
     assert summary["accuracy"] == pytest.approx(1 / 3)
     assert summary["invalid_rate"] == pytest.approx(1 / 3)
+    assert summary["strict_format_valid"] == 2
+    assert summary["strict_format_valid_rate"] == pytest.approx(2 / 3)
 
 
 def test_confidence_interval_groups_questions_by_passage(
@@ -188,6 +196,11 @@ def test_confidence_interval_groups_questions_by_passage(
                         metric_name="format_valid",
                         value=1.0,
                     ),
+                    Score(
+                        answer_id=answer.id,
+                        metric_name="selection_extractable",
+                        value=1.0,
+                    ),
                 ]
             )
 
@@ -214,8 +227,8 @@ def test_confidence_interval_uses_saved_settings(monkeypatch):
 
     def fake_results(db, run_id):
         return [
-            {"passage": "Birinci metin", "accuracy": 1.0},
-            {"passage": "İkinci metin", "accuracy": 0.0},
+            {"question_id": 1, "passage": "Birinci metin", "accuracy": 1.0},
+            {"question_id": 2, "passage": "İkinci metin", "accuracy": 0.0},
         ]
 
     received = {}
@@ -299,6 +312,11 @@ def test_confidence_interval_groups_morphology_by_stem(
                     Score(
                         answer_id=answer.id,
                         metric_name="format_valid",
+                        value=1.0,
+                    ),
+                    Score(
+                        answer_id=answer.id,
+                        metric_name="selection_extractable",
                         value=1.0,
                     ),
                 ]

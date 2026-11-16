@@ -1,9 +1,13 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from models import Question, Run
 from run_validation import (
     DEFAULT_RUN_SETTINGS,
     MORPHOLOGY_RUN_SETTINGS,
+    RESPONSE_COMPLETION_RULE,
     get_default_run_settings,
 )
 
@@ -33,3 +37,30 @@ def test_default_settings_match_question_type(
 
         assert settings == expected_settings
         assert settings is not expected_settings
+
+
+def test_final_protocol_file_matches_run_defaults():
+    protocol_path = (
+        Path(__file__).resolve().parents[1] / "config" / "final-olcum-protokolu.json"
+    )
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+
+    assert protocol["protocol_version"] == "final-choice-v3"
+    assert protocol["generation_method"] == "free-text-v1"
+    assert protocol["parser_rule"] == DEFAULT_RUN_SETTINGS["parser_rule"]
+    assert protocol["parser_rule"] == MORPHOLOGY_RUN_SETTINGS["parser_rule"]
+    assert (
+        DEFAULT_RUN_SETTINGS["response_completion_rule"]
+        == MORPHOLOGY_RUN_SETTINGS["response_completion_rule"]
+        == RESPONSE_COMPLETION_RULE
+    )
+    assert protocol["bootstrap"]["repetitions"] == 2000
+    assert protocol["bootstrap"]["seed"] == 42
+    assert protocol["response_completion_policy"] == {
+        "accept_stop": True,
+        "accept_nonempty_length_response": True,
+        "store_finish_reason": True,
+        "score_truncated_response_with_same_parser": True,
+        "reject_empty_response": True,
+        "reject_other_finish_reasons": True,
+    }

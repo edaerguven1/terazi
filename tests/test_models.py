@@ -1,4 +1,4 @@
-from models import Benchmark, Run
+from models import Benchmark, Model, Run
 
 
 def test_create_model(client):
@@ -231,3 +231,49 @@ def test_update_model_saves_provider_and_assistant_id(client):
     assert fetched.status_code == 200
     assert fetched.json()["provider"] == "aigency"
     assert fetched.json()["assistant_id"] == 16
+
+
+def test_create_local_model_saves_identifier(client, db_session):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Yerel Erk-14B Q4",
+            "provider": "llama_cpp",
+            "model_identifier": "erk-14b-q4_k_m",
+        },
+    )
+
+    assert response.status_code == 201
+
+    data = response.json()
+
+    assert data.get("model_identifier") == "erk-14b-q4_k_m"
+    assert data["provider"] == "llama_cpp"
+    assert data["assistant_id"] is None
+
+    model = db_session.get(Model, data["id"])
+
+    assert model.model_identifier == "erk-14b-q4_k_m"
+
+
+def test_create_evren_model_saves_connection(client, db_session):
+    response = client.post(
+        "/models",
+        json={
+            "name": "Gemma 4 31B — EVREN",
+            "provider": "evren",
+            "model_identifier": "gemma-4-31b",
+        },
+    )
+
+    assert response.status_code == 201, response.json()
+    data = response.json()
+    assert data["provider"] == "evren"
+    assert data["model_identifier"] == "gemma-4-31b"
+    assert data["assistant_id"] is None
+    model = db_session.get(Model, data["id"])
+    assert model.provider == "evren"
+    assert model.model_identifier == "gemma-4-31b"
+    fetched = client.get(f"/models/{model.id}")
+    assert fetched.status_code == 200
+    assert fetched.json() == data

@@ -7,6 +7,8 @@ services:
       POSTGRES_PASSWORD: "${DOCKER_DB_PASSWORD:?DOCKER_DB_PASSWORD tanimlanmali}"
     volumes:
       - postgres_data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5433:5432"
     healthcheck:
       test:
         - CMD
@@ -25,7 +27,7 @@ services:
     build: .
     image: terazi:dev
     command: ["python", "-m", "alembic", "upgrade", "head"]
-    environment:
+    environment: &database-environment
       DB_HOST: db
       DB_PORT: "5432"
       DB_NAME: terazi_docker
@@ -58,24 +60,40 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
-  worker:
+  worker: &worker
+    profiles: [aigency]
     build: .
     image: terazi:dev
-    command: ["python", "worker.py", "--watch"]
+    command: ["python", "worker.py", "--provider", "aigency", "--watch"]
     init: true
     stop_signal: SIGINT
     stop_grace_period: 20s
     environment:
-      DB_HOST: db
-      DB_PORT: "5432"
-      DB_NAME: terazi_docker
-      DB_USER: terazi
-      DB_PASSWORD: "${DOCKER_DB_PASSWORD:?DOCKER_DB_PASSWORD tanimlanmali}"
-      AIGENCY_BASE_URL: "${AIGENCY_BASE_URL:?AIGENCY_BASE_URL tanimlanmali}"
-      AIGENCY_API_TOKEN: "${AIGENCY_API_TOKEN:?AIGENCY_API_TOKEN tanimlanmali}"
-      AIGENCY_ASSISTANT_ID: "${AIGENCY_ASSISTANT_ID:?AIGENCY_ASSISTANT_ID tanimlanmali}"
+      <<: *database-environment
+      AIGENCY_BASE_URL: "${AIGENCY_BASE_URL:-https://aigency.dev/api/v2}"
+      AIGENCY_API_TOKEN: "${AIGENCY_API_TOKEN:-}"
+      AIGENCY_ASSISTANT_ID: "${AIGENCY_ASSISTANT_ID:-16}"
     depends_on:
       migrate:
         condition: service_completed_successfully
+  worker-evren:
+    <<: *worker
+    profiles: [evren]
+    command: ["python", "worker.py", "--provider", "evren", "--watch"]
+    environment:
+      <<: *database-environment
+      EVREN_BASE_URL: "${EVREN_BASE_URL:-https://evren-llmapi.ssyz.org.tr/v1}"
+      EVREN_API_KEY: "${EVREN_API_KEY:-}"
+      EVREN_MODEL_IDENTIFIER: "${EVREN_MODEL_IDENTIFIER:-gemma-4-31b}"
+  worker-local:
+    <<: *worker
+    profiles: [local]
+    command: ["python", "worker.py", "--provider", "llama_cpp", "--watch"]
+    environment:
+      <<: *database-environment
+      LOCAL_MODEL_BASE_URL: "${DOCKER_LOCAL_MODEL_BASE_URL:-http://host.docker.internal:8081}"
+      LOCAL_MODEL_IDENTIFIER: "${LOCAL_MODEL_IDENTIFIER:-erk-14b-q4_k_m}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 volumes:
   postgres_data:
