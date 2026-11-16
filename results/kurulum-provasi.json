@@ -1,0 +1,80 @@
+{
+  "validation_date": "2026-11-16",
+  "model_calls": 0,
+  "scope": "empty PostgreSQL database setup and isolated restore on the existing Windows environment",
+  "fresh_setup": {
+    "migration_head": "c1b7e2f4a6d8",
+    "schema_matches_models": true,
+    "benchmark_question_counts": [
+      900,
+      1836,
+      100,
+      100
+    ],
+    "resolved_benchmark_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "subset_import_idempotent": true,
+    "runs_created": 0,
+    "rebuilt_manifest_identical": true
+  },
+  "restore": {
+    "all_public_table_rows_match": true,
+    "tables": {
+      "alembic_version": {
+        "rows": 1,
+        "sha256": "157e59f0dfc64c1fdd3df7b2f6d454c3a2f7b3667854c9783da4e9c7d0ba5f5b"
+      },
+      "answers": {
+        "rows": 1013,
+        "sha256": "f69e6e3bccf6c2e89cdd5486d8d8493934223af068d068c729308b62e25779c6"
+      },
+      "benchmarks": {
+        "rows": 12,
+        "sha256": "0ee31d8f119fc263050a9a6116efb04c8a4c97184d6dcc8441cf81155b136139"
+      },
+      "models": {
+        "rows": 5,
+        "sha256": "1cb8a039dd89a1187f72b95ad89c354aee66279e964663199d5a8ac742117b5b"
+      },
+      "question_executions": {
+        "rows": 1016,
+        "sha256": "a1f54827d82cda3ec6960215d8400bff2dc469c14d610a019922c971700aacd0"
+      },
+      "questions": {
+        "rows": 3001,
+        "sha256": "66449e2f52d8984119f18d709c6f877bb5218e8b47d21add9225d57bc50feada"
+      },
+      "runs": {
+        "rows": 23,
+        "sha256": "4ef912a03ad2b135e29a91262f59d5ab320ad90c60fd7bdd2f11088ed4b72d97"
+      },
+      "scores": {
+        "rows": 2714,
+        "sha256": "a02638b871246bf3f2b15e07f630d4f9f246a7667d24b011fef4c575c6c139d6"
+      }
+    },
+    "final_report": {
+      "totals": {
+        "benchmarks": 2,
+        "runs": 6,
+        "answers": 600
+      },
+      "run_ids": [
+        18,
+        20,
+        19,
+        23,
+        21,
+        22
+      ]
+    },
+    "backup_path": "maintenance_backups/devir-provasi-2092f377b0.dump",
+    "backup_sha256": "7f0339a74438f8dc85fc1e307e94eb7893aa2533adab99749028d64fe3bf2acc"
+  },
+  "temporary_databases_removed": true,
+  "elapsed_seconds": 13.0
+}

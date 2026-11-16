@@ -1,0 +1,1623 @@
+{
+  "method": "hf-tokenizer-chat-template-preflight-v2",
+  "tokenizer_repository": "ecloudtech/Erk-14B",
+  "tokenizer_revision": "8584b14a829d5cc803bc227f44e9012e36e8ad04",
+  "chat_template_sha256": "626a0fc2b598e40c600654d7296d919ee78337d836d17bf2e8ae5e153143aefd",
+  "context_size": 2048,
+  "reserved_output_tokens_by_task": {
+    "reading": 128,
+    "morphology": 256
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": 12,
+      "questions": [
+        {
+          "question_id": 3703,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:102",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 492,
+          "required_tokens": 620,
+          "fits": true
+        },
+        {
+          "question_id": 3704,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:111",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 548,
+          "required_tokens": 676,
+          "fits": true
+        },
+        {
+          "question_id": 3705,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:115",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 574,
+          "required_tokens": 702,
+          "fits": true
+        },
+        {
+          "question_id": 3706,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:122",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 535,
+          "required_tokens": 663,
+          "fits": true
+        },
+        {
+          "question_id": 3707,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:139",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 513,
+          "required_tokens": 641,
+          "fits": true
+        },
+        {
+          "question_id": 3708,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:151",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 496,
+          "required_tokens": 624,
+          "fits": true
+        },
+        {
+          "question_id": 3709,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:153",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 453,
+          "required_tokens": 581,
+          "fits": true
+        },
+        {
+          "question_id": 3710,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:169",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 528,
+          "required_tokens": 656,
+          "fits": true
+        },
+        {
+          "question_id": 3711,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:17",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 462,
+          "required_tokens": 590,
+          "fits": true
+        },
+        {
+          "question_id": 3712,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:175",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 444,
+          "required_tokens": 572,
+          "fits": true
+        },
+        {
+          "question_id": 3713,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:182",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 485,
+          "required_tokens": 613,
+          "fits": true
+        },
+        {
+          "question_id": 3714,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:196",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 617,
+          "required_tokens": 745,
+          "fits": true
+        },
+        {
+          "question_id": 3715,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:204",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 538,
+          "required_tokens": 666,
+          "fits": true
+        },
+        {
+          "question_id": 3716,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:213",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 387,
+          "required_tokens": 515,
+          "fits": true
+        },
+        {
+          "question_id": 3717,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:217",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 438,
+          "required_tokens": 566,
+          "fits": true
+        },
+        {
+          "question_id": 3718,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:229",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 448,
+          "required_tokens": 576,
+          "fits": true
+        },
+        {
+          "question_id": 3719,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:262",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 495,
+          "required_tokens": 623,
+          "fits": true
+        },
+        {
+          "question_id": 3720,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:269",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 494,
+          "required_tokens": 622,
+          "fits": true
+        },
+        {
+          "question_id": 3721,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:273",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 453,
+          "required_tokens": 581,
+          "fits": true
+        },
+        {
+          "question_id": 3722,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:276",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 515,
+          "required_tokens": 643,
+          "fits": true
+        },
+        {
+          "question_id": 3723,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:28",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 442,
+          "required_tokens": 570,
+          "fits": true
+        },
+        {
+          "question_id": 3724,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:282",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 439,
+          "required_tokens": 567,
+          "fits": true
+        },
+        {
+          "question_id": 3725,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:288",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 379,
+          "required_tokens": 507,
+          "fits": true
+        },
+        {
+          "question_id": 3726,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:291",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 399,
+          "required_tokens": 527,
+          "fits": true
+        },
+        {
+          "question_id": 3727,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:297",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 400,
+          "required_tokens": 528,
+          "fits": true
+        },
+        {
+          "question_id": 3728,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:304",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 450,
+          "required_tokens": 578,
+          "fits": true
+        },
+        {
+          "question_id": 3729,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:320",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 447,
+          "required_tokens": 575,
+          "fits": true
+        },
+        {
+          "question_id": 3730,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:324",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 399,
+          "required_tokens": 527,
+          "fits": true
+        },
+        {
+          "question_id": 3731,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:332",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 393,
+          "required_tokens": 521,
+          "fits": true
+        },
+        {
+          "question_id": 3732,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:342",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 445,
+          "required_tokens": 573,
+          "fits": true
+        },
+        {
+          "question_id": 3733,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:343",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 508,
+          "required_tokens": 636,
+          "fits": true
+        },
+        {
+          "question_id": 3734,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:346",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 459,
+          "required_tokens": 587,
+          "fits": true
+        },
+        {
+          "question_id": 3735,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:347",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 512,
+          "required_tokens": 640,
+          "fits": true
+        },
+        {
+          "question_id": 3736,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:364",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 518,
+          "required_tokens": 646,
+          "fits": true
+        },
+        {
+          "question_id": 3737,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:374",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 425,
+          "required_tokens": 553,
+          "fits": true
+        },
+        {
+          "question_id": 3738,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:376",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 460,
+          "required_tokens": 588,
+          "fits": true
+        },
+        {
+          "question_id": 3739,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:381",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 434,
+          "required_tokens": 562,
+          "fits": true
+        },
+        {
+          "question_id": 3740,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:396",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 439,
+          "required_tokens": 567,
+          "fits": true
+        },
+        {
+          "question_id": 3741,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:397",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 450,
+          "required_tokens": 578,
+          "fits": true
+        },
+        {
+          "question_id": 3742,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:40",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 521,
+          "required_tokens": 649,
+          "fits": true
+        },
+        {
+          "question_id": 3743,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:412",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 442,
+          "required_tokens": 570,
+          "fits": true
+        },
+        {
+          "question_id": 3744,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:422",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 448,
+          "required_tokens": 576,
+          "fits": true
+        },
+        {
+          "question_id": 3745,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:430",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 431,
+          "required_tokens": 559,
+          "fits": true
+        },
+        {
+          "question_id": 3746,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:432",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 502,
+          "required_tokens": 630,
+          "fits": true
+        },
+        {
+          "question_id": 3747,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:435",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 447,
+          "required_tokens": 575,
+          "fits": true
+        },
+        {
+          "question_id": 3748,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:447",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 449,
+          "required_tokens": 577,
+          "fits": true
+        },
+        {
+          "question_id": 3749,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:453",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 407,
+          "required_tokens": 535,
+          "fits": true
+        },
+        {
+          "question_id": 3750,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:459",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 464,
+          "required_tokens": 592,
+          "fits": true
+        },
+        {
+          "question_id": 3751,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:473",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 398,
+          "required_tokens": 526,
+          "fits": true
+        },
+        {
+          "question_id": 3752,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:497",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 458,
+          "required_tokens": 586,
+          "fits": true
+        },
+        {
+          "question_id": 3753,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:498",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 395,
+          "required_tokens": 523,
+          "fits": true
+        },
+        {
+          "question_id": 3754,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:51",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 509,
+          "required_tokens": 637,
+          "fits": true
+        },
+        {
+          "question_id": 3755,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:516",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 568,
+          "required_tokens": 696,
+          "fits": true
+        },
+        {
+          "question_id": 3756,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:525",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 481,
+          "required_tokens": 609,
+          "fits": true
+        },
+        {
+          "question_id": 3757,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:526",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 413,
+          "required_tokens": 541,
+          "fits": true
+        },
+        {
+          "question_id": 3758,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:54",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 481,
+          "required_tokens": 609,
+          "fits": true
+        },
+        {
+          "question_id": 3759,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:547",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 554,
+          "required_tokens": 682,
+          "fits": true
+        },
+        {
+          "question_id": 3760,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:55",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 550,
+          "required_tokens": 678,
+          "fits": true
+        },
+        {
+          "question_id": 3761,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:556",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 403,
+          "required_tokens": 531,
+          "fits": true
+        },
+        {
+          "question_id": 3762,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:560",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 407,
+          "required_tokens": 535,
+          "fits": true
+        },
+        {
+          "question_id": 3763,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:572",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 527,
+          "required_tokens": 655,
+          "fits": true
+        },
+        {
+          "question_id": 3764,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:575",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 518,
+          "required_tokens": 646,
+          "fits": true
+        },
+        {
+          "question_id": 3765,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:596",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 467,
+          "required_tokens": 595,
+          "fits": true
+        },
+        {
+          "question_id": 3766,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:603",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 497,
+          "required_tokens": 625,
+          "fits": true
+        },
+        {
+          "question_id": 3767,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:608",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 450,
+          "required_tokens": 578,
+          "fits": true
+        },
+        {
+          "question_id": 3768,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:61",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 441,
+          "required_tokens": 569,
+          "fits": true
+        },
+        {
+          "question_id": 3769,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:611",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 392,
+          "required_tokens": 520,
+          "fits": true
+        },
+        {
+          "question_id": 3770,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:613",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 471,
+          "required_tokens": 599,
+          "fits": true
+        },
+        {
+          "question_id": 3771,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:618",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 516,
+          "required_tokens": 644,
+          "fits": true
+        },
+        {
+          "question_id": 3772,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:620",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 407,
+          "required_tokens": 535,
+          "fits": true
+        },
+        {
+          "question_id": 3773,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:623",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 422,
+          "required_tokens": 550,
+          "fits": true
+        },
+        {
+          "question_id": 3774,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:626",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 414,
+          "required_tokens": 542,
+          "fits": true
+        },
+        {
+          "question_id": 3775,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:63",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 403,
+          "required_tokens": 531,
+          "fits": true
+        },
+        {
+          "question_id": 3776,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:631",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 451,
+          "required_tokens": 579,
+          "fits": true
+        },
+        {
+          "question_id": 3777,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:641",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 435,
+          "required_tokens": 563,
+          "fits": true
+        },
+        {
+          "question_id": 3778,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:663",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 475,
+          "required_tokens": 603,
+          "fits": true
+        },
+        {
+          "question_id": 3779,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:677",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 489,
+          "required_tokens": 617,
+          "fits": true
+        },
+        {
+          "question_id": 3780,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:683",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 538,
+          "required_tokens": 666,
+          "fits": true
+        },
+        {
+          "question_id": 3781,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:685",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 511,
+          "required_tokens": 639,
+          "fits": true
+        },
+        {
+          "question_id": 3782,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:70",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 531,
+          "required_tokens": 659,
+          "fits": true
+        },
+        {
+          "question_id": 3783,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:714",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 528,
+          "required_tokens": 656,
+          "fits": true
+        },
+        {
+          "question_id": 3784,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:716",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 433,
+          "required_tokens": 561,
+          "fits": true
+        },
+        {
+          "question_id": 3785,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:759",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 486,
+          "required_tokens": 614,
+          "fits": true
+        },
+        {
+          "question_id": 3786,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:765",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 464,
+          "required_tokens": 592,
+          "fits": true
+        },
+        {
+          "question_id": 3787,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:79",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 402,
+          "required_tokens": 530,
+          "fits": true
+        },
+        {
+          "question_id": 3788,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:791",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 474,
+          "required_tokens": 602,
+          "fits": true
+        },
+        {
+          "question_id": 3789,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:797",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 441,
+          "required_tokens": 569,
+          "fits": true
+        },
+        {
+          "question_id": 3790,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:8",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 540,
+          "required_tokens": 668,
+          "fits": true
+        },
+        {
+          "question_id": 3791,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:801",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 440,
+          "required_tokens": 568,
+          "fits": true
+        },
+        {
+          "question_id": 3792,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:821",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 566,
+          "required_tokens": 694,
+          "fits": true
+        },
+        {
+          "question_id": 3793,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:828",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 419,
+          "required_tokens": 547,
+          "fits": true
+        },
+        {
+          "question_id": 3794,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:829",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 480,
+          "required_tokens": 608,
+          "fits": true
+        },
+        {
+          "question_id": 3795,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:837",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 383,
+          "required_tokens": 511,
+          "fits": true
+        },
+        {
+          "question_id": 3796,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:850",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 551,
+          "required_tokens": 679,
+          "fits": true
+        },
+        {
+          "question_id": 3797,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:87",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 387,
+          "required_tokens": 515,
+          "fits": true
+        },
+        {
+          "question_id": 3798,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:870",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 525,
+          "required_tokens": 653,
+          "fits": true
+        },
+        {
+          "question_id": 3799,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:883",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 496,
+          "required_tokens": 624,
+          "fits": true
+        },
+        {
+          "question_id": 3800,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:885",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 436,
+          "required_tokens": 564,
+          "fits": true
+        },
+        {
+          "question_id": 3801,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:895",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 453,
+          "required_tokens": 581,
+          "fits": true
+        },
+        {
+          "question_id": 3802,
+          "source_id": "belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:91",
+          "reserved_output_tokens": 128,
+          "prompt_tokens": 470,
+          "required_tokens": 598,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "benchmark_id": 13,
+      "questions": [
+        {
+          "question_id": 3803,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:003dcac145ab",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 309,
+          "required_tokens": 565,
+          "fits": true
+        },
+        {
+          "question_id": 3804,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:01f563d7cd4c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 291,
+          "required_tokens": 547,
+          "fits": true
+        },
+        {
+          "question_id": 3805,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:0229db86b3e1",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 298,
+          "required_tokens": 554,
+          "fits": true
+        },
+        {
+          "question_id": 3806,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:024cafc0b133",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 302,
+          "required_tokens": 558,
+          "fits": true
+        },
+        {
+          "question_id": 3807,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:04cd4e6b22a1",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 292,
+          "required_tokens": 548,
+          "fits": true
+        },
+        {
+          "question_id": 3808,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:067aa8f54833",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 325,
+          "required_tokens": 581,
+          "fits": true
+        },
+        {
+          "question_id": 3809,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:0a56cfe5e3d2",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 298,
+          "required_tokens": 554,
+          "fits": true
+        },
+        {
+          "question_id": 3810,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:0f8b77dab601",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 285,
+          "required_tokens": 541,
+          "fits": true
+        },
+        {
+          "question_id": 3811,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:105e485bfe63",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 322,
+          "required_tokens": 578,
+          "fits": true
+        },
+        {
+          "question_id": 3812,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:141fb80ee306",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 291,
+          "required_tokens": 547,
+          "fits": true
+        },
+        {
+          "question_id": 3813,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:143caeded115",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 294,
+          "required_tokens": 550,
+          "fits": true
+        },
+        {
+          "question_id": 3814,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:150c195b9e20",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 284,
+          "required_tokens": 540,
+          "fits": true
+        },
+        {
+          "question_id": 3815,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1656fd939854",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 278,
+          "required_tokens": 534,
+          "fits": true
+        },
+        {
+          "question_id": 3816,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:184465b4cd49",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 290,
+          "required_tokens": 546,
+          "fits": true
+        },
+        {
+          "question_id": 3817,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:18521bc84624",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 303,
+          "required_tokens": 559,
+          "fits": true
+        },
+        {
+          "question_id": 3818,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:18b4daad93ae",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 310,
+          "required_tokens": 566,
+          "fits": true
+        },
+        {
+          "question_id": 3819,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1a629b46d74a",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 284,
+          "required_tokens": 540,
+          "fits": true
+        },
+        {
+          "question_id": 3820,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1aa55a391d35",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 298,
+          "required_tokens": 554,
+          "fits": true
+        },
+        {
+          "question_id": 3821,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:1bd4aaa6f9af",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 284,
+          "required_tokens": 540,
+          "fits": true
+        },
+        {
+          "question_id": 3822,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:2024726438a0",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 286,
+          "required_tokens": 542,
+          "fits": true
+        },
+        {
+          "question_id": 3823,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:22c29be59ee0",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 284,
+          "required_tokens": 540,
+          "fits": true
+        },
+        {
+          "question_id": 3824,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:249755233599",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 304,
+          "required_tokens": 560,
+          "fits": true
+        },
+        {
+          "question_id": 3825,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:24a3c9e5e356",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 292,
+          "required_tokens": 548,
+          "fits": true
+        },
+        {
+          "question_id": 3826,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:29b7be762148",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 315,
+          "required_tokens": 571,
+          "fits": true
+        },
+        {
+          "question_id": 3827,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:31d08c95cbc6",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 281,
+          "required_tokens": 537,
+          "fits": true
+        },
+        {
+          "question_id": 3828,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:36730ad55ded",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3829,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:37537f955d16",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 296,
+          "required_tokens": 552,
+          "fits": true
+        },
+        {
+          "question_id": 3830,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:38c532db72f2",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 324,
+          "required_tokens": 580,
+          "fits": true
+        },
+        {
+          "question_id": 3831,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:3a0f51959abb",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 277,
+          "required_tokens": 533,
+          "fits": true
+        },
+        {
+          "question_id": 3832,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:40bdd1ad133a",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3833,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:4154d8c806a8",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 293,
+          "required_tokens": 549,
+          "fits": true
+        },
+        {
+          "question_id": 3834,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:44ebc2f7517f",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 306,
+          "required_tokens": 562,
+          "fits": true
+        },
+        {
+          "question_id": 3835,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:46501da03d54",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 289,
+          "required_tokens": 545,
+          "fits": true
+        },
+        {
+          "question_id": 3836,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:465d510e8132",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 290,
+          "required_tokens": 546,
+          "fits": true
+        },
+        {
+          "question_id": 3837,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:465f5c99fe9f",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 307,
+          "required_tokens": 563,
+          "fits": true
+        },
+        {
+          "question_id": 3838,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:4b312e64298b",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3839,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:4c71a8a8c1e3",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 277,
+          "required_tokens": 533,
+          "fits": true
+        },
+        {
+          "question_id": 3840,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:51913f03f28a",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 314,
+          "required_tokens": 570,
+          "fits": true
+        },
+        {
+          "question_id": 3841,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:5e13cc90ce7c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 279,
+          "required_tokens": 535,
+          "fits": true
+        },
+        {
+          "question_id": 3842,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:5f26b5e1f61c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 307,
+          "required_tokens": 563,
+          "fits": true
+        },
+        {
+          "question_id": 3843,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:5f7f032d2464",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 286,
+          "required_tokens": 542,
+          "fits": true
+        },
+        {
+          "question_id": 3844,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:666a14df2767",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 277,
+          "required_tokens": 533,
+          "fits": true
+        },
+        {
+          "question_id": 3845,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:66809c6053d1",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 309,
+          "required_tokens": 565,
+          "fits": true
+        },
+        {
+          "question_id": 3846,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:66aaf7a8d294",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3847,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:69c75df7f0a8",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 303,
+          "required_tokens": 559,
+          "fits": true
+        },
+        {
+          "question_id": 3848,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:6e0c9844132c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 292,
+          "required_tokens": 548,
+          "fits": true
+        },
+        {
+          "question_id": 3849,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:74779ed5eafa",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 294,
+          "required_tokens": 550,
+          "fits": true
+        },
+        {
+          "question_id": 3850,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7596fd4e37d9",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 306,
+          "required_tokens": 562,
+          "fits": true
+        },
+        {
+          "question_id": 3851,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7614adbd0761",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 302,
+          "required_tokens": 558,
+          "fits": true
+        },
+        {
+          "question_id": 3852,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:768edff75949",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3853,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:774c0a6c26cb",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 308,
+          "required_tokens": 564,
+          "fits": true
+        },
+        {
+          "question_id": 3854,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7e75b2451447",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3855,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:7fbb101452ce",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 357,
+          "required_tokens": 613,
+          "fits": true
+        },
+        {
+          "question_id": 3856,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:82fd7a8ccc9c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 282,
+          "required_tokens": 538,
+          "fits": true
+        },
+        {
+          "question_id": 3857,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8489f78d1476",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 278,
+          "required_tokens": 534,
+          "fits": true
+        },
+        {
+          "question_id": 3858,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:85dcba55ebf2",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3859,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:885b273da714",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 291,
+          "required_tokens": 547,
+          "fits": true
+        },
+        {
+          "question_id": 3860,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8a6d9bde3f6a",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 285,
+          "required_tokens": 541,
+          "fits": true
+        },
+        {
+          "question_id": 3861,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8ad8f0d29a21",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 288,
+          "required_tokens": 544,
+          "fits": true
+        },
+        {
+          "question_id": 3862,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:8dacddf24c24",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 330,
+          "required_tokens": 586,
+          "fits": true
+        },
+        {
+          "question_id": 3863,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:91414c89ac93",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 307,
+          "required_tokens": 563,
+          "fits": true
+        },
+        {
+          "question_id": 3864,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:9318851e8715",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 296,
+          "required_tokens": 552,
+          "fits": true
+        },
+        {
+          "question_id": 3865,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:95127290c42f",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 286,
+          "required_tokens": 542,
+          "fits": true
+        },
+        {
+          "question_id": 3866,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:95a6324cfde4",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3867,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:98375b8b4709",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 328,
+          "required_tokens": 584,
+          "fits": true
+        },
+        {
+          "question_id": 3868,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:9aa7e6afb463",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 304,
+          "required_tokens": 560,
+          "fits": true
+        },
+        {
+          "question_id": 3869,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:9fc0e29dd626",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 282,
+          "required_tokens": 538,
+          "fits": true
+        },
+        {
+          "question_id": 3870,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a0ec27f808bf",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 288,
+          "required_tokens": 544,
+          "fits": true
+        },
+        {
+          "question_id": 3871,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a224fbc56245",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 320,
+          "required_tokens": 576,
+          "fits": true
+        },
+        {
+          "question_id": 3872,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a4bf8d246e29",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 286,
+          "required_tokens": 542,
+          "fits": true
+        },
+        {
+          "question_id": 3873,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a5653b0a4c92",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 310,
+          "required_tokens": 566,
+          "fits": true
+        },
+        {
+          "question_id": 3874,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a8d6ab24d7fb",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 306,
+          "required_tokens": 562,
+          "fits": true
+        },
+        {
+          "question_id": 3875,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:a9783396e7be",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 302,
+          "required_tokens": 558,
+          "fits": true
+        },
+        {
+          "question_id": 3876,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:aedb93852234",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 326,
+          "required_tokens": 582,
+          "fits": true
+        },
+        {
+          "question_id": 3877,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:b2edbe97bbc6",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3878,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:b4068e4d2184",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 295,
+          "required_tokens": 551,
+          "fits": true
+        },
+        {
+          "question_id": 3879,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:b764aaee3060",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 290,
+          "required_tokens": 546,
+          "fits": true
+        },
+        {
+          "question_id": 3880,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c03c121c5bb2",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 295,
+          "required_tokens": 551,
+          "fits": true
+        },
+        {
+          "question_id": 3881,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c16fc7dbce3c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 310,
+          "required_tokens": 566,
+          "fits": true
+        },
+        {
+          "question_id": 3882,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c1f40115af9c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3883,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c23e7c04363e",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3884,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c386f53aa0f1",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 294,
+          "required_tokens": 550,
+          "fits": true
+        },
+        {
+          "question_id": 3885,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c41b363ec177",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 304,
+          "required_tokens": 560,
+          "fits": true
+        },
+        {
+          "question_id": 3886,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c76dfd7863f5",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 304,
+          "required_tokens": 560,
+          "fits": true
+        },
+        {
+          "question_id": 3887,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:c961e4adc6e3",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 287,
+          "required_tokens": 543,
+          "fits": true
+        },
+        {
+          "question_id": 3888,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:cabbe154714d",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 293,
+          "required_tokens": 549,
+          "fits": true
+        },
+        {
+          "question_id": 3889,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:cdabf2df5ee0",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 299,
+          "required_tokens": 555,
+          "fits": true
+        },
+        {
+          "question_id": 3890,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:dee5629e6dd9",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3891,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e3edd3af6110",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 307,
+          "required_tokens": 563,
+          "fits": true
+        },
+        {
+          "question_id": 3892,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e6cf0e5308f6",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 308,
+          "required_tokens": 564,
+          "fits": true
+        },
+        {
+          "question_id": 3893,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e70242bec895",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 348,
+          "required_tokens": 604,
+          "fits": true
+        },
+        {
+          "question_id": 3894,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:e9ec2ee21381",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 323,
+          "required_tokens": 579,
+          "fits": true
+        },
+        {
+          "question_id": 3895,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:eee19a7b0cca",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 295,
+          "required_tokens": 551,
+          "fits": true
+        },
+        {
+          "question_id": 3896,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f2ca51ae2d35",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3897,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f38218846e68",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 276,
+          "required_tokens": 532,
+          "fits": true
+        },
+        {
+          "question_id": 3898,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f4caf84f016a",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 283,
+          "required_tokens": 539,
+          "fits": true
+        },
+        {
+          "question_id": 3899,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f5238cd17b31",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 289,
+          "required_tokens": 545,
+          "fits": true
+        },
+        {
+          "question_id": 3900,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f602d11b70eb",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 303,
+          "required_tokens": 559,
+          "fits": true
+        },
+        {
+          "question_id": 3901,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:f83093c65a0c",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 303,
+          "required_tokens": 559,
+          "fits": true
+        },
+        {
+          "question_id": 3902,
+          "source_id": "turkmorfbench:3.8.0:cekirdek:fb7a4b5a4bb9",
+          "reserved_output_tokens": 256,
+          "prompt_tokens": 313,
+          "required_tokens": 569,
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

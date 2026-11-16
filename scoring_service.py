@@ -1,8 +1,8 @@
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from models import Answer, Question, Score
-from scoring import evaluate_choice
+from models import Answer, Question, Run, Score
+from scoring import evaluate_choice, evaluate_leading_choice
 
 
 def score_saved_answer(
@@ -37,16 +37,34 @@ def score_saved_answer(
     else:
         raise ValueError("Desteklenmeyen soru türü.")
 
-    score, valid = evaluate_choice(
-        response=answer.response_text,
-        expected=question.expected_answer,
-        labels=labels,
-    )
+    run = db.get(Run, answer.run_id)
+    if run is None:
+        raise ValueError("Koşu bulunamadı.")
 
-    metrics = {
-        "accuracy": float(score),
-        "format_valid": float(valid),
-    }
+    parser_rule = (run.settings or {}).get("parser_rule", "single-letter-v1")
+    if parser_rule == "single-letter-v1":
+        score, extractable = evaluate_choice(
+            response=answer.response_text,
+            expected=question.expected_answer,
+            labels=labels,
+        )
+        metrics = {
+            "accuracy": float(score),
+            "format_valid": float(extractable),
+        }
+    elif parser_rule == "leading-choice-v2":
+        score, extractable, strict_format_valid = evaluate_leading_choice(
+            response=answer.response_text,
+            expected=question.expected_answer,
+            labels=labels,
+        )
+        metrics = {
+            "accuracy": float(score),
+            "format_valid": float(strict_format_valid),
+            "selection_extractable": float(extractable),
+        }
+    else:
+        raise ValueError("Desteklenmeyen cevap ayrıştırma kuralı.")
 
     for metric_name, value in metrics.items():
         statement = (
@@ -63,4 +81,4 @@ def score_saved_answer(
         )
         db.execute(statement)
 
-    return score, valid
+    return score, extractable
