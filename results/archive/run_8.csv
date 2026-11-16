@@ -1,0 +1,5 @@
+﻿run_id,question_id,answer_id,source_id,response,expected,accuracy,format_valid
+8,1803,74,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:0,A,A,1.0,1.0
+8,1804,75,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:2,C,B,0.0,1.0
+8,1805,76,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:4,C,C,1.0,1.0
+8,1806,77,belebele:7899cdfa4e1e0d733fd77c848e2c273cb1d32be2:tur_Latn:5,C,D,0.0,1.0

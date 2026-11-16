@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from database import database_url, get_db
 from main import app
+from models import Benchmark, Model, Question, Run
 
 test_database_name = os.environ["TEST_DB_NAME"]
 
@@ -96,3 +97,36 @@ def session_factory(db_engine):
             yield factory
         finally:
             transaction.rollback()
+
+
+def seed_question(factory):
+    with factory.begin() as db:
+        model = Model(
+            name="Akış modeli",
+            provider="aigency",
+            assistant_id=16,
+        )
+        benchmark = Benchmark(name="Akış seti")
+
+        db.add_all([model, benchmark])
+        db.flush()
+
+        question = Question(
+            benchmark_id=benchmark.id,
+            question_text="Başkent?",
+            expected_answer="Ankara",
+        )
+        run = Run(
+            model_id=model.id,
+            benchmark_id=benchmark.id,
+        )
+
+        db.add_all([question, run])
+        db.flush()
+
+        return model.id, benchmark.id, run.id, question.id
+
+
+@pytest.fixture
+def question_ids(session_factory):
+    return seed_question(session_factory)

@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 
+from logging_config import configure_logging
 from model_client import AigencyClient, ModelClientError
 
 question = "Fransa'nın başkenti neresidir?"
@@ -32,6 +33,7 @@ print(few_shot_prompt)
 
 if __name__ == "__main__":
     load_dotenv()
+    configure_logging()
 
     client = AigencyClient(
         base_url=os.environ["AIGENCY_BASE_URL"],

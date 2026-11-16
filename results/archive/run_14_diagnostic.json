@@ -1,0 +1,22 @@
+{
+  "saved_at": "2026-11-06T12:03:28.251706+00:00",
+  "run_id": 14,
+  "question_id": 3806,
+  "scope": "single-question-diagnostic-user-approved",
+  "generation_settings": {
+    "temperature": 0,
+    "max_tokens": 128
+  },
+  "observed_error": "Yerel model cevabı normal şekilde tamamlanmadı. finish_reason=length; token sınırında kesildi.",
+  "finish_reason": "length",
+  "saved_answer_count": 3,
+  "unresolved_executions": [
+    {
+      "execution_id": 226,
+      "question_id": 3806,
+      "status": "uncertain"
+    }
+  ],
+  "other_questions_sent": false,
+  "prior_execution_backup": "maintenance_backups/run_14_375041a28d7a4326b60d46bd07c4cbbd.json"
+}

@@ -3,6 +3,8 @@ import os
 import httpx
 from dotenv import load_dotenv
 
+from logging_config import configure_logging
+
 load_dotenv()
 
 BASE_URL = os.environ["AIGENCY_BASE_URL"].rstrip("/")
@@ -17,6 +19,7 @@ QUESTION = "Türkiye'nin başkenti neresidir? Yalnızca şehir adını yaz."
 
 
 def main() -> None:
+    configure_logging()
     try:
         with httpx.Client(
             headers=HEADERS,

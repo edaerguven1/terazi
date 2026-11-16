@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
+from conftest import seed_question
 from sqlalchemy import delete, event, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
@@ -87,23 +88,6 @@ def question_ids(session_factory):
     return seed_question(session_factory)
 
 
-def seed_question(factory):
-    with factory.begin() as db:
-        model = Model(name="Akış modeli", provider="aigency", assistant_id=16)
-        benchmark = Benchmark(name="Akış seti")
-        db.add_all([model, benchmark])
-        db.flush()
-        question = Question(
-            benchmark_id=benchmark.id,
-            question_text="Başkent?",
-            expected_answer="Ankara",
-        )
-        run = Run(model_id=model.id, benchmark_id=benchmark.id)
-        db.add_all([question, run])
-        db.flush()
-        return model.id, benchmark.id, run.id, question.id
-
-
 @pytest.mark.parametrize("failure", ["timeout", "save", "empty"])
 def test_failed_execution_is_not_sent_again(
     session_factory, question_ids, monkeypatch, failure
@@ -122,7 +106,7 @@ def test_failed_execution_is_not_sent_again(
 
     if failure == "save":
 
-        def broken_save(*args):
+        def broken_save(*args, **kwargs):
             raise SQLAlchemyError("Kayıt başarısız")
 
         monkeypatch.setattr(evaluation_service, "save_execution_answer", broken_save)
@@ -258,3 +242,44 @@ def test_failed_status_write_keeps_claim_and_original_error(
         assert execution.status == "processing"
     with pytest.raises(ValueError, match="işleme kaydı zaten mevcut"):
         ask_and_save_answer(session_factory, Client(), run_id, question_id)
+
+
+def test_reading_question_sends_passage_and_choices(
+    session_factory,
+    question_ids,
+):
+    _, _, run_id, question_id = question_ids
+
+    with session_factory.begin() as db:
+        question = db.get(Question, question_id)
+        question.passage = "Ankara, Türkiye'nin başkentidir."
+        question.question_text = "Türkiye'nin başkenti neresidir?"
+        question.choices = ["İstanbul", "Ankara", "İzmir", "Bursa"]
+        question.expected_answer = "B"
+
+    class FakeClient:
+        assistant_id = 16
+
+        def ask(self, prompt):
+            assert "Ankara, Türkiye'nin başkentidir." in prompt
+            assert "Türkiye'nin başkenti neresidir?" in prompt
+            assert "A) İstanbul" in prompt
+            assert "B) Ankara" in prompt
+            assert "C) İzmir" in prompt
+            assert "D) Bursa" in prompt
+            assert prompt.endswith("Cevap:")
+
+            return {"message": "B"}
+
+    answer_id = ask_and_save_answer(
+        session_factory=session_factory,
+        client=FakeClient(),
+        run_id=run_id,
+        question_id=question_id,
+    )
+
+    with session_factory() as db:
+        answer = db.get(Answer, answer_id)
+
+        assert answer is not None
+        assert answer.response_text == "B"

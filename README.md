@@ -10,6 +10,27 @@ yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 
 ## Planlanan özellikler
 
+Üç model × iki bütçeli set için ölçüm sonuçları:
+[Final sonuç raporu](docs/final-sonuc-raporu.md).
+
+Mentöre gönderilebilir iki sayfalık açıklamalı özet:
+[Benchmark sonuçları PDF](output/pdf/Terazi_Benchmark_Sonuclari.pdf).
+Paneldeki “Özet CSV indir” Türkçe başlık, yüzde birimi, soru sayısı ve
+yöntem açıklaması içerir. CSV, UTF-8 BOM, noktalı virgül ayırıcı ve Türkçe
+ondalık virgülle hazırlanır; örneğin doğruluk sütunundaki `93,00`, %93 demektir.
+
+Final paneli, setleri sabit veritabanı numaraları yerine doğrulanmış
+örneklem manifestinin kaynak/istem hash'leriyle bulur. Numara veya isim
+değişikliği sonuç seçimini etkilemez; içerik değişmişse o set seçilmez.
+Manifest yoksa veya doğrulanamıyorsa final raporu tamamlanmış sayılmaz.
+Örneklem hazırlama ve yükleme araçları da kaynakları içerikle bulur;
+başka kurulumda set numaralarının aynı olması gerekmez.
+
+Projeyi kuracak veya devralacak kişi için:
+[Kurulum, işletim ve devir rehberi](docs/devir-rehberi.md).
+
+Canlı gösterim ve kod anlatımı için [sunum provası](docs/sunum-provasi.md).
+
 - Model ve kıyaslama seti kaydı
 - Arka planda değerlendirme çalıştırma
 - Cevapların puanlanması ve sonuçların saklanması
@@ -22,6 +43,9 @@ Python 3.12, FastAPI, PostgreSQL, SQLAlchemy, Alembic, pytest,
 ruff ve Docker.
 
 ## Yerel kurulum
+
+Güncel araçlar ve tarihsel denemelerin ayrımı için
+[betik rehberine](experiments/README.md) bakın.
 
 Python 3.12 gereklidir.
 
@@ -51,6 +75,28 @@ python -m alembic current
 ```
 
 Gerçek bağlantı bilgilerini içeren `.env` dosyası Git takibine alınmaz.
+
+### Soru setlerini yükleme
+
+Geliştirme bağımlılıkları (`requirements.txt`) kurulmuş ortamda:
+
+```powershell
+python -m experiments.belebele_yukle
+python -m experiments.turkmorfbench_cekirdek_yukle
+python -m experiments.butceli_olcum_yukle
+```
+
+İlk iki komut 900 soruluk Belebele ve 1.836 maddelik TurkMorfBench kaynağını,
+son komut sabitlenmiş 100+100 altkümeyi yükler. Hedef veritabanı `DB_*`
+ayarlarından belirlenir. Docker'ın ayrı veritabanına yüklemek için bağlantı
+bu veritabanına yönlendirilmelidir; yerel `terazi` verileri otomatik taşınmaz.
+Yükleme model çağırmaz. Aynı verilerle tekrar çalıştırmada kayıtlar atlanır;
+bütçeli yükleyici değiştirilmiş kaynağı/altkümeyi üzerine yazmadan reddeder.
+Model kayıtları ve yeni koşular ayrıca oluşturulur; geçmiş ölçüm cevapları
+bu komutlarla üretilmez.
+
+Boş veritabanında migration, kaynak/altküme yükleme ve yedekten dönüş
+provasının kapsamı: [doğrulama kaydı](results/kurulum-provasi.json).
 
 ## Çalıştırma
 
@@ -123,7 +169,7 @@ Sabit depo sürümleri kullanılarak 15 Türkçe metin,
 üç tokenizer ile karşılaştırılır. Dil modeli ağırlıkları yüklenmez.
 
 ```powershell
-python experiments/tokenizasyon.py
+python -m experiments.tokenizasyon
 ```
 
 İlk çalıştırmada tokenizer dosyalarını indirmek için internet
@@ -218,3 +264,162 @@ Bu nedenle mevcut istemci bu ayarları göndermiyor ve
 üretim ayarlarının sabitlendiğini iddia etmiyoruz.
 Değerlendirmelerde kullanılacak ayarlar sağlayıcıyla
 netleştirilmelidir.
+
+## Değerlendirme koşuları
+
+Belebele Türkçe soruları üzerinde çoktan seçmeli değerlendirme
+desteklenir. Model yanıtları, doğruluk ve biçim geçerliliği
+puanları PostgreSQL'e kaydedilir.
+
+Mevcut bir koşuyu çalıştırmak veya tamamlanmış koşuyu raporlamak:
+
+```powershell
+python -m experiments.kosu_calistir --run-id KOSU_ID
+```
+
+`KOSU_ID` yerine mevcut koşunun sayısal kimliğini yazın.
+Tamamlanmamış koşuda gerçek model çağrıları kredi tüketebilir.
+Tamamlanmış koşuda yalnızca kayıtlı sonuçlar okunur.
+
+Sonuçları CSV'ye aktarmak:
+
+```powershell
+python -m experiments.sonuc_disa_aktar --run-id KOSU_ID
+```
+
+CSV dosyası `results/run_KOSU_ID.csv` yolunda oluşturulur.
+
+Yöntem, veri kaynağı, lisans, örneklem seçimi, seçenek rotasyonu,
+bootstrap hesabı ve ilk sonuçlar:
+[Değerlendirme yöntemi](docs/degerlendirme-yontemi.md).
+
+Arka plan çalıştırma ve kurtarma sınırları:
+[Arka plan koşuları](docs/arka-plan-kosulari.md).
+
+- [Yerel model bağlantı denemesi](docs/yerel-model.md)
+- [EVREN model bağlantısı ve süre/token ölçümü](docs/evren-model.md)
+
+## Docker ile çalıştırma
+
+Docker Desktop ve Docker Compose gereklidir.
+Docker Desktop’ın Linux motoru çalışıyor olmalıdır.
+
+İlk kurulumda `.env` dosyası yoksa `.env.example` dosyasından oluşturun.
+Aşağıdaki ayarları doldurun:
+
+- `DOCKER_DB_PASSWORD`
+- Seçilecek sağlayıcının bağlantı bilgileri: AIGENCY için `AIGENCY_*`,
+  EVREN için `EVREN_*`, yerel model için `LOCAL_MODEL_IDENTIFIER` ve
+  `config/yerel_erk.json`.
+
+Gerçek parolaları ve API anahtarını Git’e eklemeyin.
+
+### Başlatma
+
+```powershell
+docker compose up -d --build
+```
+
+Başlatma sırası:
+
+1. PostgreSQL bağlantı kabul etmeye hazır olur.
+2. `migrate`, Alembic migration’larını uygular ve başarıyla kapanır.
+3. API başlar. Worker'lar aşağıdaki profillerle ayrıca seçilir.
+
+Adresler:
+
+- Panel: http://127.0.0.1:8001/
+- API dokümantasyonu: http://127.0.0.1:8001/docs
+- Sağlık kontrolü: http://127.0.0.1:8001/health
+
+Bu komut model worker'ı başlatmaz. İstenen sağlayıcı için şu üç
+alternatiften biri kullanılır:
+
+```powershell
+docker compose --profile aigency up -d --build
+docker compose --profile evren up -d --build
+docker compose --profile local up -d --build
+```
+
+| Profil | Worker servisi | Bağlantı |
+| --- | --- | --- |
+| `aigency` | `worker` | `AIGENCY_BASE_URL`, `AIGENCY_API_TOKEN`, `AIGENCY_ASSISTANT_ID` |
+| `evren` | `worker-evren` | `EVREN_BASE_URL`, `EVREN_API_KEY`, `EVREN_MODEL_IDENTIFIER` |
+| `local` | `worker-local` | `DOCKER_LOCAL_MODEL_BASE_URL`, `LOCAL_MODEL_IDENTIFIER`, yerel JSON profili |
+
+Yalnızca seçilen sağlayıcının anahtarı gerekir. Eksik, boş veya
+`CHANGE_ME` anahtarla worker koşu almadan durur. Birden fazla sağlayıcı
+için profiller aynı komutta tekrarlanabilir; örneğin `--profile aigency
+--profile evren`. Başlatılmış başka bir worker, yeni profil seçildiğinde
+kendiliğinden durmaz; gerekirse `docker compose stop worker worker-evren
+worker-local` kullanılır. Kuyrukta uygun koşu varsa worker gerçek model
+çağrısı yapar ve sağlayıcının kullanım hakkını tüketebilir.
+
+Yerel profil, Terazi'nin yerel modele HTTP isteği gönderen worker'ını
+Docker içinde çalıştırır. GGUF ağırlıkları ve llama-server Windows'ta
+ayrıca hazırlanır/başlatılır; profil bunları indirmez veya çalıştırmaz.
+Konteyner adresi varsayılan olarak
+`http://host.docker.internal:8081`'dir; Windows Python istemcisi ise
+`LOCAL_MODEL_BASE_URL=http://127.0.0.1:8081` kullanabilir. Docker adresini
+değiştirmek için `.env` içinde `DOCKER_LOCAL_MODEL_BASE_URL` ayarlanır.
+Model alias'ı ve `config/yerel_erk.json` kimliği eşleşmelidir.
+
+Sunucu erişimini model üretmeden kontrol etmek için:
+
+```powershell
+docker compose run --rm --no-deps --entrypoint python worker-local -c "import os, urllib.request; r = urllib.request.urlopen(os.environ['LOCAL_MODEL_BASE_URL'].rstrip('/') + '/health', timeout=5); print(r.status)"
+```
+
+Bağlantı reddedilirse sunucunun açık ve portun doğru olduğunu kontrol edin.
+Docker Desktop dışındaki Linux kurulumlarında `host-gateway` eşlemesi
+vardır; sunucunun yalnız loopback yerine konteynerden erişilebilen bir
+arayüzde dinlemesi gerekebilir. `--host 0.0.0.0` kullanılırsa sunucunun
+diğer ağlardan erişimi güvenlik duvarıyla sınırlandırılmalıdır.
+
+### Durum ve loglar
+
+```powershell
+docker compose ps
+docker compose logs --tail 50 api worker worker-evren worker-local
+```
+
+Migration servisi işini tamamladığı için kapanır;
+API ve worker gibi sürekli çalışması beklenmez.
+
+Şema uyumunu kontrol etmek için:
+
+```powershell
+docker compose exec api python -m alembic check
+```
+
+### Veri kalıcılığı ve durdurma
+
+Docker, ayrı `terazi_docker` veritabanını kullanır.
+Yerel PostgreSQL kayıtları otomatik aktarılmaz.
+İlk kurulumda Docker veritabanı boştur.
+
+Veriler `postgres_data` adlı Docker volume’ünde saklanır.
+
+```powershell
+docker compose --profile "*" down
+```
+
+Bu komut konteynerleri kaldırır, veri volume’ünü korur.
+`docker compose down -v` ise volume’ü ve içindeki verileri de kaldırır.
+
+### Bu değişiklikte doğrulananlar
+
+16 Kasım 2026: üç profilin birbirinden bağımsız ayarları ve Docker imajı
+doğrulandı. Üç istemci konteyner içinde başlatıldı; salt-okunur DB
+bağlantısı sınandı, kuyruk işleme devre dışı tutuldu. Konteynerden
+Windows loopback'ine erişim geçici bir HTTP sağlık sunucusuyla doğrulandı.
+Bu kontroller gerçek model üretimi veya ücretli uçtan uca koşu değildir;
+çalışan llama-server ve sağlayıcı erişimi kullanım ortamında ayrıca sınanır.
+Profil seçimi [Docker Compose profilleri](https://docs.docker.com/compose/how-tos/profiles/)
+mekanizmasını kullanır.
+
+### Bağımlılıklar
+
+Docker imajı `requirements-runtime.txt` dosyasını kullanır.
+Geliştirme, test ve deney bağımlılıkları `requirements.txt`
+dosyasında tutulur.
