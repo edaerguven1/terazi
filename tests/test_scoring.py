@@ -4,7 +4,9 @@ from scoring import (
     bootstrap_accuracy_interval,
     bootstrap_grouped_accuracy_interval,
     evaluate_choice,
+    evaluate_leading_choice,
     parse_choice,
+    parse_leading_choice,
     rotate_choices,
     score_choice,
     summarize_results,
@@ -58,6 +60,40 @@ def test_evaluate_choice_rejects_invalid_expected_answer(expected):
 
 def test_evaluate_choice_respects_available_options():
     assert evaluate_choice("E", "B", labels="ABCD") == (0, False)
+
+
+@pytest.mark.parametrize(
+    ("response", "expected"),
+    [
+        (" B ", "B"),
+        ("B) Ankara", "B"),
+        ("b. Ankara", "B"),
+        ("B)", "B"),
+        ("A veya B", None),
+        ("B) Ankara\nD) Bursa", None),
+        ("B) Ankara; A veya B olabilir.", None),
+        ("Cevap: B", None),
+        ("B.Ankara", None),
+    ],
+)
+def test_parse_leading_choice_accepts_only_unambiguous_leading_selection(
+    response, expected
+):
+    assert parse_leading_choice(response) == expected
+
+
+def test_evaluate_leading_choice_separates_selection_and_strict_format():
+    assert evaluate_leading_choice("B) Ankara", "B", "ABCD") == (
+        1,
+        True,
+        False,
+    )
+    assert evaluate_leading_choice("B", "B", "ABCD") == (1, True, True)
+    assert evaluate_leading_choice("A veya B", "B", "ABCD") == (
+        0,
+        False,
+        False,
+    )
 
 
 def test_summarize_results_counts_invalid_answers_in_total():

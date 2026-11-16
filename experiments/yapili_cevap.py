@@ -2,11 +2,13 @@ import os
 
 from dotenv import load_dotenv
 
+from logging_config import configure_logging
 from model_client import AigencyClient, ModelClientError
 from response_parser import parse_answer
 
 
 def main() -> None:
+    configure_logging()
     load_dotenv()
 
     client = AigencyClient(

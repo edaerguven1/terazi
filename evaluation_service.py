@@ -1,4 +1,5 @@
 import logging
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -7,9 +8,12 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from evren_client import EVREN_GENERATION_SETTINGS, EvrenClient
+from local_model_client import LOCAL_GENERATION_SETTINGS, LocalModelClient
 from model_client import AigencyClient
 from models import Answer, Model, Question, QuestionExecution, Run
-from prompts import build_reading_prompt
+from question_prompts import build_question_prompt
+from run_validation import validate_model_connection
 
 logger = logging.getLogger(__name__)
 
@@ -20,6 +24,8 @@ class PreparedQuestion:
     run_id: int
     question_id: int
     question_text: str
+    choice_labels: str | None = None
+    max_tokens: int | None = None
 
 
 def validate_run_question(
@@ -81,24 +87,55 @@ def claim_question_execution(
 
 def ask_and_save_answer(
     session_factory: sessionmaker[Session],
-    client: AigencyClient,
+    client: AigencyClient | LocalModelClient | EvrenClient,
     run_id: int,
     question_id: int,
 ) -> int:
     """Soruyu bir kez sahiplenir; HTTP çağrısı boyunca DB oturumu tutmaz."""
-    prepared = prepare_question_execution(
-        session_factory,
-        run_id,
-        question_id,
-        client.assistant_id,
-    )
-
+    if isinstance(client, (LocalModelClient, EvrenClient)):
+        prepared = prepare_question_execution(
+            session_factory=session_factory,
+            run_id=run_id,
+            question_id=question_id,
+            model_identifier=client.model_identifier,
+            provider="evren" if isinstance(client, EvrenClient) else "llama_cpp",
+        )
+    else:
+        prepared = prepare_question_execution(
+            session_factory=session_factory,
+            run_id=run_id,
+            question_id=question_id,
+            assistant_id=client.assistant_id,
+        )
     try:
-        result = client.ask(prepared.question_text)
+        started_at = time.perf_counter()
+        request_options = {}
+        if isinstance(client, (LocalModelClient, EvrenClient)):
+            defaults = (
+                EVREN_GENERATION_SETTINGS
+                if isinstance(client, EvrenClient)
+                else LOCAL_GENERATION_SETTINGS
+            )
+            if (
+                prepared.max_tokens is not None
+                and prepared.max_tokens != defaults["max_tokens"]
+            ):
+                request_options["max_tokens"] = prepared.max_tokens
+        if isinstance(client, LocalModelClient) and prepared.choice_labels is not None:
+            request_options["labels"] = prepared.choice_labels
+        result = client.ask(prepared.question_text, **request_options)
+        latency_seconds = time.perf_counter() - started_at
         return save_execution_answer(
             session_factory,
             prepared,
             result["message"],
+            latency_seconds=latency_seconds,
+            usage=result.get("usage")
+            if isinstance(result.get("usage"), dict)
+            else None,
+            finish_reason=result.get("finish_reason")
+            if isinstance(result.get("finish_reason"), str)
+            else None,
         )
     except (Exception, KeyboardInterrupt):
         # Çağrı yapılmış olabilir; otomatik tekrar göndermiyoruz.
@@ -135,32 +172,45 @@ def prepare_question_execution(
     session_factory: sessionmaker[Session],
     run_id: int,
     question_id: int,
-    assistant_id: int,
+    assistant_id: int | None = None,
+    model_identifier: str | None = None,
+    provider: str | None = None,
 ) -> PreparedQuestion:
     with session_factory.begin() as db:
         run, question = validate_run_question(db, run_id, question_id)
         model = db.get(Model, run.model_id)
 
-        if model is None:
-            raise ValueError("Koşunun model kaydı bulunamadı.")
+        validate_model_connection(
+            model,
+            assistant_id=assistant_id,
+            model_identifier=model_identifier,
+            provider=provider,
+        )
 
-        if model.provider != "aigency":
-            raise ValueError("Modelin sağlayıcısı AIGENCY değil.")
+        method = (run.settings or {}).get("generation_method", "free-text-v1")
+        choice_labels = None
 
-        if model.assistant_id != assistant_id:
-            raise ValueError("Model kaydı ile istemcinin asistan kimliği eşleşmiyor.")
+        if method == "grammar-choice-v1":
+            if model.provider != "llama_cpp":
+                raise ValueError("Bu sağlayıcı gramerli üretimi desteklemiyor.")
 
-        if question.choices is not None:
-            if question.passage is None:
-                raise ValueError("Seçenekli sorunun okuma metni eksik.")
+            if question.choices is None or not 3 <= len(question.choices) <= 5:
+                raise ValueError("Gramerli üretim üç ile beş seçenek gerektiriyor.")
 
-            prompt = build_reading_prompt(
-                passage=question.passage,
-                question=question.question_text,
-                choices=question.choices,
-            )
-        else:
-            prompt = question.question_text
+            choice_labels = "ABCDE"[: len(question.choices)]
+
+        elif method != "free-text-v1":
+            raise ValueError("Üretim yöntemi desteklenmiyor.")
+
+        max_tokens = (
+            (run.settings or {}).get("max_tokens")
+            if model.provider in ("llama_cpp", "evren")
+            else None
+        )
+        if max_tokens is not None and (type(max_tokens) is not int or max_tokens <= 0):
+            raise ValueError("Çıktı token sınırı pozitif bir tamsayı olmalı.")
+
+        prompt = build_question_prompt(question)
 
         execution_id = claim_question_execution(
             db,
@@ -173,6 +223,8 @@ def prepare_question_execution(
             run_id=run_id,
             question_id=question_id,
             question_text=prompt,
+            choice_labels=choice_labels,
+            max_tokens=max_tokens,
         )
 
     return prepared
@@ -182,9 +234,15 @@ def save_execution_answer(
     session_factory: sessionmaker[Session],
     prepared: PreparedQuestion,
     response_text: str,
+    *,
+    latency_seconds: float | None = None,
+    usage: dict | None = None,
+    finish_reason: str | None = None,
 ) -> int:
     if not response_text.strip():
         raise ValueError("Model cevabı boş olamaz.")
+    if finish_reason not in (None, "stop", "length"):
+        raise ValueError("Cevap bitiş nedeni desteklenmiyor.")
 
     with session_factory.begin() as db:
         execution = db.get(
@@ -209,6 +267,9 @@ def save_execution_answer(
             run_id=prepared.run_id,
             question_id=prepared.question_id,
             response_text=response_text,
+            latency_seconds=latency_seconds,
+            usage=usage,
+            finish_reason=finish_reason,
         )
         db.add(answer)
         db.flush()

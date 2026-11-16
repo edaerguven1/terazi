@@ -3,7 +3,10 @@ import os
 import httpx
 from dotenv import load_dotenv
 
+from logging_config import configure_logging
+
 load_dotenv()
+configure_logging()
 
 base_url = os.environ["AIGENCY_BASE_URL"].rstrip("/")
 token = os.environ["AIGENCY_API_TOKEN"]
