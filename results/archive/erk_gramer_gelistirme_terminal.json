@@ -1,0 +1,27 @@
+{
+  "source": "Kullanıcının paylaştığı terminal çıktısından aktarıldı.",
+  "method": "grammar-choice-v1",
+  "grammar": "root ::= [ABCD]",
+  "scope": "10 sentetik geliştirme sorusu; final ölçümü değildir.",
+  "raw_api_responses_saved": false,
+  "results": [
+    {"question": 1, "response": "B", "expected": "B", "finish_reason": "stop", "seconds": 12.65},
+    {"question": 2, "response": "D", "expected": "D", "finish_reason": "stop", "seconds": 7.27},
+    {"question": 3, "response": "A", "expected": "A", "finish_reason": "stop", "seconds": 3.70},
+    {"question": 4, "response": "C", "expected": "C", "finish_reason": "stop", "seconds": 3.75},
+    {"question": 5, "response": "B", "expected": "B", "finish_reason": "stop", "seconds": 3.71},
+    {"question": 6, "response": "D", "expected": "D", "finish_reason": "stop", "seconds": 3.91},
+    {"question": 7, "response": "A", "expected": "A", "finish_reason": "stop", "seconds": 4.06},
+    {"question": 8, "response": "C", "expected": "C", "finish_reason": "stop", "seconds": 3.89},
+    {"question": 9, "response": "A", "expected": "B", "finish_reason": "stop", "seconds": 5.50},
+    {"question": 10, "response": "A", "expected": "A", "finish_reason": "stop", "seconds": 4.20}
+  ],
+  "summary": {
+    "correct": 9,
+    "wrong": 1,
+    "invalid": 0,
+    "unfinished": 0,
+    "request_errors": 0,
+    "sum_reported_seconds": 52.64
+  }
+}

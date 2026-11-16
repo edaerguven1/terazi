@@ -180,7 +180,7 @@ def test_rejects_mismatched_assistant(db_session, evaluation_factory):
         def ask(self, question_text):
             pytest.fail("Asistan eşleşmiyorsa istek gönderilmemeli.")
 
-    with pytest.raises(ValueError, match="asistan kimliği eşleşmiyor"):
+    with pytest.raises(ValueError, match="Koşunun modeli istemciyle eşleşmiyor"):
         ask_and_save_answer(
             session_factory=evaluation_factory,
             client=UnexpectedClient(),
