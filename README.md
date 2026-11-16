@@ -8,12 +8,20 @@ karşılaştırmak için geliştirilen bir servis.
 Model, kıyaslama seti ve çalıştırma ayarlarını alarak değerlendirme
 yapmak; cevapları, puanları ve güven aralıklarını kaydetmek.
 
-## Planlanan özellikler
+## Özellikler
+
+- Model ve kıyaslama seti kaydı
+- Arka planda değerlendirme çalıştırma
+- Cevapların puanlanması ve sonuçların saklanması
+- Farklı değerlendirme koşularının karşılaştırılması
+- Sonuç ve model karşılaştırma paneli
+
+## Ölçüm sonuçları ve dokümantasyon
 
 Üç model × iki bütçeli set için ölçüm sonuçları:
 [Final sonuç raporu](docs/final-sonuc-raporu.md).
 
-Mentöre gönderilebilir iki sayfalık açıklamalı özet:
+İki sayfalık açıklamalı sonuç özeti:
 [Benchmark sonuçları PDF](output/pdf/Terazi_Benchmark_Sonuclari.pdf).
 Paneldeki “Özet CSV indir” Türkçe başlık, yüzde birimi, soru sayısı ve
 yöntem açıklaması içerir. CSV, UTF-8 BOM, noktalı virgül ayırıcı ve Türkçe
@@ -29,13 +37,7 @@ başka kurulumda set numaralarının aynı olması gerekmez.
 Projeyi kuracak veya devralacak kişi için:
 [Kurulum, işletim ve devir rehberi](docs/devir-rehberi.md).
 
-- Model ve kıyaslama seti kaydı
-- Arka planda değerlendirme çalıştırma
-- Cevapların puanlanması ve sonuçların saklanması
-- Farklı değerlendirme koşularının karşılaştırılması
-- Basit bir sonuç paneli
-
-## Kullanılacak teknolojiler
+## Teknolojiler
 
 Python 3.12, FastAPI, PostgreSQL, SQLAlchemy, Alembic, pytest,
 ruff ve Docker.

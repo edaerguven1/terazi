@@ -1,19 +1,18 @@
-# Hafta 11 ölçüm planı
+# Ölçüm kapsamı ve protokol
 
 Durum: üç model ve iki set için planlanan altı final protokollü bütçeli
-koşu ve final raporu tamamlandı; devir ve sunum hazırlığı sürüyor.
+koşu ve final raporu tamamlandı.
 Hazırlanma tarihi: 2026-11-05. Son güncelleme: 2026-11-16.
 Bu belge kapsam ve yöntem kararlarını kaydeder.
 
 ## Geçerli bütçeli kapsam kararı
 
-2026-11-06 tarihinde kullanıcıyla bütçeye göre model başına 100
+2026-11-06 tarihinde bütçeye göre model başına 100
 Belebele ve 100 TurkMorfBench sorusu seçilmesine karar verildi.
 Üç model için hedef 600 çağrı ve altı altküme koşusudur. Tam kaynak
 setlerin bütün maddeleri çalıştırılmış gibi raporlanmayacak.
-16 Kasım 2026 tarihli kullanıcı talimatıyla bu kapsamın mentör kabulü
-tamamlanmış esas alınmıştır. 900 + 1836 sorunun tamamı çalıştırılmış
-gibi sunulmaz; örneklem ve yöntem sınırlamaları raporda korunur.
+900 + 1836 sorunun tamamı çalıştırılmış gibi sunulmaz;
+örneklem ve yöntem sınırlamaları raporda korunur.
 
 Seçim dosyası: `config/butceli-olcum-kapsami.json`.
 Hazırlama komutu:
@@ -48,16 +47,14 @@ istem/kaynak hash'leri seçim dosyasıyla eşleşti. Ana set 6 ve 11
 korundu. Set kimlikleri kuruluma özeldir. Yükleyici tek transaction
 kullanır; aynı dosyayla tekrar çalıştırma kayıt çoğaltmaz, değişmiş
 mevcut altkümeyi üzerine yazmadan reddeder. Yükleme koşu oluşturmaz
-ve model çağırmaz. Kapsam kabulü yukarıda belirtilen kullanıcı talimatına
-dayanır; raporda ölçülen gerçek soru sayısı açıkça gösterilir.
+ve model çağırmaz. Raporda ölçülen gerçek soru sayısı açıkça gösterilir.
 
-## Amaç ve teslim
+## Amaç ve model seçimi
 
-Yönergenin özgün hedefi Erk-14B, Erk-32B ve en az bir karşılaştırma
-modeli üzerindedir. Kullanıcının aktardığı mentör yönlendirmesiyle
-yerel Q4 kabul edildi; Erk-32B için erişim bulunmadığı ve Erk-Linear
-mevcut bilgisayarda uygun olmadığı için aşağıdaki erişilebilir üç
-modelle ilerlenir. Bu kapsam değişikliği raporda açıkça belirtilir.
+Erk-32B için erişim bulunmadığı ve Erk-Linear mevcut donanımda uygun
+olmadığı için ölçüm aşağıdaki erişilebilir üç modelle sınırlandı.
+Yerel Erk-14B, Q4_K_M nicemlemesiyle çalıştırıldı.
+Model seçimi ve çalışma koşulları raporda açıkça belirtilir.
 Hedef, en az iki kıyaslama setinde tamamlanmış ölçüm ve sonuç raporu
 üretmek. Gerçek yük altında çıkan hataları ve yavaş noktaları
 incelemek; puanların hangi koşullarda hesaplandığını göstermek.
@@ -67,11 +64,11 @@ hazırlık çalışmalarıdır; tam koşuların yerine geçmez.
 
 ## Modeller
 
-| Hedef | Mevcut durum | Final öncesi netleşecek bilgi |
+| Model | Çalışma koşulları | Ölçüm ve sınırlamalar |
 | --- | --- | --- |
-| Erk-14B | Yerel Q4_K_M GGUF çalışıyor; kullanıcı mentörün Q4'ü kabul ettiğini bildirdi; dosya, şablon ve sunucu eşleşti | Serbest üretimin gerçek koşu süresi |
-| Alparslan | AIGENCY, asistan 16; bağlantı çalışıyor | Tam koşu için kredi bütçesi; temel ağırlık kimliği doğrulanmış değil |
-| Gemma 4 31B | EVREN, `gemma-4-31b`; yanıtta `google/gemma-4-31b`; günlük 15 milyon token hakkı bildiriliyor | Koşu öncesi kota/fiyat yeniden kontrolü; ağırlık revision'ı ve hassasiyeti bildirilmemiş |
+| Erk-14B | Yerel Q4_K_M GGUF; dosya, şablon ve sunucu eşleşti | Serbest üretim süreleri final koşularında ölçüldü; tam hassasiyetli model sonucu değildir |
+| Alparslan | AIGENCY, asistan 16 | Kredi azalması final koşularında ölçüldü; temel ağırlık kimliği doğrulanmış değil |
+| Gemma 4 31B | EVREN, `gemma-4-31b`; yanıtta `google/gemma-4-31b` | Ağırlık revision'ı ve hassasiyeti bildirilmemiş; yeni koşudan önce kota/fiyat kontrol edilmelidir |
 
 AIGENCY'deki bir asistanın adı, temel modelin Erk-14B veya Erk-32B
 olduğunu tek başına kanıtlamaz. Eşleme sağlayıcıdan doğrulanmalıdır.
@@ -115,7 +112,7 @@ ikinci bağımsız kıyaslama seti kaynağı sayılmayacaktır.
 Bu eski sayı ek geliştirme denemelerini, seçenek rotasyonu çalışmalarını
 ve ayrıca gerekebilecek tekrarlı ölçümleri kapsamaz. Süre veya kredi
 yetmediğinde kapsam kendiliğinden daraltılıp tam teslim sayılmaz;
-kapsam değişikliği mentörle netleştirilip belgelenir. Geçerli bütçeli
+kapsam değişikliği yöntem kaydında belgelenir. Geçerli bütçeli
 hedef model başına 200, toplam 600 çağrıdır.
 
 ## Geliştirme ve değerlendirme ayrımı
@@ -345,7 +342,7 @@ kullanılır; belirsiz işlemler inceleme olmadan serbest bırakılmaz.
 ## Tam koşulardan önce kalan işler
 
 - [x] Erişilebilir üç bağlantı denendi; bildirilmeyen uzak model sürümleri bilinmiyor olarak kaydedildi.
-- [x] Kullanıcının aktardığı mentör yönlendirmesiyle yerel Q4 kabulü netleşti.
+- [x] Yerel Q4 model kimliği ve çalışma koşulları kaydedildi.
 - [x] Ortak ana protokol ve sağlayıcı sınırlamaları sabitlendi.
 - [x] TurkMorfBench çekirdek setinin görev istemleri kaynağa göre tamamlandı.
 - [x] TurkMorfBench manifesti ile kaynak, istem, seçenek ve doğru cevap kayıt tutarlılığı doğrulandı.
@@ -424,9 +421,6 @@ seçim verdi. Katı biçime uyum %0 olarak kaldı; ana puanlar değişmedi.
 12 Kasım kararıyla ortak kural `leading-choice-v2` olarak kod, test ve
 protokol dosyasında sabitlendi. Eski inceleme dosyası korunur; v2 raporu
 ayrı üretilir ve bütün sağlayıcılara aynı uygulanır.
-
-Üretim sorunu gidermek için gereken küçük denemeler açık amaçla
-yapılır; aynı bağlantıyı tekrar tekrar kanıtlayan koşular açılmaz.
 
 İlgili notlar:
 [değerlendirme yöntemi](degerlendirme-yontemi.md),

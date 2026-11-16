@@ -6,8 +6,6 @@ Protokol: `final-choice-v3`.
 Üç model, iki sabit 100 soruluk altkümede toplam 600 kayıtlı cevapla
 değerlendirildi. Altı koşu tamamlandı. Bu rapor kaynak setlerin tamamının
 çalıştırıldığını veya modellerin genel Türkçe başarımını ölçtüğünü iddia etmez.
-16 Kasım 2026 tarihli kullanıcı talimatı doğrultusunda bu bütçeli kapsamın
-mentör kabulü tamamlanmış esas alınmıştır; kapsamın sınırlamaları korunur.
 
 ## Kapsam ve yöntem
 
@@ -59,9 +57,8 @@ GGUF revision'ı `d6aab6e4bd2d84320aba19a6ebc6aa689c820899`;
 dosya ve düzeltilmiş şablonun SHA-256 değerleri koşu özetlerinde bulunur.
 Şablondaki iki geçersiz kaçış ifadesinin düzeltilmesi ayrıca belgelenmiştir.
 
-Erk-32B erişimi ve Erk-Linear donanım gereksinimleri nedeniyle, kullanıcının
-aktardığı mentör yönlendirmesiyle erişilebilir bu üç model seçildi; Q4 kabulü
-de aynı şekilde aktarıldı. Alparslan'ın temel ağırlık kimliği doğrulanmadı.
+Erk-32B erişimi ve Erk-Linear donanım gereksinimleri nedeniyle ölçüm kapsamı
+erişilebilir bu üç modelle sınırlandı. Alparslan'ın temel ağırlık kimliği doğrulanmadı.
 Uzak modellerin ağırlık revision'ı/hassasiyeti bilinmiyor. Aynı değerlendirme
 yöntemi kullanılması, bütün sunucu ve model koşullarının eşit olduğu anlamına gelmez.
 

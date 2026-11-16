@@ -324,9 +324,9 @@ kontrolü, mevcut DB'de geçen testlerden ayrı tutulmalıdır.
   elle inceleme seçildi. Otomatik heartbeat/devralma yoktur.
 - Ortak serbest üretim, seçim doğruluğu ve katı biçim uyumu ayrı tutuldu.
   Gramer denemeleri arşivdedir; final protokolüyle karıştırılmaz.
-- Final kapsamı bütçe/donanımla sınırlandı. Model alternatifleri ve Q4
-  kabulü kullanıcı tarafından aktarıldı. 16 Kasım 2026 kullanıcı talimatıyla
-  100+100 kapsamının mentör kabulü tamamlanmış esas alınmıştır.
+- Final kapsamı bütçe ve donanım koşullarıyla model başına 100 Belebele ve
+  100 TurkMorfBench sorusu olarak sınırlandı. Yerel Erk, Q4_K_M nicemlemesiyle
+  değerlendirildi; sonuçlar tam hassasiyetli model ölçümü olarak sunulmaz.
 - Final paneli set numarası veya adına bağlı değildir: doğrulanmış
   `config/butceli-olcum-kapsami.json` dosyasındaki kaynak/istem hash'leri ve
   soru sayısını koşu ayarlarıyla ve mevcut soruların içeriğiyle eşleştirir.
@@ -336,22 +336,11 @@ kontrolü, mevcut DB'de geçen testlerden ayrı tutulmalıdır.
   tahmin edilmez ve rapor tamamlanmamış döner. Model hedefleri hâlâ
   üç belirli sağlayıcı/model kimliğidir.
 - Örneklem hazırlama ve yükleme araçları da kaynakları içerikle eşleştirir.
-  İmzalı manifestlerdeki eski numaralar değiştirilmez. Boş DB provasında
+  Hash ile doğrulanan manifestlerdeki eski numaralar değiştirilmez. Boş DB provasında
   kaynaklar 1/2, altkümeler 3/4 numaralarını aldı; sabit seçim dosyası
   değiştirilmeden yüklendi ve yeniden üretildi.
-- `main.py` büyümüştür; ihtiyaç doğduğunda rotalar ayrılabilir. Devir için
-  bütün motoru yeniden düzenlemek veya yeni katmanlar eklemek şart değildir.
-- Öncelik sırası: yeni makinede bağımlılık kurulum kontrolü,
-  canlı sunum provası. Mevcut ortamda boş DB kurulumu, örneklem taşınabilirliği
-  ve yedekten dönüş doğrulandı. Yeni panel
-  görselleri, yeni modeller ve yeni ölçümler bunlardan sonra değerlendirilir.
-
-## Canlı gösterim için en kısa sıra
-
-Önce PostgreSQL/API'nin ve gerekiyorsa yerel sunucunun açık olduğunu
-doğrulayın. Panelden kayıtlı final sonuçlarını ve bir ham cevap–puan
-ilişkisini gösterin. Ardından önceden belirlenmiş küçük bir geliştirme
-setiyle koşu oluşturup kuyruğa alın, uygun worker'ı ayrı terminalde
-başlatın ve ilerlemeyi izleyin. Final setlerinin tamamını sunum sırasında
-yeniden sormayın. Uzak servis yavaşsa kayıtlı CSV/JSON kanıtlarına geçin;
-canlı erişim hatasını gizlemek veya aynı isteği körlemesine tekrarlamak gerekmez.
+- API rotaları ve istek/yanıt şemaları `main.py` içinde bulunur. API kapsamı
+  büyüdüğünde rotaların ayrı `APIRouter` modüllerine taşınması değerlendirilebilir.
+- Mevcut ortamda boş DB kurulumu, örneklem taşınabilirliği ve yedekten dönüş
+  doğrulandı. Bağımlılıkların yeni bir makinede sıfırdan kurulması ayrıca
+  doğrulanmalıdır.
