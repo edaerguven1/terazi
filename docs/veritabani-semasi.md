@@ -13,6 +13,8 @@ erDiagram
         int id PK
         varchar name
         text description
+        varchar provider
+        int assistant_id
     }
 
     benchmarks {
