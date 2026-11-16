@@ -29,8 +29,6 @@ başka kurulumda set numaralarının aynı olması gerekmez.
 Projeyi kuracak veya devralacak kişi için:
 [Kurulum, işletim ve devir rehberi](docs/devir-rehberi.md).
 
-Canlı gösterim ve kod anlatımı için [sunum provası](docs/sunum-provasi.md).
-
 - Model ve kıyaslama seti kaydı
 - Arka planda değerlendirme çalıştırma
 - Cevapların puanlanması ve sonuçların saklanması
