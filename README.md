@@ -349,8 +349,10 @@ kendiliğinden durmaz; gerekirse `docker compose stop worker worker-evren
 worker-local` kullanılır. Kuyrukta uygun koşu varsa worker gerçek model
 çağrısı yapar ve sağlayıcının kullanım hakkını tüketebilir.
 
-Yerel profil llama.cpp veya GGUF indirmez/başlatmaz. Windows'ta yerel
-model sunucusu ayrıca çalışmalıdır. Konteyner adresi varsayılan olarak
+Yerel profil, Terazi'nin yerel modele HTTP isteği gönderen worker'ını
+Docker içinde çalıştırır. GGUF ağırlıkları ve llama-server Windows'ta
+ayrıca hazırlanır/başlatılır; profil bunları indirmez veya çalıştırmaz.
+Konteyner adresi varsayılan olarak
 `http://host.docker.internal:8081`'dir; Windows Python istemcisi ise
 `LOCAL_MODEL_BASE_URL=http://127.0.0.1:8081` kullanabilir. Docker adresini
 değiştirmek için `.env` içinde `DOCKER_LOCAL_MODEL_BASE_URL` ayarlanır.

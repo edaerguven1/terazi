@@ -138,8 +138,14 @@ geçmiş cevapları ve koşuları taşımak için veritabanı yedeği gerekir.
 
 ### Yerel model sunucusu
 
-GGUF ve llama.cpp çalıştırıcısı Git/Docker imajına dahil değildir.
-Çalıştırıcı ve model dışarıda hazırlanır. Şu örnekte dosya yolları kendi
+Yerel modele istek gönderen Terazi worker'ı Docker imajına dahildir;
+`local` profiliyle `worker-local` servisi olarak çalışır. Modeli çalıştıran
+llama-server ve GGUF ağırlık dosyası ise Windows'ta ayrıca hazırlanır ve
+başlatılır. Worker, sunucuya `host.docker.internal:8081` üzerinden HTTP
+isteği gönderir; GGUF dosyasını kendisi yüklemez. GGUF ve llama.cpp
+çalıştırıcısı Git deposunda veya Docker imajında bulunmaz.
+
+Şu örnekte dosya yolları kendi
 kurulumunuza göre değiştirilmelidir; komut proje kökünde çalıştırılır:
 
 ```powershell
