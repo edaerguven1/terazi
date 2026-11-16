@@ -8,11 +8,13 @@ from evaluation_report import (
     summarize_run,
 )
 from evaluation_runner import evaluate_run
+from logging_config import configure_logging
 from model_client import AigencyClient
 from models import Run
 
 
 def main() -> None:
+    configure_logging()
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", type=int, required=True)
     args = parser.parse_args()

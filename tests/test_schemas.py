@@ -6,6 +6,7 @@ from main import (
     BenchmarkUpdate,
     ModelCreate,
     ModelUpdate,
+    RunCreate,
 )
 
 
@@ -64,4 +65,21 @@ def test_model_rejects_invalid_assistant_id(schema, assistant_id):
             name="Test modeli",
             provider="aigency",
             assistant_id=assistant_id,
+        )
+
+
+@pytest.mark.parametrize(
+    ("model_id", "benchmark_id"),
+    [
+        (0, 9),
+        (4, -1),
+        ("4", 9),
+        (4, True),
+    ],
+)
+def test_run_create_rejects_invalid_ids(model_id, benchmark_id):
+    with pytest.raises(ValidationError):
+        RunCreate(
+            model_id=model_id,
+            benchmark_id=benchmark_id,
         )

@@ -71,7 +71,9 @@ karakter veya kelime başına token oranları ayrıca hesaplanmamıştır.
 
 ## Yeniden çalıştırma
 
-python experiments/tokenizasyon.py
+```powershell
+python -m experiments.tokenizasyon
+```
 
 Ayrıntılı ölçümler:
 experiments/tokenizasyon_sonuclari.csv

@@ -7,6 +7,7 @@ from sqlalchemy import select
 from benchmark_data import convert_belebele_record
 from benchmark_import import import_reading_questions
 from database import SessionLocal
+from logging_config import configure_logging
 from models import Benchmark
 
 REVISION = "7899cdfa4e1e0d733fd77c848e2c273cb1d32be2"
@@ -14,6 +15,7 @@ BENCHMARK_NAME = f"Belebele tur_Latn {REVISION}"
 
 
 def main() -> None:
+    configure_logging()
     downloaded_path = hf_hub_download(
         repo_id="facebook/belebele",
         repo_type="dataset",

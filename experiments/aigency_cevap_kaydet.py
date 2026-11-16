@@ -4,11 +4,13 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from database import SessionLocal
 from evaluation_service import ask_and_save_answer
+from logging_config import configure_logging
 from model_client import AigencyClient, ModelClientError
 from models import Answer, Benchmark, Model, Question, Run
 
 
 def main() -> None:
+    configure_logging()
     assistant_id = int(os.environ["AIGENCY_ASSISTANT_ID"])
 
     client = AigencyClient(
