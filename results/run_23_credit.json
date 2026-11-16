@@ -1,0 +1,28 @@
+{
+  "run_id": 23,
+  "provider": "aigency",
+  "assistant_id": 16,
+  "assistant_name": "Alparslan",
+  "run_started_at": "2026-11-13T21:03:55.282717+03:00",
+  "run_finished_at": "2026-11-13T21:22:54.169818+03:00",
+  "credit_before": 64218,
+  "credit_after_first_segment": 58466,
+  "credit_after_completion": 53154,
+  "observed_total_decrease": 11064,
+  "low_credit_before": false,
+  "low_credit_after": false,
+  "recovery": {
+    "failed_execution_id": 972,
+    "question_id": 3855,
+    "saved_answers_before_failure": 52,
+    "provider_history_matching_chats": 52,
+    "provider_history_extra_chat_in_failure_window": false,
+    "resend_explicitly_approved": true,
+    "resend_count": 1
+  },
+  "notes": [
+    "Bakiye koşudan önce, kesinti sonrasında ve tamamlanınca AIGENCY credit uç noktasından okundu.",
+    "Net azalma, aynı hesabı kullanan başka bir işlem olmadığında bu koşunun tüketimi olarak yorumlanabilir.",
+    "AIGENCY çağrı başına kesin tarife veya token kullanımı bildirmedi."
+  ]
+}

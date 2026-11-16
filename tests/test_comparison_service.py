@@ -313,9 +313,26 @@ def test_compare_runs_returns_both_reports(client, db_session):
                             metric_name="format_valid",
                             value=1.0,
                         ),
+                        Score(
+                            answer_id=answer.id,
+                            metric_name="selection_extractable",
+                            value=1.0,
+                        ),
                     ]
                 )
 
+        db.flush()
+
+        first.settings = dict(first.settings) | {
+            "provider": "llama_cpp",
+            "model_identifier": "erk-14b-q4_k_m",
+            "quantization": "Q4_K_M",
+            "model_sha256": "a" * 64,
+        }
+        second.settings = dict(second.settings) | {
+            "provider": "evren",
+            "model_identifier": "gemma-4-31b",
+        }
         db.flush()
 
         result = compare_runs(db, first.id, second.id)
@@ -326,7 +343,10 @@ def test_compare_runs_returns_both_reports(client, db_session):
         assert result["second"]["accuracy"] == 0.5
         assert result["first"]["confidence_interval"] == (1.0, 1.0)
         assert result["second"]["confidence_interval"] == (0.0, 1.0)
-        assert result["settings"] == DEFAULT_RUN_SETTINGS
+        assert result["settings"] == DEFAULT_RUN_SETTINGS | {
+            "generation_method": "free-text-v1",
+            "bootstrap_grouping": "passage",
+        }
 
         first_id = first.id
         second_id = second.id
@@ -342,7 +362,24 @@ def test_compare_runs_returns_both_reports(client, db_session):
     assert data["second"]["accuracy"] == 0.5
     assert data["first"]["confidence_interval"] == [1.0, 1.0]
     assert data["second"]["confidence_interval"] == [0.0, 1.0]
-    assert data["settings"] == DEFAULT_RUN_SETTINGS
+    assert data["settings"] == DEFAULT_RUN_SETTINGS | {
+        "generation_method": "free-text-v1",
+        "bootstrap_grouping": "passage",
+    }
+    assert any("hash" in note for note in data["comparison_notes"])
+    assert data["first"]["model_settings"]["provider"] == "llama_cpp"
+    assert data["second"]["model_settings"]["provider"] == "evren"
+    assert "provider" not in data["settings"]
+    assert data["accuracy_difference"] == -0.5
+    assert data["difference_confidence_interval"] == [-1.0, 0.0]
+    assert data["paired_group_count"] == 2
+    assert data["difference_direction"] == "second_minus_first"
+    assert data["difference_method"] == "paired-grouped-bootstrap-v1"
+
+    reversed_response = client.get(f"/runs/{second_id}/compare/{first_id}")
+    assert reversed_response.status_code == 200
+    assert reversed_response.json()["accuracy_difference"] == 0.5
+    assert reversed_response.json()["difference_confidence_interval"] == [0.0, 1.0]
 
 
 def test_comparison_endpoint_rejects_different_benchmarks(
