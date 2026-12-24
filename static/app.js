@@ -385,7 +385,7 @@ function renderWinners(report) {
         const content = document.createElement("div");
         const eyebrow = document.createElement("p");
         eyebrow.className = "eyebrow";
-        eyebrow.textContent = `${group.title.toLocaleUpperCase("tr-TR")} LİDERİ`;
+        eyebrow.textContent = `${group.title.toLocaleUpperCase("tr-TR")} · EN YÜKSEK SKOR`;
         const title = document.createElement("h2");
         title.textContent = winners.map((run) => run.display_name).join(" / ") || "Henüz belirlenmedi";
         const detail = document.createElement("p");
