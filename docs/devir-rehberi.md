@@ -19,7 +19,7 @@ Kanıt: [kurulum ve geri yükleme kaydı](../results/kurulum-provasi.json).
 
 | İhtiyaç | Kaynak |
 | --- | --- |
-| Kurulum ve temel komutlar | [README](../README.md) |
+| Kurulum ve temel komutlar | [Ayrıntılı kullanım](kullanim.md) |
 | Mimari ve şema | Bu belgedeki akış ve [veritabanı şeması](veritabani-semasi.md) |
 | Ölçüm sonuçları | [Final sonuç raporu](final-sonuc-raporu.md) |
 | Yöntem kararları ve kapsam | [Ölçüm planı](olcum-plani.md), [değerlendirme yöntemi](degerlendirme-yontemi.md) |
@@ -248,7 +248,7 @@ Windows sunucusunu göstermez. `worker-local`, varsayılan olarak
 `http://host.docker.internal:8081` kullanır; `.env` içindeki
 `DOCKER_LOCAL_MODEL_BASE_URL` ile değiştirilebilir. GGUF ve llama-server
 Windows'ta ayrıca hazırlanır/başlatılır; kimlik ve şablon profili eşleşmelidir.
-Sağlık kontrolü ve Linux ağ arayüzü notları [README'dedir](../README.md#docker-ile-çalıştırma).
+Sağlık kontrolü ve Linux ağ arayüzü notları [kullanım belgesindedir](kullanim.md#docker-ile-çalıştırma).
 
 Gerçek PostgreSQL verileri Git'te değildir. Devirde mevcut sonuçların DB'den
 görüntülenmesi isteniyorsa yetkili kişiye ayrı, güvenli DB yedeği gerekir.
